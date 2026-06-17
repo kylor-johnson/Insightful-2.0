@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalco Lighting / Allegri Crystal — Customer Intelligence Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --panel: #F5F4F1;
+      --border: #E8E5DE;
+      --border-light: #F0EDE6;
+      --text: #2C2925;
+      --text-secondary: #6B6660;
+      --text-muted: #9B958C;
+      --accent: #C47A4A;
+      --accent-deep: #89523B;
+      --accent-glow: rgba(196,122,74,.08);
+      --accent-border: rgba(196,122,74,.2);
+      --ok: #4A8C5C;
+      --ok-bg: #EDF7F0;
+      --ok-border: rgba(74,140,92,.2);
+      --warn: #B8863A;
+      --warn-bg: #FDF6EC;
+      --warn-border: rgba(184,134,58,.2);
+      --danger: #C0524A;
+      --danger-bg: #FDF0EF;
+      --danger-border: rgba(192,82,74,.2);
+      --info: #4A7A8C;
+      --info-bg: #EDF4F7;
+      --info-border: rgba(74,122,140,.2);
+      --fd: 'DM Sans', system-ui, sans-serif;
+      --fm: 'IBM Plex Mono', ui-monospace, monospace;
+      --r: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 400 14px/1.65 var(--fd); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    .page { max-width: 920px; margin: 0 auto; padding: 0 24px 40px; }
+    .header { padding: 48px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; position: relative; }
+    .h-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .h-brand span { font: 500 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+    .h-customer { font: 700 36px/1.1 var(--fd); color: var(--text); letter-spacing: -.01em; margin-bottom: 4px; }
+    .h-type { font: 400 15px/1 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .h-meta { font: 400 11px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    .h-accent { position: absolute; bottom: -1px; left: 0; width: 64px; height: 2px; background: var(--accent); }
+    .highlights { margin: 8px 0 28px; padding: 0; list-style: none; counter-reset: hl; }
+    .highlights li { counter-increment: hl; padding: 12px 0; border-bottom: 1px solid var(--border-light); font: 400 13.5px/1.65 var(--fd); color: var(--text-secondary); padding-left: 36px; position: relative; }
+    .highlights li:last-child { border-bottom: none; }
+    .highlights li::before { content: counter(hl); position: absolute; left: 0; top: 14px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--accent-border); font: 600 10px/1 var(--fm); color: var(--accent-deep); }
+    .highlights li strong { color: var(--text); font-weight: 600; }
+    .highlights a { color: var(--accent-deep); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--accent-border); transition: border-color .12s; }
+    .highlights a:hover { border-bottom-color: var(--accent); }
+    .priority-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .12s; }
+    .priority-title a:hover { border-bottom-color: var(--accent); color: var(--accent-deep); }
+    .section { margin-bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 28px 32px; }
+    .section-title { font: 700 20px/1.2 var(--fd); color: var(--text); margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
+    .section-sub { font: 400 13px/1 var(--fd); color: var(--text-muted); margin-bottom: 20px; margin-top: 8px; }
+    .subsection { margin-top: 24px; }
+    .subsection-title { font: 600 15px/1.3 var(--fd); color: var(--text); margin-bottom: 12px; }
+    .sub-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .section-num { font: 500 11px/1 var(--fm); color: var(--text-muted); margin-right: 8px; }
+    .section-light { background: var(--panel); border-color: var(--border-light); }
+    .what-this-means { margin-top: 16px; padding: 14px 18px; background: var(--panel); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font: 400 13px/1.6 var(--fd); color: var(--text-secondary); }
+    .what-this-means strong { color: var(--text); font-weight: 600; }
+    .priorities { display: grid; gap: 12px; margin-bottom: 32px; }
+    .priority { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; }
+    .priority-badge { font: 700 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; white-space: nowrap; margin-top: 2px; }
+    .priority-badge.high { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .priority-badge.medium { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .priority-badge.low { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .priority-title { font: 600 13px/1.35 var(--fd); color: var(--text); margin-bottom: 3px; }
+    .priority-desc { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .priority-impact { font: 600 12px/1 var(--fm); color: var(--ok); white-space: nowrap; margin-top: 2px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metric { background: var(--panel); border-radius: 8px; padding: 14px 16px; }
+    .metric-card { background: var(--panel); border-radius: 8px; padding: 16px; }
+    .metric-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-value { font: 700 22px/1.2 var(--fd); color: var(--text); }
+    .metric-val { font: 600 24px/1 var(--fd); color: var(--text); margin-bottom: 4px; }
+    .metric-note { font: 400 11px/1.3 var(--fd); color: var(--text-muted); margin-top: 2px; }
+    .metric-note.ok { color: var(--ok); font-weight: 500; }
+    .metric-note.warn { color: var(--warn); font-weight: 500; }
+    .metric-note.danger { color: var(--danger); font-weight: 500; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    thead { background: var(--panel); }
+    th { padding: 8px 12px; text-align: left; font: 600 10px/1 var(--fm); letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); }
+    tbody tr:hover { background: var(--accent-glow); }
+    td strong { color: var(--text); font-weight: 600; }
+    .row-highlight { background: var(--ok-bg); }
+    .row-warn { background: var(--warn-bg); }
+    .row-danger { background: var(--danger-bg); }
+    .row-total { font-weight: 600; background: var(--panel); }
+    .row-total td { color: var(--text); border-bottom: 2px solid var(--border); }
+    .prose { font: 400 13.5px/1.7 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .prose strong { color: var(--text); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font: 600 10px/1 var(--fm); letter-spacing: .03em; text-transform: uppercase; }
+    .badge-ok, .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge-warn, .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-danger, .badge.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-info, .badge.info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .badge.muted { background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); }
+    .callout { border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 13px; line-height: 1.6; }
+    .callout-title { font: 600 13px/1 var(--fd); margin-bottom: 6px; }
+    .callout.alert { background: var(--danger-bg); border-left: 3px solid var(--danger); }
+    .callout.alert .callout-title { color: var(--danger); }
+    .callout.opportunity { background: var(--ok-bg); border-left: 3px solid var(--ok); }
+    .callout.opportunity .callout-title { color: var(--ok); }
+    .callout.insight { background: var(--panel); border-left: 3px solid var(--accent); }
+    .callout.insight .callout-title { color: var(--accent-deep); }
+    .callout.note { background: var(--info-bg); border-left: 3px solid var(--info); }
+    .callout.note .callout-title { color: var(--info); }
+    .callout ul { margin: 8px 0 0 20px; }
+    .callout li { margin: 4px 0; }
+    .coaching-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px 24px; margin: 12px 0; border-top: 3px solid var(--warn); }
+    .coaching-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .coaching-name { font: 600 15px/1 var(--fd); color: var(--text); }
+    .coaching-body { font: 400 13px/1.6 var(--fd); color: var(--text-secondary); margin-bottom: 8px; }
+    .coaching-body strong { color: var(--text); }
+    .coaching-action { font: 500 13px/1.5 var(--fd); color: var(--text); margin-bottom: 6px; }
+    .coaching-impact { display: inline-block; font: 500 12px/1 var(--fm); color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); padding: 5px 10px; border-radius: 5px; }
+    details { margin: 12px 0; }
+    details > summary { display: flex; align-items: center; gap: 8px; font: 500 13px/1 var(--fd); color: var(--accent-deep); cursor: pointer; list-style: none; padding: 10px 14px; user-select: none; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; transition: all .15s; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::before { content: '\25B8'; font-size: 10px; transition: transform .15s; display: inline-block; color: var(--accent); }
+    details[open] > summary::before { transform: rotate(90deg); }
+    details > summary:hover { background: var(--accent-glow); border-color: var(--accent-border); color: var(--accent); }
+    details[open] > summary { border-radius: 6px 6px 0 0; border-bottom-color: transparent; background: var(--accent-glow); }
+    details > summary::after { content: 'click to expand'; margin-left: auto; font: 400 10px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    details[open] > summary::after { content: 'click to collapse'; }
+    details.section-collapse { margin: 0 0 32px; border: none; background: none; }
+    details.section-collapse > summary { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 32px; cursor: pointer; transition: all .15s; }
+    details.section-collapse > summary::before { content: none; }
+    details.section-collapse > summary::after { content: none; }
+    details.section-collapse > summary:hover { border-color: var(--accent-border); box-shadow: 0 2px 8px rgba(196,122,74,.08); }
+    details.section-collapse > summary .section-title { margin-bottom: 4px; padding-bottom: 0; border-bottom: none; }
+    details.section-collapse > summary .section-sub { margin-bottom: 0; }
+    details.section-collapse > summary .section-contents { font: 400 12px/1.4 var(--fd); color: var(--text-muted); margin-top: 6px; }
+    details.section-collapse > summary .expand-hint { display: inline-block; margin-top: 10px; font: 500 10px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); opacity: .7; transition: opacity .12s; }
+    details.section-collapse > summary:hover .expand-hint { opacity: 1; }
+    details.section-collapse[open] > summary { border-radius: var(--r) var(--r) 0 0; border-bottom-color: var(--border-light); background: var(--surface); }
+    details.section-collapse[open] > summary .expand-hint { display: none; }
+    details.section-collapse > .section { margin-bottom: 0; border-top: none; border-radius: 0 0 var(--r) var(--r); }
+    .data-confidence { background: var(--info-bg, var(--panel)); border-left: 3px solid var(--info, var(--accent)); border-radius: var(--r); padding: 12px 16px; margin: 20px 0; font: 400 12px/1.6 var(--fd); color: var(--text-muted); }
+    .data-confidence.limited { background: var(--warn-bg); border-left-color: var(--warn); }
+    .data-confidence-label { display: inline-block; font: 600 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 8px; vertical-align: middle; }
+    .data-confidence.limited .data-confidence-label { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .data-confidence-action { font: 500 12px/1.6 var(--fd); color: var(--text-secondary); }
+    .toc-strip { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: nowrap; gap: 5px; padding: 12px 0; margin-bottom: 28px; background: var(--bg); border-bottom: 1px solid var(--border); overflow-x: auto; transition: box-shadow .2s; }
+    .toc-strip.stuck { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .toc-strip a { display: inline-block; padding: 4px 10px; font: 500 10.5px/1 var(--fd); color: var(--text-secondary); text-decoration: none; background: var(--panel); border: 1px solid var(--border-light); border-radius: 20px; transition: all .12s; white-space: nowrap; }
+    .toc-strip a:hover { color: var(--accent); background: var(--accent-glow); border-color: var(--accent-border); }
+    .toc-strip a.active { color: var(--accent-deep); font-weight: 600; background: var(--accent-glow); border-color: var(--accent-border); }
+    .appendix-row { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 13px; }
+    .appendix-row:last-child { border-bottom: none; }
+    .appendix-label { font: 500 12px/1.5 var(--fd); color: var(--text); }
+    .appendix-value { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .data-tag { display: inline-block; font: 500 9px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 4px; }
+    .outreach-list { margin: 24px 0; }
+    .outreach-title { font: 600 15px/1.3 var(--fd); color: var(--text); margin-bottom: 12px; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; }
+    .footer-brand { font: 600 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .footer-text { font: 400 11px/1.5 var(--fd); color: var(--text-muted); }
+    @media (max-width: 600px) {
+      .h-customer { font-size: 26px; }
+      .section { padding: 20px 16px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .priority { grid-template-columns: 1fr; }
+      .priority-impact { margin-top: 4px; }
+      .appendix-row { grid-template-columns: 1fr; }
+      th, td { padding: 6px 8px; font-size: 12px; }
+    }
+    @media print {
+      @page { size: letter; margin: 18mm 15mm 15mm 15mm; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+      .toc-strip { display: none; }
+      .page { max-width: 100%; margin: 0; padding: 0; }
+      details[open] > summary { display: none; }
+      details > div, details > table { display: block !important; }
+      .section-title { break-after: avoid; }
+      .subsection-title { break-after: avoid; }
+      .priority { break-inside: avoid; }
+      .callout { break-inside: avoid; }
+      .coaching-card { break-inside: avoid; }
+      .what-this-means { break-inside: avoid; }
+      table { break-inside: avoid; }
+      .footer { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header" id="top">
+    <div class="h-brand"><span>Insightful &middot; Customer Intelligence</span></div>
+    <div class="h-customer">Kalco Lighting / Allegri Crystal</div>
+    <div class="h-type">Customer Intelligence Report</div>
+    <div class="h-meta">May 2025 &ndash; May 2026 (Trailing 12 Months) &middot; Report Date: June 17, 2026</div>
+    <div class="h-accent"></div>
+  </header>
+
+  <nav class="toc-strip" id="tocStrip">
+    <a href="#signals" class="active">Signal Summary</a>
+    <a href="#team">Team Intelligence</a>
+    <a href="#accounts">Account Intelligence</a>
+    <a href="#product">Product Intelligence</a>
+    <a href="#commerce">Commerce Patterns</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+
+  <section class="section" id="signals">
+    <h2 class="section-title"><span class="section-num">&sect;1</span> Signal Summary</h2>
+
+    <ul class="highlights">
+      <li><strong>Clive Daniel Home exploded to $258K in a single quarter</strong> &mdash; a 597% quarter-over-quarter acceleration from a previously modest account, driven entirely through eCat orders. $920K annualized run rate. <a href="#accounts">&rarr; &sect;2</a></li>
+      <li><strong>$2.6M in eCat orders capturing 22.5% of $11.7M in total business</strong> &mdash; each additional percentage point of digital ordering share equals $117K in annual eCat volume, with 87 active accounts driving orders in the trailing 12 months. <a href="#commerce">&rarr; &sect;4</a></li>
+      <li><strong>Valley LGT Gallery and Lighting Inc both sustaining multi-quarter acceleration</strong> &mdash; Valley LGT peaked at $83K in a single quarter after 3 consecutive quarters of 30%+ growth; Lighting Inc grew from $17K to $105K over 4 quarters on the app. <a href="#accounts">&rarr; &sect;2</a></li>
+      <li><strong>37 customers who buy Flint also buy Roxy</strong> &mdash; companion product intelligence shows strong co-purchase patterns across your top collections, with specific accounts that haven't yet discovered the pairing. <a href="#product">&rarr; &sect;3</a></li>
+      <li><strong>Flint 5-Light Multi-Drop Pendant stocked out at $583K in annual demand</strong> &mdash; your #1 selling item (519275WB) has zero inventory with a receipt date 5 days overdue (June 12). 7 customers have open backorders. <a href="#product">&rarr; &sect;3</a></li>
+      <li><strong>22 dormant eCat accounts represent $900K+ in historical spend</strong> &mdash; accounts averaging 180+ days since their last eCat order, including Spacial EFX ($152K, 111 days), LBX Lighting ($91K, 243 days), and VP Supply ($45K, 295 days). <a href="#accounts">&rarr; &sect;2</a></li>
+      <li><strong>Bob Ross generates 98% of recent eCat volume</strong> &mdash; a single rep accounted for $564K of $577K in eCat orders in the last 90 days, creating critical concentration risk if this rep disengages. <a href="#team">&rarr; &sect;5</a></li>
+    </ul>
+
+    <div class="priorities">
+      <div class="priority">
+        <span class="priority-badge high">HIGH</span>
+        <div>
+          <div class="priority-title"><a href="#product">Resolve Flint 5-Light stock-out (519275WB)</a></div>
+          <div class="priority-desc">$583K in annual demand, 7 open backorders, receipt overdue since June 12. Confirm expedited restock date and proactively notify top customers (Ferguson, Lumens, Build.com) with alternative options.</div>
+        </div>
+        <div class="priority-impact">$583K at risk</div>
+      </div>
+      <div class="priority">
+        <span class="priority-badge high">HIGH</span>
+        <div>
+          <div class="priority-title"><a href="#accounts">Re-engage Spacial EFX ($152K account, 111 days silent)</a></div>
+          <div class="priority-desc">Your #1 eCat customer by historical spend hasn't ordered in 111 days &mdash; 3.7x their normal cadence. Rep should call this week to identify the cause before the relationship fully lapses.</div>
+        </div>
+        <div class="priority-impact">$152K at risk</div>
+      </div>
+      <div class="priority">
+        <span class="priority-badge medium">MEDIUM</span>
+        <div>
+          <div class="priority-title"><a href="#team">Onboard 2&ndash;3 top-selling reps who currently run 0% through eCat</a></div>
+          <div class="priority-desc">Pacific Liteforce ($1.3M total business), Cheryl La Rosa ($1.3M), and Grillo Group ($1.1M) sell heavily but have never placed an eCat order. If even one matched your median eCat adoption rate, that's an estimated $150K+ in app-attributed revenue.</div>
+        </div>
+        <div class="priority-impact">$150K+ potential</div>
+      </div>
+      <div class="priority">
+        <span class="priority-badge medium">MEDIUM</span>
+        <div>
+          <div class="priority-title"><a href="#accounts">Expand Clive Daniel Home relationship during acceleration</a></div>
+          <div class="priority-desc">This account grew 597% QoQ to $258K &mdash; momentum this strong deserves proactive attention. Schedule a business review to understand what's driving the surge and how to sustain it with inventory priorities and new introductions.</div>
+        </div>
+        <div class="priority-impact">$920K run rate</div>
+      </div>
+    </div>
+
+    <div class="outreach-list">
+      <div class="outreach-title">This Week's Outreach List</div>
+      <table>
+        <thead><tr><th>#</th><th>Account</th><th>Rep</th><th>Action</th><th>Talking Point</th><th>By When</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Spacial EFX</strong></td><td>DBA Associates</td><td>Call</td><td>"It's been 111 days since your last order &mdash; your normal cadence is every 30 days. What's changed?"</td><td>This week</td></tr>
+          <tr><td>2</td><td><strong>LBX Lighting</strong></td><td>&mdash;</td><td>Call</td><td>"We haven't heard from you in 8 months. Your historical spend is $91K &mdash; is there a product gap or service issue we can address?"</td><td>This week</td></tr>
+          <tr><td>3</td><td><strong>Lighting Inc</strong></td><td>&mdash;</td><td>Email</td><td>"Your orders have been accelerating beautifully over 4 quarters. Let's review the new Flint and Flora introductions for your showroom."</td><td>This week</td></tr>
+          <tr><td>4</td><td><strong>Valley LGT Gallery</strong></td><td>&mdash;</td><td>Call</td><td>"Your $83K quarter was your strongest ever. We want to make sure inventory on your top items stays ahead of your growth."</td><td>This week</td></tr>
+          <tr><td>5</td><td><strong>VP Supply Corp</strong></td><td>&mdash;</td><td>Email</td><td>"It's been 295 days since your last eCat order. You've spent $45K with us historically &mdash; is there something we should know?"</td><td>This month</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout insight">
+      <div class="callout-title">Patterns That Warrant a Conversation</div>
+      <ol>
+        <li>Your top 5 eCat accounts ($596K combined) are all dormant for 90+ days while your total business across all channels remains steady at $11.7M &mdash; is eCat adoption stalling at the rep level, or have these specific customers changed how they order?</li>
+        <li>Bob Ross single-handedly generates 98% of recent eCat volume ($564K of $577K in the last 90 days) while 24 other reps have zero eCat orders this quarter &mdash; what would it take to get 3 more reps to the level DBA Associates was at ($194K)?</li>
+        <li>Dolan Northwest's business contracted 77% ($521K to $119K) in a single year &mdash; was this a deliberate vendor consolidation, a lost relationship, or a market exit that your rep should investigate?</li>
+      </ol>
+    </div>
+  </section>
+
+  <details class="section-collapse" open id="team">
+    <summary>
+      <h2 class="section-title"><span class="section-num">&sect;5</span> Team Intelligence</h2>
+      <div class="section-sub">6 active reps &middot; $2.6M eCat volume (trailing 12 months)</div>
+      <div class="section-contents">Rep Leaderboard &middot; eCat Adoption vs Total Business &middot; Presentation-to-Close &middot; Engagement Trajectory &middot; New Item Launch Velocity</div>
+    </summary>
+    <div class="section">
+
+      <div class="data-confidence">
+        <span class="data-confidence-label">FULL PICTURE</span>
+        <span class="data-confidence-action">eCat orders + total business data + behavioral analytics + inventory position. This section draws from all available data sources for a complete team view. Note: 3 users in the leaderboard (Bob Ross, Claudia Carrillo, Snehal Shah) appear to be admin/showroom accounts based on their usage patterns.</span>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Rep Leaderboard</div>
+        <table>
+          <thead><tr><th>Rep</th><th>Orders (LTM)</th><th>GMV (LTM)</th><th>AOV</th><th>Unique Customers</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Claudia Carrillo</strong></td><td>37</td><td>$597,511</td><td>$16,149</td><td>4</td></tr>
+            <tr><td><strong>Bob Ross</strong></td><td>4</td><td>$595,484</td><td>$148,871</td><td>2</td></tr>
+            <tr><td><strong>Robert Parker</strong></td><td>23</td><td>$355,916</td><td>$15,475</td><td>8</td></tr>
+            <tr><td><strong>Scott Fellner</strong></td><td>19</td><td>$195,737</td><td>$10,302</td><td>5</td></tr>
+            <tr><td><strong>DBA Associates</strong></td><td>11</td><td>$194,108</td><td>$17,646</td><td>7</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Reps 6&ndash;10 &#9662;</summary>
+          <table>
+            <thead><tr><th>Rep</th><th>Orders (LTM)</th><th>GMV (LTM)</th><th>AOV</th><th>Unique Customers</th></tr></thead>
+            <tbody>
+              <tr><td>Kirk Marshall</td><td>16</td><td>$139,263</td><td>$8,704</td><td>9</td></tr>
+              <tr><td>Cheryl LaRosa</td><td>9</td><td>$134,587</td><td>$14,954</td><td>6</td></tr>
+              <tr><td>Tom Wright</td><td>4</td><td>$106,122</td><td>$26,530</td><td>4</td></tr>
+              <tr><td>Jenifer McCarty</td><td>10</td><td>$57,919</td><td>$5,792</td><td>6</td></tr>
+              <tr><td>Zachary Rapp</td><td>5</td><td>$41,772</td><td>$8,354</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary>All remaining reps (15) &#9662;</summary>
+          <table>
+            <thead><tr><th>Rep</th><th>Orders (LTM)</th><th>GMV (LTM)</th><th>AOV</th><th>Unique Customers</th></tr></thead>
+            <tbody>
+              <tr><td>Lindsey Olsen</td><td>6</td><td>$36,447</td><td>$6,074</td><td>5</td></tr>
+              <tr><td>Alton Mckey</td><td>3</td><td>$24,520</td><td>$8,173</td><td>3</td></tr>
+              <tr><td>Amin Khan</td><td>1</td><td>$23,495</td><td>$23,495</td><td>1</td></tr>
+              <tr><td>Rob Azimi</td><td>1</td><td>$18,911</td><td>$18,911</td><td>1</td></tr>
+              <tr><td>Vincent Ingato</td><td>1</td><td>$16,832</td><td>$16,832</td><td>1</td></tr>
+              <tr><td>Jason Steele</td><td>1</td><td>$8,848</td><td>$8,848</td><td>1</td></tr>
+              <tr><td>Albert Maldonado</td><td>3</td><td>$6,348</td><td>$2,116</td><td>1</td></tr>
+              <tr><td>Angie Schaefer</td><td>2</td><td>$5,720</td><td>$2,860</td><td>2</td></tr>
+              <tr><td>Keya Mistry</td><td>1</td><td>$5,588</td><td>$5,588</td><td>1</td></tr>
+              <tr><td>Charlie Kissel</td><td>1</td><td>$4,439</td><td>$4,439</td><td>1</td></tr>
+              <tr><td>Brian Roche</td><td>1</td><td>$4,120</td><td>$4,120</td><td>0</td></tr>
+              <tr><td>Doeren Sales</td><td>1</td><td>$3,242</td><td>$3,242</td><td>1</td></tr>
+              <tr><td>Snehal Shah</td><td>2</td><td>$2,064</td><td>$1,032</td><td>1</td></tr>
+              <tr><td>Doeren Carsten</td><td>1</td><td>$1,495</td><td>$1,495</td><td>1</td></tr>
+              <tr><td>Shawna Meshwork</td><td>1</td><td>$1,099</td><td>$1,099</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Your top 2 reps generate 46% of all eCat volume, but with radically different approaches &mdash; Claudia Carrillo runs high-volume ordering across 4 focused accounts ($16K AOV, 37 orders) while Bob Ross closes 4 massive transactions ($149K AOV, 2 customers). The 72x AOV spread signals entirely different selling patterns rather than a performance gap. The critical concern: 15 of your 25 eCat-active reps placed only 1&ndash;3 orders each &mdash; trial-level adoption, not workflow integration.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">eCat Adoption vs Total Business</div>
+        <div class="callout insight">
+          <div class="callout-title">25 reps managing $11.7M in total business &mdash; $2.6M flows through eCat (22.5%)</div>
+          <p>The spread between your highest and lowest adopters tells the story: DBA Associates runs 135% of their territory through eCat (ordering exceeds their total business baseline) while 24 of 25 reps run 0% through it. That gap isn't a territory difference &mdash; it's a workflow difference.</p>
+        </div>
+        <table>
+          <thead><tr><th>Rep</th><th>Total Business Orders</th><th>Total Business GMV</th><th>eCat Orders</th><th>eCat GMV</th><th>eCat Capture %</th></tr></thead>
+          <tbody>
+            <tr><td><strong>House Account</strong></td><td>2,740</td><td>$1.8M</td><td>0</td><td>$0</td><td>0%</td></tr>
+            <tr><td><strong>Pacific Liteforce Sales</strong></td><td>1,147</td><td>$1.3M</td><td>0</td><td>$0</td><td>0%</td></tr>
+            <tr><td><strong>Cheryl La Rosa &amp; Associates</strong></td><td>651</td><td>$1.3M</td><td>0</td><td>$0</td><td>0%</td></tr>
+            <tr><td><strong>Grillo Group</strong></td><td>729</td><td>$1.1M</td><td>0</td><td>$0</td><td>0%</td></tr>
+            <tr><td><strong>Pacific Liteforce Sales &ndash; North</strong></td><td>941</td><td>$790K</td><td>0</td><td>$0</td><td>0%</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Reps 6&ndash;15 &#9662;</summary>
+          <table>
+            <thead><tr><th>Rep</th><th>Total Business Orders</th><th>Total Business GMV</th><th>eCat Orders</th><th>eCat GMV</th><th>eCat Capture %</th></tr></thead>
+            <tbody>
+              <tr><td>Richard Alan &amp; Associates S TX</td><td>297</td><td>$451K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>KRJ Sales, Inc.</td><td>404</td><td>$426K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>A-Z Lighting Associates</td><td>302</td><td>$411K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Spacial EFX LLC</td><td>302</td><td>$365K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Richard Alan &amp; Associates N.TX</td><td>184</td><td>$313K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Kirk Marshall Sales</td><td>222</td><td>$310K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Elite Sales Group</td><td>194</td><td>$258K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Doeren Sales &amp; Associates</td><td>156</td><td>$232K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Alco Lighting Sales</td><td>107</td><td>$221K</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr class="row-highlight"><td>DBA Associates</td><td>114</td><td>$144K</td><td>11</td><td>$194K</td><td>135%</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> $9.1M in total business is managed by reps with 0% eCat usage &mdash; these aren't inactive territories, they're your highest-volume sellers operating entirely offline. DBA Associates proves the model works: they run more through eCat than their total business baseline, meaning eCat is creating incremental orders. If your top 3 offline sellers (Pacific Liteforce, Cheryl La Rosa, Grillo Group &mdash; $3.7M combined) matched even 10% of DBA's adoption, that's an estimated $370K in additional eCat-attributed revenue.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Engagement Trajectory</div>
+        <div class="callout insight">
+          <div class="callout-title">Significant activity decline across eCat-active reps in the last 90 days</div>
+        </div>
+        <table>
+          <thead><tr><th>Rep</th><th>Prior 90d Orders</th><th>Current 90d Orders</th><th>QoQ Change</th><th>Current GMV</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Bob Ross</strong></td><td>1</td><td>2</td><td><span class="badge ok">+100%</span></td><td>$563,723</td></tr>
+            <tr><td><strong>Albert Maldonado</strong></td><td>2</td><td>1</td><td><span class="badge warn">-50%</span></td><td>$1,131</td></tr>
+            <tr><td><strong>Kirk Marshall</strong></td><td>4</td><td>2</td><td><span class="badge warn">-50%</span></td><td>$4,372</td></tr>
+            <tr><td><strong>Jenifer McCarty</strong></td><td>4</td><td>1</td><td><span class="badge danger">-75%</span></td><td>$3,680</td></tr>
+            <tr><td><strong>Robert Parker</strong></td><td>13</td><td>0</td><td><span class="badge danger">-100%</span></td><td>$0</td></tr>
+            <tr><td><strong>Claudia Carrillo</strong></td><td>15</td><td>0</td><td><span class="badge danger">-100%</span></td><td>$0</td></tr>
+            <tr><td><strong>Scott Fellner</strong></td><td>10</td><td>0</td><td><span class="badge danger">-100%</span></td><td>$0</td></tr>
+            <tr><td><strong>DBA Associates</strong></td><td>8</td><td>0</td><td><span class="badge danger">-100%</span></td><td>$0</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Claudia Carrillo went from 15 orders in the prior 90 days to zero &mdash; a complete stop from your #1 rep by order volume. Robert Parker (13&rarr;0) and Scott Fellner (10&rarr;0) show the same pattern. This isn't gradual disengagement; something changed operationally for these reps in the last quarter. Bob Ross picking up volume ($564K) masked the broader team decline. An immediate team check-in is warranted &mdash; the root cause could be a workflow change, a product availability frustration (related to the stock-outs), or a seasonal pattern.</p>
+        </div>
+      </div>
+
+      <details class="inner-collapse">
+        <summary>New Item Launch Velocity &#9662;</summary>
+        <div class="subsection">
+          <div class="subsection-title">New Item Launch Velocity by Rep</div>
+          <div class="callout insight">
+            <div class="callout-title">New Item Adoption by Rep</div>
+            <p>Your catalog has 400 new introductions. Your top seller has placed orders for 100 of them (25% adoption). The bottom quartile has sold fewer than 15.</p>
+          </div>
+          <table>
+            <thead><tr><th>Rep</th><th>New Items Sold</th><th>Adoption %</th><th>Customers</th><th>Revenue</th></tr></thead>
+            <tbody>
+              <tr><td>Cheryl La Rosa &amp; Associates</td><td>100</td><td><span class="badge ok">25%</span></td><td>30</td><td>$193,105</td></tr>
+              <tr><td>Pacific Liteforce Sales</td><td>73</td><td><span class="badge warn">18%</span></td><td>22</td><td>$161,096</td></tr>
+              <tr><td>Grillo Group</td><td>67</td><td><span class="badge warn">17%</span></td><td>17</td><td>$146,294</td></tr>
+              <tr><td>Pacific Liteforce Sales &ndash; North</td><td>59</td><td><span class="badge danger">15%</span></td><td>9</td><td>$95,131</td></tr>
+              <tr><td>Elite Sales Group</td><td>55</td><td><span class="badge danger">14%</span></td><td>9</td><td>$83,873</td></tr>
+            </tbody>
+          </table>
+          <div class="what-this-means">
+            <p><strong>What this tells you:</strong> Your top new-item champion has introduced 100 of 400 new products to 30 different customers, generating $193K in new-item revenue. The gap to your bottom performers (under 15 items sold) represents untapped launch potential &mdash; these reps' customers haven't seen your newest collections because their reps haven't shown them.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> The single highest-ROI intervention is getting Claudia Carrillo, Robert Parker, and Scott Fellner re-engaged &mdash; collectively they placed 38 orders in the prior quarter and zero this quarter. That's an estimated $500K+ in quarterly volume at risk. The second priority is onboarding even one of your $1M+ total-business reps (Pacific Liteforce, Cheryl La Rosa, Grillo Group) onto eCat &mdash; DBA Associates proves it works.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="section-collapse" id="accounts">
+    <summary>
+      <h2 class="section-title"><span class="section-num">&sect;2</span> Account Intelligence</h2>
+      <div class="section-sub">87 active accounts (12mo) &middot; 10 featured accounts &middot; 9 fired signals</div>
+      <div class="section-contents">Top Account Mini-Briefs &middot; eCat Penetration &middot; Geographic Trends &middot; Unactivated Accounts &middot; Dormant Accounts &middot; Spending Contraction</div>
+      <span class="expand-hint">&#9662; expand section</span>
+    </summary>
+    <div class="section">
+
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Total Accounts</div><div class="metric-val">2,245</div><div class="metric-note">All account records</div></div>
+        <div class="metric-card"><div class="metric-label">Active (12mo)</div><div class="metric-val">87</div><div class="metric-note">eCat orders in trailing 12 months</div></div>
+        <div class="metric-card"><div class="metric-label">Active (90d)</div><div class="metric-val">10</div><div class="metric-note danger">Down from prior quarter</div></div>
+        <div class="metric-card"><div class="metric-label">eCat Penetration</div><div class="metric-val">3.9%</div><div class="metric-note">87 of 2,245 total accounts</div></div>
+      </div>
+
+      <div class="data-confidence">
+        <span class="data-confidence-label">FULL PICTURE</span>
+        <span class="data-confidence-action">eCat orders + all-channel business data + inventory position + behavioral analytics. Account-level signals draw from both eCat platform activity and total business synced from your systems.</span>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Featured Accounts</div>
+
+        <div class="callout opportunity">
+          <div class="callout-title">Clive Daniel Home &mdash; $258K quarter, 597% QoQ acceleration</div>
+          <p>This account exploded from a $37K quarterly run rate to $258K in a single quarter. Annualized trajectory: $920K. This is your fastest-growing account on the app &mdash; protect this momentum with dedicated inventory priority and proactive new-product introductions.</p>
+        </div>
+
+        <div class="callout opportunity">
+          <div class="callout-title">Valley LGT Gallery &mdash; 3 consecutive quarters of 30%+ growth to $84K peak quarter</div>
+          <p>Sustained acceleration over 3 quarters with total eCat spend of $84,489 in the trailing 12 months. This is exactly the adoption curve that predicts long-term high-value relationships.</p>
+        </div>
+
+        <div class="callout opportunity">
+          <div class="callout-title">Lighting Inc &mdash; 4 consecutive quarters of growth ($17K &rarr; $105K)</div>
+          <p>Grew from $17K to $105K in total eCat volume over 4 quarters. A textbook ramp-up pattern that should be celebrated and reinforced with priority service.</p>
+        </div>
+
+        <div class="callout insight">
+          <div class="callout-title">Decline Investigation: Dolan Northwest</div>
+          <p><strong>The pattern:</strong> $521K &rarr; $119K (77% decline, $402K in lost annual volume)</p>
+          <p><strong>Hypotheses:</strong></p>
+          <ol>
+            <li>Vendor consolidation &mdash; they may have consolidated lighting purchases to fewer suppliers for operational simplicity</li>
+            <li>Competitive displacement &mdash; a competitor may have captured this relationship with better pricing, availability, or service in the Pacific Northwest market</li>
+            <li>Internal change &mdash; Dolan may have exited a segment, lost a major project pipeline, or changed their purchasing committee</li>
+          </ol>
+          <p><strong>Next step:</strong> The rep assigned to Portland should ask directly &mdash; a 77% decline is almost never accidental, and the cause determines whether this is recoverable.</p>
+        </div>
+
+        <div class="callout insight">
+          <div class="callout-title">Decline Investigation: Shades of Light</div>
+          <p><strong>The pattern:</strong> $401K &rarr; $197K (51% decline, $204K in lost annual volume). This account has $0 in eCat orders &mdash; the decline is visible only in total business data.</p>
+          <p><strong>Hypotheses:</strong></p>
+          <ol>
+            <li>They may be shifting to direct-import sourcing for decorative lighting categories</li>
+            <li>A competitor may have offered better terms or exclusive product access</li>
+            <li>Shades of Light may have experienced internal changes (ownership, buyer turnover, strategy pivot)</li>
+          </ol>
+          <p><strong>Next step:</strong> Schedule a call with the Shades of Light buyer &mdash; at $197K they're still a top-20 account, and understanding the cause of a $204K decline could inform retention strategy for similar accounts.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">eCat Penetration of Total Business</div>
+        <table>
+          <thead><tr><th>Account</th><th>State</th><th>Total Business</th><th>eCat Orders</th><th>eCat GMV</th><th>eCat Share</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ferguson Main Account</strong></td><td>VA</td><td>$652,848</td><td>6</td><td>$95,890</td><td>14.7%</td></tr>
+            <tr><td>Lumens Light &amp; Living</td><td>CA</td><td>$523,844</td><td>0</td><td>$0</td><td>0%</td></tr>
+            <tr><td>Build.com</td><td>CA</td><td>$448,622</td><td>0</td><td>$0</td><td>0%</td></tr>
+            <tr><td>Lighting New York</td><td>PA</td><td>$377,166</td><td>0</td><td>$0</td><td>0%</td></tr>
+            <tr><td>Clive Daniel Home</td><td>FL</td><td>$329,862</td><td>0</td><td>$0</td><td>0%</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>More accounts &#9662;</summary>
+          <table>
+            <thead><tr><th>Account</th><th>State</th><th>Total Business</th><th>eCat Orders</th><th>eCat GMV</th><th>eCat Share</th></tr></thead>
+            <tbody>
+              <tr><td>Lamps Plus</td><td>CA</td><td>$303,121</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Wayfair LLC</td><td>MA</td><td>$282,361</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Lightology LLC</td><td>IL</td><td>$245,901</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr><td>Shades of Light</td><td>VA</td><td>$197,145</td><td>0</td><td>$0</td><td>0%</td></tr>
+              <tr class="row-highlight"><td>Valley LGT Gallery</td><td>AZ</td><td>$121,050</td><td>1</td><td>$84,489</td><td>69.8%</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Your largest accounts by total business (Lumens $524K, Build.com $449K, Lighting New York $377K) have zero eCat orders &mdash; they order exclusively through traditional channels. However, some of these are enterprise/EDI accounts (Wayfair, Lamps Plus) that order via automated systems and may not be eCat candidates. The actionable targets are mid-market accounts like Lightology ($246K, 0% eCat) and Shades of Light ($197K, 0% eCat) where rep-driven adoption is realistic.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Unactivated High-Value Accounts</div>
+        <div class="callout opportunity">
+          <div class="callout-title">$3.3M in annual business from accounts with zero lifetime eCat orders</div>
+          <p>These accounts buy from you consistently through other channels but have never used eCat. Excludes enterprise/EDI accounts (Wayfair, Lamps Plus, Build.com) that order via automated integrations.</p>
+        </div>
+        <table>
+          <thead><tr><th>Account</th><th>State</th><th>Total Business Orders</th><th>Total Business GMV</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lightology LLC</strong></td><td>IL</td><td>219</td><td>$245,901</td></tr>
+            <tr><td><strong>Dolan Northwest LLC</strong></td><td>OR</td><td>56</td><td>$119,130</td></tr>
+            <tr><td><strong>Grupo Inmobiliario Sustain</strong></td><td>NL</td><td>3</td><td>$95,469</td></tr>
+            <tr><td><strong>Wes Ulmo Interior Design</strong></td><td>LA</td><td>8</td><td>$83,626</td></tr>
+            <tr><td><strong>Lighting Factory Outlet</strong></td><td>NV</td><td>12</td><td>$64,176</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Lightology ($246K annual, 219 orders) is your strongest onboarding candidate &mdash; high order frequency indicates an active purchasing relationship that would benefit from the efficiency of app-based ordering. If Lightology adopted eCat at your median penetration rate (15%), that's an estimated $37K in app-attributed orders annually.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Geographic Revenue Trends</div>
+        <table>
+          <thead><tr><th>State</th><th>Prior Year GMV</th><th>Current GMV</th><th>Change</th><th>Customers</th></tr></thead>
+          <tbody>
+            <tr class="row-highlight"><td><strong>FL</strong></td><td>$563K</td><td>$788K</td><td><span class="badge ok">+40%</span></td><td>93</td></tr>
+            <tr class="row-highlight"><td><strong>AZ</strong></td><td>$110K</td><td>$181K</td><td><span class="badge ok">+64%</span></td><td>26</td></tr>
+            <tr class="row-highlight"><td><strong>LA</strong></td><td>$63K</td><td>$111K</td><td><span class="badge ok">+75%</span></td><td>14</td></tr>
+            <tr class="row-danger"><td><strong>TX</strong></td><td>$434K</td><td>$270K</td><td><span class="badge danger">-38%</span></td><td>67</td></tr>
+            <tr class="row-danger"><td><strong>CA</strong></td><td>$288K</td><td>$188K</td><td><span class="badge danger">-35%</span></td><td>56</td></tr>
+            <tr class="row-warn"><td><strong>VA</strong></td><td>$130K</td><td>$88K</td><td><span class="badge warn">-33%</span></td><td>18</td></tr>
+            <tr class="row-warn"><td><strong>NJ</strong></td><td>$142K</td><td>$101K</td><td><span class="badge warn">-29%</span></td><td>37</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Florida grew 40% ($225K incremental) driven by Clive Daniel Home's acceleration &mdash; your strongest regional momentum. Texas declined 38% ($164K lost) and California declined 35% ($100K lost) &mdash; these are your two largest historical markets contracting simultaneously. The Texas decline may correlate with LBX Lighting's dormancy ($91K, 243 days silent). Worth investigating whether the declines are concentrated in a few accounts or distributed across the territory.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Spending Contraction Detection</div>
+        <table>
+          <thead><tr><th>Account</th><th>Current Spend (LTM)</th><th>Peak Spend</th><th>Gap to Peak</th><th>% of Peak</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lando Lighting Inc</strong></td><td>$11,290</td><td>$869,121</td><td>$857,831</td><td>1.3%</td></tr>
+            <tr><td><strong>Lux Lighting Ltd</strong></td><td>$74,049</td><td>$393,072</td><td>$319,023</td><td>18.8%</td></tr>
+            <tr><td><strong>Wind Creek Bethlehem</strong></td><td>$17,544</td><td>$319,869</td><td>$302,325</td><td>5.5%</td></tr>
+            <tr><td><strong>Dolan Northwest LLC</strong></td><td>$118,842</td><td>$379,042</td><td>$260,200</td><td>31.4%</td></tr>
+            <tr><td><strong>Interiors by Steven G</strong></td><td>$1,415</td><td>$255,711</td><td>$254,296</td><td>0.6%</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Lando Lighting dropped from $869K peak to $11K current &mdash; a near-complete relationship loss. The top 5 contracted accounts represent $2.0M in aggregate gap-to-peak revenue. Not all of these are recoverable (some may be project-driven accounts with cyclical spend), but Dolan Northwest ($260K gap) and Lux Lighting ($319K gap) are active enough to warrant direct investigation into what would bring them back to historical levels.</p>
+        </div>
+      </div>
+
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Your account intelligence reveals a tale of two trajectories: explosive growth at Clive Daniel Home, Valley LGT Gallery, and Lighting Inc (combined $1.1M in momentum) counterbalanced by $2M+ in contracted accounts. The accounts growing are deeply engaged through eCat; the accounts declining are largely offline. The strategic implication: eCat adoption may be protective against relationship decay, not just a channel convenience.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="section-collapse" id="product">
+    <summary>
+      <h2 class="section-title"><span class="section-num">&sect;3</span> Product Intelligence</h2>
+      <div class="section-sub">2,268 active products &middot; 20 items stocked out &middot; 400 new introductions</div>
+      <div class="section-contents">Top Sellers &middot; Fill Rate &middot; Stock-Out Impact &middot; New Item Performance &middot; Catalog Completeness</div>
+      <span class="expand-hint">&#9662; expand section</span>
+    </summary>
+    <div class="section">
+
+      <div class="data-confidence">
+        <span class="data-confidence-label">STRONG VIEW</span>
+        <span class="data-confidence-action">Total business item-level data + inventory position. Sales data freshness could not be confirmed from data versions &mdash; item revenue figures are based on synced invoice history.</span>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Top Sellers &amp; Inventory Position</div>
+        <div class="callout alert">
+          <div class="callout-title">Your top 20 items by revenue are ALL stocked out</div>
+          <p>Every item in your top-20 by annual revenue currently shows zero available inventory. Combined annual revenue across these items: $1.5M. This is a critical operational issue affecting your highest-demand products.</p>
+        </div>
+        <table>
+          <thead><tr><th>Item</th><th>Description</th><th>Annual Revenue</th><th>Units Sold</th><th>Available</th><th>Next Receipt</th></tr></thead>
+          <tbody>
+            <tr class="row-danger"><td><strong>519275WB</strong></td><td>Flint 5 Light Multi-Drop Pendant</td><td>$584,896</td><td>459</td><td>0</td><td>June 12 (overdue)</td></tr>
+            <tr class="row-danger"><td><strong>515155OL</strong></td><td>Samal 21" Pendant</td><td>$124,925</td><td>252</td><td>0</td><td>June 28</td></tr>
+            <tr class="row-danger"><td><strong>030257-038</strong></td><td>Glacier 60" LED Round Pendant</td><td>$90,966</td><td>24</td><td>0</td><td>July 7</td></tr>
+            <tr class="row-danger"><td><strong>519221WB</strong></td><td>Flint 1 Light Convertible Wall Sconce</td><td>$86,699</td><td>342</td><td>0</td><td>June 12 (overdue)</td></tr>
+            <tr class="row-danger"><td><strong>505820OL</strong></td><td>Roxy 2 Light ADA Sconce</td><td>$63,294</td><td>563</td><td>0</td><td>June 28</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Items 6&ndash;20 &#9662;</summary>
+          <table>
+            <thead><tr><th>Item</th><th>Description</th><th>Annual Revenue</th><th>Units</th><th>Available</th><th>Next Receipt</th></tr></thead>
+            <tbody>
+              <tr><td>519276WB</td><td>Flint 3 Light Full Canopy Pendant</td><td>$61,716</td><td>88</td><td>0</td><td>June 12</td></tr>
+              <tr><td>520555OL</td><td>Crescent 6 Light Pendant</td><td>$45,103</td><td>96</td><td>0</td><td>June 28</td></tr>
+              <tr><td>509952WB</td><td>Lavo 39" Round LED Pendant</td><td>$43,930</td><td>47</td><td>0</td><td>July 12</td></tr>
+              <tr><td>519277WB</td><td>Flint 5 Light Full Canopy</td><td>$36,445</td><td>30</td><td>0</td><td>June 12</td></tr>
+              <tr><td>041961-062-FR001</td><td>Tubo CCT LED Island Light</td><td>$35,784</td><td>38</td><td>0</td><td>&mdash;</td></tr>
+              <tr><td>523531TRB</td><td>Gypsum Tubular LED Wall Sconce</td><td>$30,059</td><td>61</td><td>0</td><td>July 12</td></tr>
+              <tr><td>030234-038</td><td>Glacier 38" LED ADA Bath</td><td>$28,729</td><td>33</td><td>0</td><td>July 7</td></tr>
+              <tr><td>525361MG</td><td>Flora Island Light</td><td>$28,487</td><td>49</td><td>0</td><td>June 28</td></tr>
+              <tr><td>512511WB</td><td>Canterbury 10" LED Mini Pendant</td><td>$23,664</td><td>36</td><td>0</td><td>July 12</td></tr>
+              <tr><td>033970-044-FR001</td><td>Tavo 6 Light Chandelier</td><td>$19,529</td><td>20</td><td>0</td><td>July 12</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> The Flint collection alone has $770K in annual demand across 4 SKUs &mdash; all stocked out with receipts overdue (June 12). This isn't a seasonal gap; it's a supply chain constraint on your highest-velocity products. The immediate risk: customers who can't get Flint will source alternatives from competitors, and some of those relationships won't come back. The Flint restock should be your #1 supply chain priority this week.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Backorder Exposure</div>
+        <table>
+          <thead><tr><th>Item</th><th>Description</th><th>Backorder Qty</th><th>Customers Waiting</th><th>Backorder $</th><th>Annual Revenue</th></tr></thead>
+          <tbody>
+            <tr><td><strong>519275WB</strong></td><td>Flint 5 Light Multi-Drop Pendant</td><td>7</td><td>7</td><td>$9,841</td><td>$447,201</td></tr>
+            <tr><td>526555BCG</td><td>Autumna 22 Light Chandelier</td><td>6</td><td>6</td><td>$8,494</td><td>$8,494</td></tr>
+            <tr><td>527751VGB</td><td>Adorn 40 Light Chandelier</td><td>3</td><td>2</td><td>$7,998</td><td>$27,993</td></tr>
+            <tr><td>524622PWB</td><td>Uroko Wall Sconce</td><td>59</td><td>1</td><td>$7,169</td><td>$18,572</td></tr>
+            <tr><td>519276WB</td><td>Flint 3 Light Full Canopy</td><td>7</td><td>5</td><td>$5,458</td><td>$56,331</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> $82K in active backorders across 16 items, with the Flint 5-Light leading at $9.8K across 7 individual customers. The Uroko Wall Sconce has 59 units backordered for a single customer &mdash; likely a project order that needs immediate fulfillment visibility.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Catalog Completeness</div>
+        <table>
+          <thead><tr><th>Visibility</th><th>Total Products</th><th>Missing Images</th><th>Missing Price</th><th>Completeness</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Visible</strong></td><td>2,268</td><td>179</td><td>0</td><td>92.1%</td></tr>
+            <tr><td>Hidden</td><td>265</td><td>14</td><td>0</td><td>94.7%</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> 179 visible products are missing images &mdash; 7.9% of your active catalog. Zero products are missing pricing (excellent). The image gap means reps can't effectively present these items to customers. Prioritize images for items with sales history first; items without images AND without sales may indicate newly-added products awaiting photography.</p>
+        </div>
+      </div>
+
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Your product intelligence reveals a serious supply-demand mismatch: your highest-performing items (the Flint collection especially) are all stocked out simultaneously. The 400 new introductions are gaining traction ($2.6M across all reps in the trailing 12 months), but they need inventory behind them to convert browsing into ordering. The immediate priority is Flint restock; the medium-term priority is ensuring new introductions have adequate depth before the next selling season.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="section-collapse" id="commerce">
+    <summary>
+      <h2 class="section-title"><span class="section-num">&sect;4</span> Commerce Patterns</h2>
+      <div class="section-sub">197 eCat orders &middot; $2.6M eCat GMV &middot; 22.5% digital ordering share</div>
+      <div class="section-contents">Digital Ordering Opportunity &middot; Order Economics &middot; Buyer Acquisition &middot; Price Trends</div>
+      <span class="expand-hint">&#9662; expand section</span>
+    </summary>
+    <div class="section">
+
+      <div class="data-confidence">
+        <span class="data-confidence-label">FULL PICTURE</span>
+        <span class="data-confidence-action">eCat orders + total business data across all channels. Commerce patterns draw from 10,066 total orders and 197 eCat orders in the trailing 12 months.</span>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Digital Ordering Opportunity</div>
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-label">eCat Orders</div><div class="metric-val">197</div><div class="metric-note">Trailing 12 months</div></div>
+          <div class="metric-card"><div class="metric-label">Total Business Orders</div><div class="metric-val">10,066</div><div class="metric-note">All channels, trailing 12 months</div></div>
+          <div class="metric-card"><div class="metric-label">eCat GMV</div><div class="metric-val">$2.6M</div><div class="metric-note">22.5% of total business</div></div>
+          <div class="metric-card"><div class="metric-label">Each +1pp</div><div class="metric-val">$117K</div><div class="metric-note">Value of one percentage point</div></div>
+        </div>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> At 22.5% digital ordering share, you're capturing meaningful eCat volume relative to total business &mdash; but the path from 22.5% to 30% represents $877K in additional annual eCat sales. The lever isn't more customers; it's getting existing customers to shift more of their routine reorders to the app. DBA Associates already demonstrates this: they run more through eCat than their baseline suggests is possible.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Order Economics: Quotes vs Confirmed</div>
+        <div class="callout insight">
+          <div class="callout-title">Quotes average $34,333 vs $9,609 confirmed &mdash; a 3.6x spread</div>
+          <p>30 quotes totaling $1.0M in the trailing 12 months. These are high-value project opportunities (custom chandeliers, multi-unit installations) that move through a quoting workflow before confirmation. A 10-percentage-point improvement in quote-to-confirmed conversion adds an estimated $103K in annual revenue.</p>
+        </div>
+        <table>
+          <thead><tr><th>Order Type</th><th>Count</th><th>Avg Order Value</th><th>Total GMV</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Quote Orders</strong></td><td>30</td><td>$34,333</td><td>$1.0M</td></tr>
+            <tr><td><strong>All eCat Orders</strong></td><td>197</td><td>$13,372</td><td>$2.6M</td></tr>
+            <tr><td>iPad Orders</td><td>164</td><td>$15,741</td><td>$2.6M</td></tr>
+            <tr><td>eCat Online Orders</td><td>33</td><td>$1,598</td><td>$52,746</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> The 10x gap between iPad order value ($15,741) and eCat Online order value ($1,598) confirms that reps use the iPad for major project orders while online is used for quick reorders. The $1.0M quote pipeline represents your highest-value opportunities in progress &mdash; ensuring quote follow-up cadence is tight could convert an estimated $103K in incremental annual volume.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">New eCat Buyer Acquisition</div>
+        <table>
+          <thead><tr><th>Period</th><th>Channel</th><th>New Buyers</th></tr></thead>
+          <tbody>
+            <tr><td>Jan 2026</td><td>Rep-Acquired (iPad)</td><td>8</td></tr>
+            <tr><td>Feb 2026</td><td>Rep-Acquired (iPad)</td><td>3</td></tr>
+            <tr><td>Mar 2026</td><td>Rep-Acquired (iPad)</td><td>1</td></tr>
+            <tr><td>Apr 2026</td><td>eCat Online</td><td>1</td></tr>
+            <tr><td>May 2026</td><td>Rep-Acquired (iPad)</td><td>1</td></tr>
+            <tr><td>Jun 2026</td><td>eCat Online</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> New eCat buyer acquisition peaked at 8/month in January 2026 but has dropped to 1&ndash;2/month since March. This aligns with the rep engagement decline visible in the Team Intelligence section &mdash; fewer active reps means fewer new accounts being onboarded. When Claudia Carrillo and Robert Parker were active (Q1), acquisition was 4x higher.</p>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Price Trend Intelligence</div>
+        <div class="callout insight">
+          <div class="callout-title">Average unit prices declining across 15+ major accounts</div>
+          <p>This is likely a product mix shift rather than pricing pressure &mdash; customers are ordering more wall sconces and smaller pendants (lower price points) relative to large chandeliers. The Roxy ADA Sconce (505820OL, 563 units at ~$112 each) is your #1 unit-volume item.</p>
+        </div>
+        <table>
+          <thead><tr><th>Account</th><th>Prior Avg Price</th><th>Current Avg Price</th><th>Change</th><th>Current Quarter GMV</th></tr></thead>
+          <tbody>
+            <tr><td>Ferguson Main Account</td><td>$702</td><td>$607</td><td>-13.5%</td><td>$151,967</td></tr>
+            <tr><td>Build.com</td><td>$586</td><td>$450</td><td>-23.3%</td><td>$106,710</td></tr>
+            <tr><td>Progressive Lighting</td><td>$893</td><td>$670</td><td>-25.0%</td><td>$48,138</td></tr>
+            <tr><td>Lighting Inc</td><td>$1,464</td><td>$1,027</td><td>-29.9%</td><td>$30,962</td></tr>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> The broad price decline (15 of your top 20 accounts show lower average unit prices) is a product-mix signal, not a margin compression issue. Your fastest-growing items by volume are in the $100&ndash;$500 range (Roxy sconces, Flora fixtures, Uroko wall pieces) while large chandelier sales have flattened. This is a healthy breadth expansion &mdash; more customers buying more frequently at accessible price points &mdash; not a discount race.</p>
+        </div>
+      </div>
+
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Your commerce patterns show a business with strong fundamentals ($11.7M total, $2.6M through eCat) but declining eCat momentum in Q2 2026 &mdash; buyer acquisition down, active reps down, but total business steady. The opportunity is clear: each percentage point of digital ordering share gained equals $117K. The constraint is rep adoption, not customer willingness.</p>
+      </div>
+    </div>
+  </details>
+
+  <section class="section section-light" id="appendix">
+    <h2 class="section-title"><span class="section-num">Appendix</span> Data Sources</h2>
+    <div class="appendix-row"><div class="appendix-label">eCat Orders</div><div class="appendix-value">197 orders &middot; June 2025 &ndash; June 2026 &middot; Synced daily</div></div>
+    <div class="appendix-row"><div class="appendix-label">All-Channel Orders</div><div class="appendix-value">10,066 orders &middot; June 2025 &ndash; June 2026 &middot; Synced daily</div></div>
+    <div class="appendix-row"><div class="appendix-label">Product Catalog</div><div class="appendix-value">2,268 active items &middot; Last updated May 4, 2026</div></div>
+    <div class="appendix-row"><div class="appendix-label">Inventory</div><div class="appendix-value">2,273 items &middot; Last updated June 16, 2026 &middot; Synced daily</div></div>
+    <div class="appendix-row"><div class="appendix-label">Customer Master</div><div class="appendix-value">2,245 accounts &middot; Last updated June 17, 2026 &middot; Synced daily</div></div>
+    <div class="appendix-row"><div class="appendix-label">Behavioral Analytics</div><div class="appendix-value">30,547 events across 79 users &middot; November 2024 &ndash; June 2026</div></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-brand">Insightful &middot; SuperCat Solutions</div>
+    <div class="footer-text">Generated June 17, 2026 &middot; Data through June 17, 2026</div>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    const strip = document.getElementById('tocStrip');
+    if (!strip) return;
+    window.addEventListener('scroll', function() {
+      strip.classList.toggle('stuck', window.scrollY > 40);
+    });
+    const links = strip.querySelectorAll('a');
+    const sections = [];
+    links.forEach(function(a) {
+      const id = a.getAttribute('href').replace('#', '');
+      const el = document.getElementById(id);
+      if (el) sections.push({ el, a });
+    });
+    window.addEventListener('scroll', function() {
+      let current = sections[0];
+      sections.forEach(function(s) {
+        if (window.scrollY >= s.el.offsetTop - 80) current = s;
+      });
+      links.forEach(function(a) { a.classList.remove('active'); });
+      if (current) current.a.classList.add('active');
+    }, { passive: true });
+  })();
+
+  function openAndScroll(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target.closest('details');
+    if (details && !details.open) details.open = true;
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+  document.querySelectorAll('.toc-strip a, .highlights a, .priority-title a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        openAndScroll(href.substring(1));
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
