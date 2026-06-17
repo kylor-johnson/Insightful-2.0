@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designer's Fountain — Customer Intelligence Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --panel: #F5F4F1;
+      --border: #E8E5DE;
+      --border-light: #F0EDE6;
+      --text: #2C2925;
+      --text-secondary: #6B6660;
+      --text-muted: #9B958C;
+      --accent: #C47A4A;
+      --accent-deep: #89523B;
+      --accent-glow: rgba(196,122,74,.08);
+      --accent-border: rgba(196,122,74,.2);
+      --ok: #4A8C5C;
+      --ok-bg: #EDF7F0;
+      --ok-border: rgba(74,140,92,.2);
+      --warn: #B8863A;
+      --warn-bg: #FDF6EC;
+      --warn-border: rgba(184,134,58,.2);
+      --danger: #C0524A;
+      --danger-bg: #FDF0EF;
+      --danger-border: rgba(192,82,74,.2);
+      --info: #4A7A8C;
+      --info-bg: #EDF4F7;
+      --info-border: rgba(74,122,140,.2);
+      --fd: 'DM Sans', system-ui, sans-serif;
+      --fm: 'IBM Plex Mono', ui-monospace, monospace;
+      --r: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 400 14px/1.65 var(--fd); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    .page { max-width: 920px; margin: 0 auto; padding: 0 24px 40px; }
+    .header { padding: 48px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; position: relative; }
+    .h-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .h-brand span { font: 500 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+    .h-customer { font: 700 36px/1.1 var(--fd); color: var(--text); letter-spacing: -.01em; margin-bottom: 4px; }
+    .h-type { font: 400 15px/1 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .h-meta { font: 400 11px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    .h-accent { position: absolute; bottom: -1px; left: 0; width: 64px; height: 2px; background: var(--accent); }
+    .highlights { margin: 8px 0 28px; padding: 0; list-style: none; counter-reset: hl; }
+    .highlights li { counter-increment: hl; padding: 12px 0; border-bottom: 1px solid var(--border-light); font: 400 13.5px/1.65 var(--fd); color: var(--text-secondary); padding-left: 36px; position: relative; }
+    .highlights li:last-child { border-bottom: none; }
+    .highlights li::before { content: counter(hl); position: absolute; left: 0; top: 14px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--accent-border); font: 600 10px/1 var(--fm); color: var(--accent-deep); }
+    .highlights li strong { color: var(--text); font-weight: 600; }
+    .highlights a { color: var(--accent-deep); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--accent-border); transition: border-color .12s; }
+    .highlights a:hover { border-bottom-color: var(--accent); }
+    .priority-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .12s; }
+    .priority-title a:hover { border-bottom-color: var(--accent); color: var(--accent-deep); }
+    .section { margin-bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 28px 32px; }
+    .section-title { font: 700 20px/1.2 var(--fd); color: var(--text); margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
+    .section-sub { font: 400 13px/1 var(--fd); color: var(--text-muted); margin-bottom: 20px; margin-top: 8px; }
+    .subsection { margin-top: 24px; }
+    .subsection-title { font: 600 15px/1.3 var(--fd); color: var(--text); margin-bottom: 12px; }
+    .sub-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .section-num { font: 500 11px/1 var(--fm); color: var(--text-muted); margin-right: 8px; }
+    .section-light { background: var(--panel); border-color: var(--border-light); }
+    .what-this-means { margin-top: 16px; padding: 14px 18px; background: var(--panel); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font: 400 13px/1.6 var(--fd); color: var(--text-secondary); }
+    .what-this-means strong { color: var(--text); font-weight: 600; }
+    .priorities { display: grid; gap: 12px; margin-bottom: 32px; }
+    .priority { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; }
+    .priority-badge { font: 700 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; white-space: nowrap; margin-top: 2px; }
+    .priority-badge.high { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .priority-badge.medium { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .priority-badge.low { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .priority-title { font: 600 13px/1.35 var(--fd); color: var(--text); margin-bottom: 3px; }
+    .priority-desc { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .priority-impact { font: 600 12px/1 var(--fm); color: var(--ok); white-space: nowrap; margin-top: 2px; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metric-card { background: var(--panel); border-radius: 8px; padding: 16px; }
+    .metric-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-value { font: 700 22px/1.2 var(--fd); color: var(--text); }
+    .metric-val { font: 600 24px/1 var(--fd); color: var(--text); margin-bottom: 4px; }
+    .metric-note { font: 400 11px/1.3 var(--fd); color: var(--text-muted); margin-top: 2px; }
+    .metric-note.ok { color: var(--ok); font-weight: 500; }
+    .metric-note.warn { color: var(--warn); font-weight: 500; }
+    .metric-note.danger { color: var(--danger); font-weight: 500; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    thead { background: var(--panel); }
+    th { padding: 8px 12px; text-align: left; font: 600 10px/1 var(--fm); letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); }
+    tbody tr:hover { background: var(--accent-glow); }
+    td strong { color: var(--text); font-weight: 600; }
+    .row-highlight { background: var(--ok-bg); }
+    .prose { font: 400 13.5px/1.7 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .prose strong { color: var(--text); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font: 600 10px/1 var(--fm); letter-spacing: .03em; text-transform: uppercase; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge.info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .badge.muted { background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); }
+    .callout { border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 13px; line-height: 1.6; }
+    .callout-title { font: 600 13px/1 var(--fd); margin-bottom: 6px; }
+    .callout.alert { background: var(--danger-bg); border-left: 3px solid var(--danger); }
+    .callout.alert .callout-title { color: var(--danger); }
+    .callout.opportunity { background: var(--ok-bg); border-left: 3px solid var(--ok); }
+    .callout.opportunity .callout-title { color: var(--ok); }
+    .callout.insight { background: var(--panel); border-left: 3px solid var(--accent); }
+    .callout.insight .callout-title { color: var(--accent-deep); }
+    .callout.note { background: var(--info-bg); border-left: 3px solid var(--info); }
+    .callout.note .callout-title { color: var(--info); }
+    .callout ul { margin: 8px 0 0 20px; }
+    .callout li { margin: 4px 0; }
+    details { margin: 12px 0; }
+    details > summary { display: flex; align-items: center; gap: 8px; font: 500 13px/1 var(--fd); color: var(--accent-deep); cursor: pointer; list-style: none; padding: 10px 14px; user-select: none; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; transition: all .15s; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::before { content: '\25B8'; font-size: 10px; transition: transform .15s; display: inline-block; color: var(--accent); }
+    details[open] > summary::before { transform: rotate(90deg); }
+    details > summary:hover { background: var(--accent-glow); border-color: var(--accent-border); color: var(--accent); }
+    details[open] > summary { border-radius: 6px 6px 0 0; border-bottom-color: transparent; background: var(--accent-glow); }
+    details > summary::after { content: 'click to expand'; margin-left: auto; font: 400 10px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    details[open] > summary::after { content: 'click to collapse'; }
+    details.section-collapse { margin: 0 0 32px; border: none; background: none; }
+    details.section-collapse > summary { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 32px; cursor: pointer; transition: all .15s; }
+    details.section-collapse > summary::before { content: none; }
+    details.section-collapse > summary::after { content: none; }
+    details.section-collapse > summary:hover { border-color: var(--accent-border); box-shadow: 0 2px 8px rgba(196,122,74,.08); }
+    details.section-collapse > summary .section-title { margin-bottom: 4px; padding-bottom: 0; border-bottom: none; }
+    details.section-collapse > summary .section-sub { margin-bottom: 0; }
+    details.section-collapse > summary .section-contents { font: 400 12px/1.4 var(--fd); color: var(--text-muted); margin-top: 6px; }
+    details.section-collapse > summary .expand-hint { display: inline-block; margin-top: 10px; font: 500 10px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); opacity: .7; transition: opacity .12s; }
+    details.section-collapse > summary:hover .expand-hint { opacity: 1; }
+    details.section-collapse[open] > summary { border-radius: var(--r) var(--r) 0 0; border-bottom-color: var(--border-light); background: var(--surface); }
+    details.section-collapse[open] > summary .expand-hint { display: none; }
+    details.section-collapse > .section { margin-bottom: 0; border-top: none; border-radius: 0 0 var(--r) var(--r); }
+    .data-confidence { background: var(--info-bg, var(--panel)); border-left: 3px solid var(--info, var(--accent)); border-radius: var(--r); padding: 12px 16px; margin: 20px 0; font: 400 12px/1.6 var(--fd); color: var(--text-muted); }
+    .data-confidence.limited { background: var(--warn-bg); border-left-color: var(--warn); }
+    .data-confidence-label { display: inline-block; font: 600 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 8px; vertical-align: middle; }
+    .data-confidence.limited .data-confidence-label { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .data-confidence-action { font: 500 12px/1.6 var(--fd); color: var(--text-secondary); }
+    .toc-strip { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: nowrap; gap: 5px; padding: 12px 0; margin-bottom: 28px; background: var(--bg); border-bottom: 1px solid var(--border); overflow-x: auto; transition: box-shadow .2s; }
+    .toc-strip.stuck { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .toc-strip a { display: inline-block; padding: 4px 10px; font: 500 10.5px/1 var(--fd); color: var(--text-secondary); text-decoration: none; background: var(--panel); border: 1px solid var(--border-light); border-radius: 20px; transition: all .12s; white-space: nowrap; }
+    .toc-strip a:hover { color: var(--accent); background: var(--accent-glow); border-color: var(--accent-border); }
+    .toc-strip a.active { color: var(--accent-deep); font-weight: 600; background: var(--accent-glow); border-color: var(--accent-border); }
+    .appendix-row { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 13px; }
+    .appendix-row:last-child { border-bottom: none; }
+    .appendix-label { font: 500 12px/1.5 var(--fd); color: var(--text); }
+    .appendix-value { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .data-tag { display: inline-block; font: 500 9px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 4px; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; }
+    .footer-brand { font: 600 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .footer-text { font: 400 11px/1.5 var(--fd); color: var(--text-muted); }
+    .outreach-list { margin: 20px 0; }
+    .outreach-title { font: 600 15px/1.3 var(--fd); color: var(--text); margin-bottom: 12px; }
+    .data-maturity-notice { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: var(--r); padding: 20px 24px; margin-bottom: 28px; }
+    .data-maturity-title { font: 600 14px/1.3 var(--fd); color: var(--warn); margin-bottom: 8px; }
+    .data-maturity-body { font: 400 13px/1.6 var(--fd); color: var(--text-secondary); }
+    .data-maturity-body strong { color: var(--text); }
+    .data-maturity-body ul { margin: 8px 0 12px 20px; }
+    .data-maturity-body li { margin: 4px 0; }
+    @media (max-width: 600px) {
+      .h-customer { font-size: 26px; }
+      .section { padding: 20px 16px; }
+      .priority { grid-template-columns: 1fr; }
+      .priority-impact { margin-top: 4px; }
+      .appendix-row { grid-template-columns: 1fr; }
+      th, td { padding: 6px 8px; font-size: 12px; }
+    }
+    @media print {
+      @page { size: letter; margin: 18mm 15mm 15mm 15mm; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+      .toc-strip { display: none; }
+      .page { max-width: 100%; margin: 0; padding: 0; }
+      details[open] > summary { display: none; }
+      details > div, details > table { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="h-brand"><span>SuperCat Solutions &middot; Insightful Product</span></div>
+  <div class="h-customer">Designer's Fountain</div>
+  <div class="h-type">Customer Intelligence Report</div>
+  <div class="h-meta">May 2025 &ndash; May 2026 (Trailing 12 Months) &middot; Generated June 17, 2026</div>
+  <div class="h-accent"></div>
+</div>
+
+<div class="data-maturity-notice">
+  <div class="data-maturity-title">Data Maturity: Minimal Data</div>
+  <div class="data-maturity-body">
+    <p>This report draws from <strong>11 eCat orders</strong> across <strong>4 accounts</strong> over <strong>13 months</strong>. The intelligence below is accurate for what we can see &mdash; but the picture is incomplete.</p>
+    <p><strong>What limits this report:</strong></p>
+    <ul>
+      <li>No total business order history synced &mdash; would enable wallet share analysis, competitive displacement detection, and capture rate trending</li>
+      <li>No app behavioral data connected &mdash; would enable rep efficiency ranking, presentation-to-close conversion, and coaching recommendations</li>
+      <li>Only 4 active accounts &mdash; more accounts would enable cross-customer pattern detection and category whitespace analysis</li>
+      <li>Only 11 orders in the trailing 12 months &mdash; more order volume would enable reorder velocity prediction and seasonal pattern identification</li>
+    </ul>
+    <p><strong>What becomes possible with more data:</strong> As order volume grows and additional data sources connect, this report will surface cross-customer purchase patterns, predictive reorder intelligence, competitive displacement detection, and behavioral coaching opportunities that are not yet statistically meaningful.</p>
+  </div>
+</div>
+
+<nav class="toc-strip" id="tocStrip">
+  <a href="#signals">Signal Summary</a>
+  <a href="#accounts">Account Intelligence</a>
+  <a href="#product">Product Intelligence</a>
+  <a href="#commerce">Commerce Patterns</a>
+  <a href="#platform">Platform Context</a>
+  <a href="#appendix">Appendix</a>
+</nav>
+
+<section class="section" id="signals">
+  <h2 class="section-title"><span class="section-num">&sect;1</span> Signal Summary</h2>
+
+  <ul class="highlights">
+    <li><strong>Staggs Interiors is your eCat champion &mdash; $7,119 from 7 orders with a steady 53-day reorder cycle</strong> &mdash; One account alone proves the model: consistent rep-driven ordering, growing relationship, reordering every 7&ndash;8 weeks. This is the pattern to replicate. $7,119 in eCat orders (May 2025&ndash;May 2026). <a href="#accounts">&rarr; &sect;2</a></li>
+    <li><strong>Your catalog is loaded and ready &mdash; 1,496 products at 98.7% completeness</strong> &mdash; Only 10 missing images and 9 missing prices across your entire visible catalog. Reps have the digital tools they need to sell. <a href="#product">&rarr; &sect;3</a></li>
+    <li><strong>106 new introductions in the catalog with inventory updated daily</strong> &mdash; Your 2025 new introductions are loaded and your inventory data is fresh as of today &mdash; the foundation for rep-ready selling. <a href="#product">&rarr; &sect;3</a></li>
+    <li><strong>46 users generated 9,623 app events &mdash; your team is browsing and presenting</strong> &mdash; Significant browsing, search, and catalog-sharing activity shows your team is actively using the digital catalog even beyond direct ordering. 2,741 product searches and 171 PDF catalogs created in the trailing 12 months. <a href="#platform">&rarr; &sect;6</a></li>
+    <li><strong>Revenue concentration: Staggs Interiors accounts for 77.5% of all eCat volume</strong> &mdash; With only 4 active accounts generating $9,178 total, the customer base needs broadening. Re-engaging the 3 dormant accounts and activating new buyers from your 778-account customer file is the highest-impact growth action. $9,178 in eCat orders (trailing 12 months). <a href="#accounts">&rarr; &sect;2</a></li>
+    <li><strong>3 eCat accounts have gone dormant &mdash; 259 to 362 days of silence</strong> &mdash; Best Lighting &amp; Accessories (362 days), Interior Design Center (319 days), and Custom Carpets &amp; Interiors (259 days) all went quiet after their initial orders. Combined $2,061 in historical eCat spend. <a href="#accounts">&rarr; &sect;2</a></li>
+    <li><strong>Product catalog 190 days stale &mdash; last updated December 2025</strong> &mdash; Your product data hasn't been refreshed in over 6 months. A single catalog import would update all 1,496 products and ensure reps are working with current information. <a href="#platform">&rarr; &sect;6</a></li>
+  </ul>
+
+  <div class="priorities">
+    <div class="priority">
+      <span class="priority-badge high">HIGH</span>
+      <div>
+        <div class="priority-title"><a href="#platform">Refresh the product catalog</a></div>
+        <div class="priority-desc">Your catalog is 190 days stale (last updated December 8, 2025). Upload a current products.csv via FTP to update all 1,496 items. This single action makes every product finding in this report current and gives reps confidence in what they're selling.</div>
+      </div>
+      <div class="priority-impact">1,496 products</div>
+    </div>
+    <div class="priority">
+      <span class="priority-badge high">HIGH</span>
+      <div>
+        <div class="priority-title"><a href="#accounts">Re-engage 3 dormant eCat accounts</a></div>
+        <div class="priority-desc">Best Lighting &amp; Accessories (MO, 362 days silent), Interior Design Center (UT, 319 days), and Custom Carpets &amp; Interiors (LA, 259 days) all ordered through eCat once or twice and stopped. Each needs a direct call to understand what changed &mdash; these are warm leads, not cold prospects.</div>
+      </div>
+      <div class="priority-impact">$2,061 historical</div>
+    </div>
+    <div class="priority">
+      <span class="priority-badge medium">MEDIUM</span>
+      <div>
+        <div class="priority-title"><a href="#accounts">Replicate the Staggs Interiors model with 2&ndash;3 new accounts</a></div>
+        <div class="priority-desc">Staggs proves your reps can drive consistent digital ordering: 7 orders, $7,119, reordering every 53 days. Your customer file has 778 accounts &mdash; identifying 2&ndash;3 candidates with similar profiles to Staggs and running a focused activation effort is the growth path.</div>
+      </div>
+      <div class="priority-impact">Potential $10K+ annual</div>
+    </div>
+  </div>
+
+  <div class="outreach-list">
+    <div class="outreach-title">This Week's Outreach List</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Account</th><th>Rep</th><th>Action</th><th>Talking Point</th><th>By When</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Best Lighting &amp; Accessories</strong></td><td>&mdash;</td><td>Call</td><td>&ldquo;It's been almost a year since your last eCat order &mdash; is there anything we can help with? We've got new introductions since your last visit.&rdquo;</td><td>This week</td></tr>
+        <tr><td>2</td><td><strong>Interior Design Center</strong></td><td>&mdash;</td><td>Call</td><td>&ldquo;You placed an order last August and we'd love to reconnect. We have 106 new products since then &mdash; worth a quick look?&rdquo;</td><td>This week</td></tr>
+        <tr><td>3</td><td><strong>Custom Carpets &amp; Interiors</strong></td><td>&mdash;</td><td>Call</td><td>&ldquo;Your last two orders totaled $850 &mdash; we'd love to keep the momentum going. Can we schedule a 10-minute catalog walkthrough?&rdquo;</td><td>This week</td></tr>
+      </tbody>
+    </table>
+    <p class="prose" style="margin-top:8px; font-size:12px;">Rep assignments would strengthen this list &mdash; territory mapping enables direct routing to the right salesperson.</p>
+  </div>
+
+  <div class="callout insight">
+    <div class="callout-title">Patterns That Warrant a Conversation</div>
+    <ol>
+      <li>Your team generated 9,623 app events and created 171 PDF catalogs but only placed 11 orders in the same period &mdash; is there a step between presenting products and closing orders that's creating friction?</li>
+      <li>Staggs Interiors accounts for 77.5% of your eCat revenue on their own &mdash; what makes their workflow different from the other 3 accounts, and can you replicate it?</li>
+      <li>You have 778 customers in your system and 1,496 products ready to sell &mdash; what's preventing a broader rollout of eCat ordering to your rep team beyond the current handful of users?</li>
+    </ol>
+  </div>
+</section>
+
+<details class="section-collapse" id="accounts">
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;2</span> Account Intelligence</h2>
+    <div class="section-contents">Account mini-briefs &middot; Geographic distribution &middot; Reorder velocity</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <div class="section">
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">778</div>
+        <div class="metric-label">Total Accounts</div>
+        <div class="metric-note">In customer system</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">4</div>
+        <div class="metric-label">Active Accounts (12mo)</div>
+        <div class="metric-note">At least 1 eCat order</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">1</div>
+        <div class="metric-label">Active Accounts (90d)</div>
+        <div class="metric-note">Trailing 90 days</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$2,295</div>
+        <div class="metric-label">Avg LTM Revenue</div>
+        <div class="metric-note">Per active account (12mo)</div>
+      </div>
+    </div>
+
+    <div class="data-confidence limited">
+      <span class="data-confidence-label">PARTIAL VIEW</span>
+      <span class="data-confidence-action">This section reflects eCat ordering activity only. With total business order history connected, we could show wallet share, competitive displacement, and cross-category whitespace for each account.</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Featured Accounts</div>
+
+      <div class="subsection" style="border: 1px solid var(--border); border-radius: var(--r); padding: 20px; margin-bottom: 16px;">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">Staggs Interiors</div>
+            <div class="metric-label">Mississippi</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">May 14, 2026</div>
+            <div class="metric-label">Last Order</div>
+            <div class="metric-note ok">34 days ago</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">$7,119</div>
+            <div class="metric-label">LTM Revenue (eCat)</div>
+            <div class="metric-note">7 orders, trailing 12 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span class="badge ok">75 &mdash; Strong</span></div>
+            <div class="metric-label">Engagement Score</div>
+            <div class="metric-note">Active, frequent, high-value</div>
+          </div>
+        </div>
+        <div class="callout insight">
+          <div class="callout-title">Reorder Pattern</div>
+          <p>Staggs orders approximately every 53 days and has maintained a consistent pattern since July 2025. Their average order is $1,017 &mdash; the strongest per-order value in your account base. Based on their pattern, the next order is expected around early July 2026.</p>
+        </div>
+        <p class="prose"><strong>Priority:</strong> Protect this relationship &mdash; Staggs is your model account. Ensure they see the 106 new introductions and that their inventory visibility is current.</p>
+      </div>
+
+      <div class="subsection" style="border: 1px solid var(--border); border-radius: var(--r); padding: 20px; margin-bottom: 16px;">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">Best Lighting &amp; Accessories</div>
+            <div class="metric-label">Missouri</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Jun 19, 2025</div>
+            <div class="metric-label">Last Order</div>
+            <div class="metric-note danger">362 days ago</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">$935</div>
+            <div class="metric-label">LTM Revenue (eCat)</div>
+            <div class="metric-note">1 order, trailing 12 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span class="badge danger">8 &mdash; At Risk</span></div>
+            <div class="metric-label">Engagement Score</div>
+            <div class="metric-note">One order, then silence</div>
+          </div>
+        </div>
+        <p class="prose"><strong>Priority:</strong> Call Best Lighting directly &mdash; a single $935 order a year ago shows interest but no follow-through. Ask what prevented a second order and whether a guided walkthrough of the catalog would help.</p>
+      </div>
+
+      <div class="subsection" style="border: 1px solid var(--border); border-radius: var(--r); padding: 20px; margin-bottom: 16px;">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">Custom Carpets &amp; Interiors</div>
+            <div class="metric-label">Louisiana</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Sep 30, 2025</div>
+            <div class="metric-label">Last Order</div>
+            <div class="metric-note danger">259 days ago</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">$850</div>
+            <div class="metric-label">LTM Revenue (eCat)</div>
+            <div class="metric-note">2 orders, trailing 12 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span class="badge danger">12 &mdash; At Risk</span></div>
+            <div class="metric-label">Engagement Score</div>
+            <div class="metric-note">Ordered twice, then went silent</div>
+          </div>
+        </div>
+        <p class="prose"><strong>Priority:</strong> Re-engage Custom Carpets &mdash; they placed 2 orders totaling $850, showing genuine interest. Nine months of silence after initial engagement often signals a workflow issue, not lack of demand.</p>
+      </div>
+
+      <div class="subsection" style="border: 1px solid var(--border); border-radius: var(--r); padding: 20px; margin-bottom: 16px;">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">Interior Design Center</div>
+            <div class="metric-label">Utah</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">Aug 1, 2025</div>
+            <div class="metric-label">Last Order</div>
+            <div class="metric-note danger">319 days ago</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">$276</div>
+            <div class="metric-label">LTM Revenue (eCat)</div>
+            <div class="metric-note">1 order, trailing 12 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val"><span class="badge danger">5 &mdash; At Risk</span></div>
+            <div class="metric-label">Engagement Score</div>
+            <div class="metric-note">Single small order</div>
+          </div>
+        </div>
+        <p class="prose"><strong>Priority:</strong> Follow up with Interior Design Center &mdash; a single $276 order may have been exploratory. Understanding whether the product mix or ordering process was a barrier helps determine whether re-engagement is viable.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Geographic Distribution</div>
+      <table>
+        <thead><tr><th>State</th><th>Accounts</th><th>eCat Orders (LTM)</th><th>eCat GMV (LTM)</th><th>% of Total</th></tr></thead>
+        <tbody>
+          <tr><td><strong>MS</strong></td><td>1</td><td>7</td><td>$7,119</td><td>77.5%</td></tr>
+          <tr><td>MO</td><td>1</td><td>1</td><td>$935</td><td>10.2%</td></tr>
+          <tr><td>LA</td><td>1</td><td>2</td><td>$850</td><td>9.3%</td></tr>
+          <tr><td>UT</td><td>1</td><td>1</td><td>$276</td><td>3.0%</td></tr>
+        </tbody>
+      </table>
+      <div class="what-this-means"><strong>What this tells you:</strong> Your eCat activity is concentrated in a single Mississippi account. The geographic spread across 4 states suggests potential for regional expansion &mdash; each state represents a rep who successfully got at least one account ordering digitally.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Reorder Velocity &amp; Early Warning</div>
+      <table>
+        <thead><tr><th>Account</th><th>State</th><th>Orders (LTM)</th><th>Avg Interval (days)</th><th>LTM Revenue (eCat)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Staggs Interiors</strong></td><td>MS</td><td>7</td><td>53</td><td>$7,119</td></tr>
+        </tbody>
+      </table>
+      <p class="prose">Only Staggs Interiors has sufficient order history (7 orders) to compute a reliable reorder interval. The remaining 3 accounts have 1&ndash;2 orders each &mdash; not enough to establish a pattern.</p>
+      <div class="what-this-means"><strong>What this tells you:</strong> Staggs' 53-day reorder interval is healthy and predictable &mdash; if their next order doesn't arrive by mid-July 2026, that's an early signal worth investigating. For the other 3 accounts, the immediate goal is simply getting them to order again at all.</div>
+    </div>
+
+    <div class="what-this-means"><strong>What this tells you:</strong> Your eCat account base is tiny but contains a proven model in Staggs Interiors. The immediate priority is re-engaging the 3 dormant accounts &mdash; they've already been set up and placed orders, so the friction is behavioral, not technical. Longer term, your 778-account customer file represents a massive untapped opportunity: if even 10 accounts matched Staggs' pattern, that's an estimated $70K+ in annual eCat revenue. With total business order history connected, this section would show which of those 778 accounts are your highest-volume buyers ordering through other channels &mdash; the warmest activation targets.</div>
+
+  </div>
+</details>
+
+<details class="section-collapse" id="product">
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;3</span> Product Intelligence</h2>
+    <div class="section-contents">Catalog completeness</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <div class="section">
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">1,496</div>
+        <div class="metric-label">Active Products</div>
+        <div class="metric-note">Visible in catalog</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">98.7%</div>
+        <div class="metric-label">Catalog Complete</div>
+        <div class="metric-note">Images + pricing</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">106</div>
+        <div class="metric-label">New Introductions</div>
+        <div class="metric-note">Flagged as new items</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">1,071</div>
+        <div class="metric-label">Inventory Items</div>
+        <div class="metric-note">Updated June 16, 2026</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">STRONG VIEW</span>
+      <span class="data-confidence-action">Catalog and inventory data are available. Item-level transaction history (invoiced sales data) would enable top-seller rankings, velocity signals, ghost SKU detection, and stock-out impact analysis.</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Catalog Completeness</div>
+      <table>
+        <thead><tr><th>Visibility</th><th>Products</th><th>Missing Images</th><th>Missing Price</th><th>Complete %</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Visible</strong></td><td>1,496</td><td>10</td><td>9</td><td><span class="badge ok">98.7%</span></td></tr>
+        </tbody>
+      </table>
+      <div class="what-this-means"><strong>What this tells you:</strong> Your catalog is in strong shape &mdash; reps have the images and pricing they need to sell confidently. The 10 items missing images and 9 missing prices are minor gaps worth cleaning up, but they don't materially impact the selling experience. Maintaining this standard protects your digital selling effectiveness.</div>
+    </div>
+
+    <div class="callout opportunity">
+      <div class="callout-title">With connected data, this section becomes dramatically more powerful</div>
+      <p>If item-level invoiced sales data were synced, this section would show your top-selling products ranked by revenue, items with accelerating or decelerating demand, stock-out impact cross-referenced with customer relationships, and new introduction adoption rates. That transforms this from a catalog health check into a product intelligence engine.</p>
+    </div>
+
+    <div class="what-this-means"><strong>What this tells you:</strong> Your product catalog is the strongest asset in this report &mdash; 1,496 products at near-complete readiness with daily inventory updates. The catalog itself is not the bottleneck; the bottleneck is getting more reps and accounts actively ordering through it. A product catalog refresh (currently 190 days stale &mdash; see Platform Context) would ensure every item reflects current reality.</div>
+
+  </div>
+</details>
+
+<details class="section-collapse" id="commerce">
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;4</span> Commerce Patterns</h2>
+    <div class="section-contents">eCat order trend &middot; Top buyers &middot; Order type &amp; workflow</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <div class="section">
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">11</div>
+        <div class="metric-label">eCat Orders</div>
+        <div class="metric-note">Trailing 12 months</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$9,178</div>
+        <div class="metric-label">eCat Sales</div>
+        <div class="metric-note">May 2025 &ndash; May 2026</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$834</div>
+        <div class="metric-label">Average Order Value</div>
+        <div class="metric-note">Across all eCat orders</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">4</div>
+        <div class="metric-label">Unique Buyers</div>
+        <div class="metric-note">Trailing 12 months</div>
+      </div>
+    </div>
+
+    <div class="data-confidence limited">
+      <span class="data-confidence-label">PARTIAL VIEW</span>
+      <span class="data-confidence-action">This section reflects eCat ordering activity only. With total business order history connected, we could show digital ordering share, capture rate trends, and competitive displacement signals.</span>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">eCat Order Trend</div>
+      <table>
+        <thead><tr><th>Month</th><th>eCat Orders</th><th>eCat Sales</th><th>Avg Order Value</th></tr></thead>
+        <tbody>
+          <tr><td>Jun 2025</td><td>1</td><td>$935</td><td>$935</td></tr>
+          <tr><td>Jul 2025</td><td>1</td><td>$252</td><td>$252</td></tr>
+          <tr><td>Aug 2025</td><td>2</td><td>$428</td><td>$214</td></tr>
+          <tr><td>Sep 2025</td><td>2</td><td>$850</td><td>$425</td></tr>
+          <tr><td>Dec 2025</td><td>2</td><td>$3,428</td><td>$1,714</td></tr>
+          <tr><td>Feb 2026</td><td>1</td><td>$1,507</td><td>$1,507</td></tr>
+          <tr><td>Mar 2026</td><td>1</td><td>$62</td><td>$62</td></tr>
+          <tr><td>May 2026</td><td>1</td><td>$1,718</td><td>$1,718</td></tr>
+        </tbody>
+      </table>
+      <div class="what-this-means"><strong>What this tells you:</strong> Ordering is sporadic but present across 8 of the 12 trailing months. The December 2025 spike ($3,428 from 2 orders) and the May 2026 order ($1,718) show that when reps do engage with eCat, the order values are meaningful. The gaps (Oct, Nov, Jan, Apr) aren't seasonal troughs &mdash; they reflect the reality of only 4 active accounts. More accounts equals a more consistent monthly rhythm.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Top Buyers &amp; Concentration</div>
+      <div class="callout insight">
+        <div class="callout-title">Revenue Concentration</div>
+        <p>Your top buyer (Staggs Interiors) accounts for <strong>77.5%</strong> of all eCat sales ($7,119 of $9,178 in the trailing 12 months). All 4 buyers combined represent 100% &mdash; there are no other eCat accounts. This level of concentration means a single account relationship change would dramatically impact your eCat volume.</p>
+      </div>
+      <table>
+        <thead><tr><th>Customer</th><th>Orders</th><th>eCat Sales</th><th>% of eCat Sales</th></tr></thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Staggs Interiors</strong></td><td>7</td><td>$7,119</td><td>77.5%</td></tr>
+          <tr><td>Best Lighting &amp; Accessories</td><td>1</td><td>$935</td><td>10.2%</td></tr>
+          <tr><td>Custom Carpets &amp; Interiors</td><td>2</td><td>$850</td><td>9.3%</td></tr>
+          <tr><td>Interior Design Center</td><td>1</td><td>$276</td><td>3.0%</td></tr>
+        </tbody>
+      </table>
+      <div class="what-this-means"><strong>What this tells you:</strong> Staggs Interiors is both your biggest win and your biggest vulnerability. The 77.5% concentration is extreme &mdash; broadening the base to even 3&ndash;4 active reordering accounts would significantly reduce risk and prove the eCat model scales beyond a single champion. Your 778-account customer file is the prospecting list &mdash; identifying accounts with similar profiles to Staggs (lighting retailers in the Southeast, for instance) is the targeted growth strategy.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Order Type &amp; Workflow</div>
+      <div class="callout insight">
+        <div class="callout-title">Confirmed orders drive 73% of volume at $924 average</div>
+        <p>Your confirmed orders average $924 &mdash; 1.6x the Hold for Confirmation (HFC) average of $595. The HFC workflow is being used for 27% of orders, suggesting a review process is active for certain transactions.</p>
+      </div>
+      <details>
+        <summary>View order type breakdown</summary>
+        <table>
+          <thead><tr><th>Order Type</th><th>Orders</th><th>Share</th><th>Avg Order Value</th></tr></thead>
+          <tbody>
+            <tr><td>Confirmed</td><td>8</td><td>72.7%</td><td>$924</td></tr>
+            <tr><td>Hold for Confirmation</td><td>3</td><td>27.3%</td><td>$595</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="what-this-means"><strong>What this tells you:</strong> The absence of Quote-type orders means reps are going directly to confirmed or held orders &mdash; no quotes are stalling in the pipeline. The HFC workflow at 27% suggests an approval process is in place for certain order types, which is healthy governance for a newer eCat deployment. As order volume grows, monitoring whether HFC orders convert at the same rate as direct confirmations will reveal whether the approval step is creating friction or serving its intended purpose.</div>
+    </div>
+
+    <div class="what-this-means"><strong>What this tells you:</strong> Your eCat commerce footprint is early-stage but the unit economics are promising: $834 average order value across 11 orders shows that when reps use the platform, the transactions are meaningful. The growth path isn't increasing order size &mdash; it's increasing the number of accounts and reps actively placing orders. With total business order history connected, this section would show what share of your total revenue flows through eCat and identify which accounts are buying through other channels that could be shifted to digital ordering.</div>
+
+  </div>
+</details>
+
+<details class="section-collapse" id="platform">
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;6</span> Platform Context</h2>
+    <div class="section-contents">Health status &middot; Stale data alerts &middot; Feature utilization</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <div class="section">
+
+    <div class="subsection">
+      <div class="subsection-title">Platform Health Status</div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val"><span class="badge warn">Low Volume</span></div>
+          <div class="metric-label">Core Pipeline</div>
+          <div class="metric-note">Avg 19 imports/month (trailing 7 months)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val"><span class="badge danger">12 Stale</span></div>
+          <div class="metric-label">Data Freshness</div>
+          <div class="metric-note">12 entities &gt; 90 days since update</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val"><span class="badge ok">98.7%</span></div>
+          <div class="metric-label">Catalog</div>
+          <div class="metric-note">1,496 products, near-complete</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val"><span class="badge ok">8 Active</span></div>
+          <div class="metric-label">Feature Adoption</div>
+          <div class="metric-note">8 of 18 tracked features used</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val"><span class="badge ok">5 Published</span></div>
+          <div class="metric-label">SmartLists</div>
+          <div class="metric-note">Including 2025 New Introductions</div>
+        </div>
+      </div>
+      <div class="what-this-means"><strong>What this tells you:</strong> Your catalog is in excellent shape and inventory is updated daily, but 12 data entities haven't been refreshed in over 3 months. The most critical: products (190 days), pricing (313 days), and options (313 days). A single round of core imports &mdash; products, pricing, and options &mdash; would immediately resolve the majority of staleness alerts and ensure reps are working with current data.</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Action Required</div>
+      <div class="callout alert">
+        <div class="callout-title">5 core entities need immediate refresh</div>
+      </div>
+      <table>
+        <thead><tr><th>Entity</th><th>Status</th><th>Last Updated</th><th>Impact</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Products</strong></td><td><span class="badge danger">Critical</span></td><td>Dec 8, 2025 (190 days)</td><td>Reps may be presenting discontinued or outdated items</td><td>Upload current products.csv via FTP</td></tr>
+          <tr><td><strong>Price Levels</strong></td><td><span class="badge danger">Critical</span></td><td>Aug 7, 2025 (313 days)</td><td>Pricing shown to reps and customers may be outdated</td><td>Re-import price level configuration</td></tr>
+          <tr><td><strong>Options &amp; Option Groups</strong></td><td><span class="badge danger">Critical</span></td><td>Aug 7, 2025 (313 days)</td><td>Product configurability data is 10 months old</td><td>Upload current options.csv + option_groups.csv</td></tr>
+          <tr><td><strong>Customers</strong></td><td><span class="badge warn">Stale</span></td><td>Mar 19, 2026 (89 days)</td><td>New customers or address changes may not be reflected</td><td>Upload current customers.csv via FTP</td></tr>
+          <tr><td><strong>Collections &amp; Categories</strong></td><td><span class="badge warn">Stale</span></td><td>Mar 23, 2026 (85 days)</td><td>Product organization may not reflect current catalog structure</td><td>Update via product import or Admin Console</td></tr>
+        </tbody>
+      </table>
+      <div class="what-this-means"><strong>What this tells you:</strong> The product catalog being 190 days stale is the most impactful issue &mdash; every product finding in this report depends on data from December 2025. Price levels at 313 days stale means reps may be quoting prices that changed nearly a year ago. A single coordinated import session (products &rarr; options &rarr; pricing &rarr; customers) would resolve all critical alerts and bring the platform to current state.</div>
+    </div>
+
+    <details>
+      <summary>Feature Utilization (8 of 18 features active)</summary>
+      <div class="subsection">
+        <div class="callout insight">
+          <div class="callout-title">Product Search dominates at 2,741 events &mdash; 28.5% of all activity</div>
+          <p>Your team's heaviest usage is product search (2,741 events), followed by viewing library documents (318 events), customer selection (307 events), and product searches within collections (111 events). PDF catalog creation (171 events) and email sharing (60 events) show active use of presentation tools. SmartList engagement is minimal (2 events) despite 5 published lists.</p>
+        </div>
+        <table>
+          <thead><tr><th>Feature</th><th>Events (LTM)</th><th>% of Activity</th><th>Intensity</th></tr></thead>
+          <tbody>
+            <tr><td>Product Search</td><td>2,741</td><td>28.5%</td><td><span class="badge ok">Heavy</span></td></tr>
+            <tr><td>Library Documents</td><td>318</td><td>3.3%</td><td><span class="badge muted">Moderate</span></td></tr>
+            <tr><td>Customer Selection</td><td>307</td><td>3.2%</td><td><span class="badge muted">Moderate</span></td></tr>
+            <tr><td>Customer Search</td><td>258</td><td>2.7%</td><td><span class="badge muted">Moderate</span></td></tr>
+            <tr><td>PDF Catalog Creation</td><td>171</td><td>1.8%</td><td><span class="badge warn">Light</span></td></tr>
+            <tr><td>Collection Browsing</td><td>111</td><td>1.2%</td><td><span class="badge warn">Light</span></td></tr>
+            <tr><td>Product Filtering</td><td>95</td><td>1.0%</td><td><span class="badge warn">Light</span></td></tr>
+            <tr><td>Email Item Info</td><td>60</td><td>0.6%</td><td><span class="badge warn">Light</span></td></tr>
+            <tr><td>Order Submission</td><td>30</td><td>0.3%</td><td><span class="badge warn">Light</span></td></tr>
+            <tr><td>SmartList Views</td><td>2</td><td>&lt;0.1%</td><td><span class="badge danger">Minimal</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout opportunity">
+          <div class="callout-title">SmartList Coaching Opportunity</div>
+          <p>Your team searches for products 2,741 times but views SmartLists only twice &mdash; despite having 5 published lists including &ldquo;2025 New Introductions&rdquo; and &ldquo;Current Fan Collection.&rdquo; SmartLists surface curated selections that reduce browsing time and highlight priority products. A brief training session on using SmartLists during customer presentations could significantly improve the quality and speed of product discovery.</p>
+        </div>
+        <div class="what-this-means"><strong>What this tells you:</strong> Your team is actively using the digital catalog for browsing, searching, and creating presentations &mdash; but SmartLists are untouched. The 171 PDF catalogs and 60 emailed items prove reps are sharing product information digitally; activating SmartList usage would make that process faster and more targeted. The ratio of 9,623 total app events to 30 order submissions (and 11 confirmed orders from Postgres) shows the platform is being used primarily as a presentation and discovery tool, with ordering as a secondary function.</div>
+      </div>
+    </details>
+
+  </div>
+</details>
+
+<details class="section-collapse" id="appendix">
+  <summary>
+    <h2 class="section-title">Appendix</h2>
+    <div class="section-contents">Data sources</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <div class="section section-light">
+
+    <div class="subsection">
+      <div class="subsection-title">Data Sources</div>
+      <div class="appendix-row">
+        <div class="appendix-label">eCat Orders</div>
+        <div class="appendix-value">11 orders &middot; Jun 2025 &ndash; May 2026 &middot; Real-time sync</div>
+      </div>
+      <div class="appendix-row">
+        <div class="appendix-label">Product Catalog</div>
+        <div class="appendix-value">1,496 active items &middot; As of Dec 8, 2025 &middot; Last import-triggered refresh</div>
+      </div>
+      <div class="appendix-row">
+        <div class="appendix-label">Inventory</div>
+        <div class="appendix-value">1,071 items &middot; As of Jun 16, 2026 &middot; Daily automated sync</div>
+      </div>
+      <div class="appendix-row">
+        <div class="appendix-label">Customer Master</div>
+        <div class="appendix-value">778 accounts &middot; As of Mar 19, 2026 &middot; Import-triggered refresh</div>
+      </div>
+      <div class="appendix-row">
+        <div class="appendix-label">App Engagement</div>
+        <div class="appendix-value">9,623 events across 46 users &middot; Jun 2025 &ndash; Jun 2026 &middot; Continuous collection</div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Labeling Convention</div>
+      <div class="appendix-row">
+        <div class="appendix-label"><span class="data-tag">eCat</span></div>
+        <div class="appendix-value">Metric covers eCat orders only (iPad app or eCat Online)</div>
+      </div>
+      <div class="appendix-row">
+        <div class="appendix-label"><span class="data-tag">Estimated</span></div>
+        <div class="appendix-value">Extrapolation from partial data. Directionally correct, not precise.</div>
+      </div>
+    </div>
+
+  </div>
+</details>
+
+<div class="footer">
+  <div class="footer-brand">SuperCat Solutions</div>
+  <div class="footer-text">This report is confidential and prepared exclusively for Designer's Fountain.<br>Data reflects the period and sources noted above. Projections are estimates, not guarantees.</div>
+</div>
+
+</div>
+
+<script>
+  (function() {
+    const strip = document.getElementById('tocStrip');
+    if (!strip) return;
+    window.addEventListener('scroll', function() {
+      strip.classList.toggle('stuck', window.scrollY > 40);
+    });
+    const links = strip.querySelectorAll('a');
+    const sections = [];
+    links.forEach(function(a) {
+      const id = a.getAttribute('href').replace('#', '');
+      const el = document.getElementById(id);
+      if (el) sections.push({ el, a });
+    });
+    window.addEventListener('scroll', function() {
+      let current = sections[0];
+      sections.forEach(function(s) {
+        if (window.scrollY >= s.el.offsetTop - 80) current = s;
+      });
+      links.forEach(function(a) { a.classList.remove('active'); });
+      if (current) current.a.classList.add('active');
+    }, { passive: true });
+  })();
+
+  function openAndScroll(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target.closest('details');
+    if (details && !details.open) details.open = true;
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+  document.querySelectorAll('.toc-strip a, .highlights a, .priority-title a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        openAndScroll(href.substring(1));
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

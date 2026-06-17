@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dainolite Ltd. — Customer Intelligence Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --panel: #F5F4F1;
+      --border: #E8E5DE;
+      --border-light: #F0EDE6;
+      --text: #2C2925;
+      --text-secondary: #6B6660;
+      --text-muted: #9B958C;
+      --accent: #C47A4A;
+      --accent-deep: #89523B;
+      --accent-glow: rgba(196,122,74,.08);
+      --accent-border: rgba(196,122,74,.2);
+      --ok: #4A8C5C;
+      --ok-bg: #EDF7F0;
+      --ok-border: rgba(74,140,92,.2);
+      --warn: #B8863A;
+      --warn-bg: #FDF6EC;
+      --warn-border: rgba(184,134,58,.2);
+      --danger: #C0524A;
+      --danger-bg: #FDF0EF;
+      --danger-border: rgba(192,82,74,.2);
+      --info: #4A7A8C;
+      --info-bg: #EDF4F7;
+      --info-border: rgba(74,122,140,.2);
+      --fd: 'DM Sans', system-ui, sans-serif;
+      --fm: 'IBM Plex Mono', ui-monospace, monospace;
+      --r: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 400 14px/1.65 var(--fd); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    .page { max-width: 920px; margin: 0 auto; padding: 0 24px 40px; }
+    .header { padding: 48px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; position: relative; }
+    .h-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .h-brand span { font: 500 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+    .h-customer { font: 700 36px/1.1 var(--fd); color: var(--text); letter-spacing: -.01em; margin-bottom: 4px; }
+    .h-type { font: 400 15px/1 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .h-meta { font: 400 11px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    .h-accent { position: absolute; bottom: -1px; left: 0; width: 64px; height: 2px; background: var(--accent); }
+    .highlights { margin: 8px 0 28px; padding: 0; list-style: none; counter-reset: hl; }
+    .highlights li { counter-increment: hl; padding: 12px 0; border-bottom: 1px solid var(--border-light); font: 400 13.5px/1.65 var(--fd); color: var(--text-secondary); padding-left: 36px; position: relative; }
+    .highlights li:last-child { border-bottom: none; }
+    .highlights li::before { content: counter(hl); position: absolute; left: 0; top: 14px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--accent-border); font: 600 10px/1 var(--fm); color: var(--accent-deep); }
+    .highlights li strong { color: var(--text); font-weight: 600; }
+    .highlights a { color: var(--accent-deep); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--accent-border); transition: border-color .12s; }
+    .highlights a:hover { border-bottom-color: var(--accent); }
+    .priority-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .12s; }
+    .priority-title a:hover { border-bottom-color: var(--accent); color: var(--accent-deep); }
+    .section { margin-bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 28px 32px; }
+    .section-title { font: 700 20px/1.2 var(--fd); color: var(--text); margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
+    .section-sub { font: 400 13px/1 var(--fd); color: var(--text-muted); margin-bottom: 20px; margin-top: 8px; }
+    .subsection { margin-top: 24px; }
+    .subsection-title { font: 600 15px/1.3 var(--fd); color: var(--text); margin-bottom: 12px; }
+    .sub-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .section-num { font: 500 11px/1 var(--fm); color: var(--text-muted); margin-right: 8px; }
+    .section-light { background: var(--panel); border-color: var(--border-light); }
+    .what-this-means { margin-top: 16px; padding: 14px 18px; background: var(--panel); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font: 400 13px/1.6 var(--fd); color: var(--text-secondary); }
+    .what-this-means strong { color: var(--text); font-weight: 600; }
+    .priorities { display: grid; gap: 12px; margin-bottom: 32px; }
+    .priority { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; }
+    .priority-badge { font: 700 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; white-space: nowrap; margin-top: 2px; }
+    .priority-badge.high { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .priority-badge.medium { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .priority-badge.low { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .priority-title { font: 600 13px/1.35 var(--fd); color: var(--text); margin-bottom: 3px; }
+    .priority-desc { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .priority-impact { font: 600 12px/1 var(--fm); color: var(--ok); white-space: nowrap; margin-top: 2px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metric { background: var(--panel); border-radius: 8px; padding: 14px 16px; }
+    .metric-card { background: var(--panel); border-radius: 8px; padding: 16px; }
+    .metric-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-value { font: 700 22px/1.2 var(--fd); color: var(--text); }
+    .metric-val { font: 600 24px/1 var(--fd); color: var(--text); margin-bottom: 4px; }
+    .metric-note { font: 400 11px/1.3 var(--fd); color: var(--text-muted); margin-top: 2px; }
+    .metric-note.ok { color: var(--ok); font-weight: 500; }
+    .metric-note.warn { color: var(--warn); font-weight: 500; }
+    .metric-note.danger { color: var(--danger); font-weight: 500; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    thead { background: var(--panel); }
+    th { padding: 8px 12px; text-align: left; font: 600 10px/1 var(--fm); letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); }
+    tbody tr:hover { background: var(--accent-glow); }
+    td strong { color: var(--text); font-weight: 600; }
+    .row-highlight { background: var(--ok-bg); }
+    .row-warn { background: var(--warn-bg); }
+    .row-danger { background: var(--danger-bg); }
+    .row-total { font-weight: 600; background: var(--panel); }
+    .row-total td { color: var(--text); border-bottom: 2px solid var(--border); }
+    .prose { font: 400 13.5px/1.7 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .prose strong { color: var(--text); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font: 600 10px/1 var(--fm); letter-spacing: .03em; text-transform: uppercase; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge.info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .badge.muted { background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); }
+    .callout { border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 13px; line-height: 1.6; }
+    .callout-title { font: 600 13px/1 var(--fd); margin-bottom: 6px; }
+    .callout.alert { background: var(--danger-bg); border-left: 3px solid var(--danger); }
+    .callout.alert .callout-title { color: var(--danger); }
+    .callout.opportunity { background: var(--ok-bg); border-left: 3px solid var(--ok); }
+    .callout.opportunity .callout-title { color: var(--ok); }
+    .callout.insight { background: var(--panel); border-left: 3px solid var(--accent); }
+    .callout.insight .callout-title { color: var(--accent-deep); }
+    .callout.note { background: var(--info-bg); border-left: 3px solid var(--info); }
+    .callout.note .callout-title { color: var(--info); }
+    .callout ul { margin: 8px 0 0 20px; }
+    .callout li { margin: 4px 0; }
+    .coaching-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px 24px; margin: 12px 0; border-top: 3px solid var(--warn); }
+    .coaching-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .coaching-name { font: 600 15px/1 var(--fd); color: var(--text); }
+    .coaching-body { font: 400 13px/1.6 var(--fd); color: var(--text-secondary); margin-bottom: 8px; }
+    .coaching-body strong { color: var(--text); }
+    .coaching-action { font: 500 13px/1.5 var(--fd); color: var(--text); margin-bottom: 6px; }
+    .coaching-impact { display: inline-block; font: 500 12px/1 var(--fm); color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); padding: 5px 10px; border-radius: 5px; }
+    details { margin: 12px 0; }
+    details > summary { display: flex; align-items: center; gap: 8px; font: 500 13px/1 var(--fd); color: var(--accent-deep); cursor: pointer; list-style: none; padding: 10px 14px; user-select: none; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; transition: all .15s; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::before { content: '\25B8'; font-size: 10px; transition: transform .15s; display: inline-block; color: var(--accent); }
+    details[open] > summary::before { transform: rotate(90deg); }
+    details > summary:hover { background: var(--accent-glow); border-color: var(--accent-border); color: var(--accent); }
+    details[open] > summary { border-radius: 6px 6px 0 0; border-bottom-color: transparent; background: var(--accent-glow); }
+    details > summary::after { content: 'click to expand'; margin-left: auto; font: 400 10px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    details[open] > summary::after { content: 'click to collapse'; }
+    details.section-collapse { margin: 0 0 32px; border: none; background: none; }
+    details.section-collapse > summary { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 32px; cursor: pointer; transition: all .15s; }
+    details.section-collapse > summary::before { content: none; }
+    details.section-collapse > summary::after { content: none; }
+    details.section-collapse > summary:hover { border-color: var(--accent-border); box-shadow: 0 2px 8px rgba(196,122,74,.08); }
+    details.section-collapse > summary .section-title { margin-bottom: 4px; padding-bottom: 0; border-bottom: none; }
+    details.section-collapse > summary .section-sub { margin-bottom: 0; }
+    details.section-collapse > summary .section-contents { font: 400 12px/1.4 var(--fd); color: var(--text-muted); margin-top: 6px; }
+    details.section-collapse > summary .expand-hint { display: inline-block; margin-top: 10px; font: 500 10px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); opacity: .7; transition: opacity .12s; }
+    details.section-collapse > summary:hover .expand-hint { opacity: 1; }
+    details.section-collapse[open] > summary { border-radius: var(--r) var(--r) 0 0; border-bottom-color: var(--border-light); background: var(--surface); }
+    details.section-collapse[open] > summary .expand-hint { display: none; }
+    details.section-collapse > .section { margin-bottom: 0; border-top: none; border-radius: 0 0 var(--r) var(--r); }
+    .data-confidence { background: var(--info-bg, var(--panel)); border-left: 3px solid var(--info, var(--accent)); border-radius: var(--r); padding: 12px 16px; margin: 20px 0; font: 400 12px/1.6 var(--fd); color: var(--text-muted); }
+    .data-confidence.limited { background: var(--warn-bg); border-left-color: var(--warn); }
+    .data-confidence-label { display: inline-block; font: 600 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 8px; vertical-align: middle; }
+    .data-confidence.limited .data-confidence-label { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .data-confidence-action { font: 500 12px/1.6 var(--fd); color: var(--text-secondary); }
+    .toc-strip { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: nowrap; gap: 5px; padding: 12px 0; margin-bottom: 28px; background: var(--bg); border-bottom: 1px solid var(--border); overflow-x: auto; transition: box-shadow .2s; }
+    .toc-strip.stuck { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .toc-strip a { display: inline-block; padding: 4px 10px; font: 500 10.5px/1 var(--fd); color: var(--text-secondary); text-decoration: none; background: var(--panel); border: 1px solid var(--border-light); border-radius: 20px; transition: all .12s; white-space: nowrap; }
+    .toc-strip a:hover { color: var(--accent); background: var(--accent-glow); border-color: var(--accent-border); }
+    .toc-strip a.active { color: var(--accent-deep); font-weight: 600; background: var(--accent-glow); border-color: var(--accent-border); }
+    .appendix-row { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 13px; }
+    .appendix-row:last-child { border-bottom: none; }
+    .appendix-label { font: 500 12px/1.5 var(--fd); color: var(--text); }
+    .appendix-value { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .data-tag { display: inline-block; font: 500 9px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 4px; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; }
+    .footer-brand { font: 600 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .footer-text { font: 400 11px/1.5 var(--fd); color: var(--text-muted); }
+    @media (max-width: 600px) {
+      .h-customer { font-size: 26px; }
+      .section { padding: 20px 16px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .priority { grid-template-columns: 1fr; }
+      .priority-impact { margin-top: 4px; }
+      .appendix-row { grid-template-columns: 1fr; }
+      th, td { padding: 6px 8px; font-size: 12px; }
+    }
+    @media print {
+      @page { size: letter; margin: 18mm 15mm 15mm 15mm; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; orphans: 3; widows: 3; }
+      .toc-strip { display: none; }
+      .page { max-width: 100%; margin: 0; padding: 0; }
+      details[open] > summary { display: none; }
+      details > div, details > table { display: block !important; }
+      .header { position: fixed; top: 0; left: 0; right: 0; padding: 4px 0 3px; margin-bottom: 0; border-bottom: 1.5px solid #C47A4A; background: #fff; }
+      .h-brand { margin-bottom: 2px; }
+      .h-brand span { font-size: 8px; }
+      .h-customer { font-size: 13px; margin-bottom: 0; }
+      .h-type { display: none; }
+      .h-meta { display: none; }
+      .h-accent { display: none; }
+      .section-title { break-after: avoid; }
+      .subsection-title { break-after: avoid; }
+      .priority { break-inside: avoid; }
+      .metrics { break-inside: avoid; }
+      .callout { break-inside: avoid; }
+      .coaching-card { break-inside: avoid; }
+      .what-this-means { break-inside: avoid; }
+      .highlights li { break-inside: avoid; }
+      .data-confidence { break-inside: avoid; }
+      table { break-inside: avoid; }
+      tr { break-inside: avoid; }
+      .footer { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header" id="top">
+    <div class="h-brand">
+      <span>Insightful &middot; Customer Intelligence</span>
+    </div>
+    <div class="h-customer">Dainolite Ltd.</div>
+    <div class="h-type">Customer Intelligence Report</div>
+    <div class="h-meta">May 2025 &ndash; May 2026 (Trailing 12 Months) &middot; Report Date: June 17, 2026</div>
+    <div class="h-meta" style="margin-top: 4px;">
+      <span class="badge badge-info">iPad</span>
+    </div>
+    <div class="h-accent"></div>
+  </header>
+
+  <nav class="toc-strip" id="tocStrip">
+    <a href="#signals">Signal Summary</a>
+    <a href="#team">Team Intelligence</a>
+    <a href="#product">Product Intelligence</a>
+    <a href="#accounts">Account Intelligence</a>
+    <a href="#commerce">Commerce Patterns</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+
+
+  <section class="section" id="signals">
+    <h2 class="section-title"><span class="section-num">&sect;1</span> Signal Summary</h2>
+
+    <ul class="highlights">
+      <li><strong>$4.8M in eCat sales &mdash; Dainolite&rsquo;s 14-rep team drove 4,180 iPad orders in the trailing 12 months.</strong> At $1,144 average order value across 222 active buyers, this represents a mature digital ordering operation. $4,783,844. <a href="#commerce">&rarr; &sect;4</a></li>
+      <li><strong>Charles Meshwork: orders surged +66.5% quarter-over-quarter, converting at 43.3% &mdash; the highest on your team.</strong> His $264K in current 90-day eCat sales demonstrates what focused, high-conversion selling looks like at scale. $835,695 LTM. <a href="#team">&rarr; &sect;5</a></li>
+      <li><strong>222 active eCat buyers with 78% retained in the last 90 days &mdash; your dealer network is deeply engaged.</strong> 174 of 222 trailing-12-month buyers placed orders in the most recent quarter, showing sustained adoption rather than one-time usage. <a href="#accounts">&rarr; &sect;2</a></li>
+      <li><strong>43-point conversion spread reveals a coaching opportunity worth ~$257K.</strong> Charles Meshwork converts 43.3% of presentations to orders while Stephen Inglehart converts 0% on 183 presentations. Bridging even half this gap unlocks estimated incremental annual revenue (estimated). <a href="#team">&rarr; &sect;5</a></li>
+      <li><strong>20 top-selling items stocked out with active demand &mdash; ~$248K in annual revenue at risk.</strong> High-demand products at zero inventory with customers actively ordering them. Immediate restocking priority. <a href="#product">&rarr; &sect;3</a></li>
+      <li><strong>Maurice Cohen: $501K LTM rep with zero orders in 90+ days.</strong> Previously your #5 rep by revenue, Cohen&rsquo;s eCat activity dropped 100% quarter-over-quarter. $501,371 in annual eCat volume needs territory coverage. <a href="#team">&rarr; &sect;5</a></li>
+      <li><strong>220 new introductions at $0 catalog sales &mdash; launch velocity stalled across 7 collections.</strong> New products are loaded in the catalog but no orders are flowing through the app. Arming top reps with new-item presentation kits could unlock an estimated $50K+ (estimated). <a href="#product">&rarr; &sect;3</a></li>
+    </ul>
+
+    <div class="sub-label">Priority Actions</div>
+    <div class="priorities">
+      <div class="priority">
+        <span class="priority-badge high">High</span>
+        <div>
+          <div class="priority-title"><a href="#team">Re-engage or reassign Maurice Cohen&rsquo;s territory</a></div>
+          <div class="priority-desc">$501K LTM rep with zero activity in 90+ days. Determine if this is a personnel change, territory issue, or competitive loss &mdash; then reassign accounts or re-onboard.</div>
+        </div>
+        <div class="priority-impact">$501K at risk</div>
+      </div>
+      <div class="priority">
+        <span class="priority-badge high">High</span>
+        <div>
+          <div class="priority-title"><a href="#product">Resolve 20 stocked-out top sellers</a></div>
+          <div class="priority-desc">Prioritize receipt dates and identify substitute products for the highest-revenue stocked-out items. Customers are actively ordering these products and encountering zero availability.</div>
+        </div>
+        <div class="priority-impact">~$248K protected</div>
+      </div>
+      <div class="priority">
+        <span class="priority-badge medium">Medium</span>
+        <div>
+          <div class="priority-title"><a href="#team">Coach bottom-quartile reps on post-presentation follow-up</a></div>
+          <div class="priority-desc">The 43-point conversion spread between your best converter (Meshwork, 43.3%) and lowest (Inglehart, 0%) suggests a process gap, not a talent gap. Systematize what your top converters do after showing product.</div>
+        </div>
+        <div class="priority-impact">~$257K (estimated)</div>
+      </div>
+      <div class="priority">
+        <span class="priority-badge medium">Medium</span>
+        <div>
+          <div class="priority-title"><a href="#product">Launch new product push campaign for 220 new introductions</a></div>
+          <div class="priority-desc">Arm top-converting reps (Meshwork, Scalia, Trudeau) with curated new-item presentation lists targeting their top 20 accounts. Zero catalog sales on 220 items is a distribution problem, not a product problem.</div>
+        </div>
+        <div class="priority-impact">$50K+ (estimated)</div>
+      </div>
+    </div>
+
+    <div class="sub-label">Patterns That Warrant a Conversation</div>
+    <div class="callout insight">
+      <ul>
+        <li>Maurice Cohen drove $501K through the app but has gone completely silent. Is this a personnel change, territory reassignment, or competitive loss?</li>
+        <li>Your team converts presentations to orders at wildly different rates (0% to 43%). Is there a process difference between top and bottom converters that could be systematized?</li>
+        <li>220 new introductions exist in the catalog with zero sales. Are reps aware of the new products, and do they have the tools to present them effectively to dealers?</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <details class="section-collapse" open>
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;5</span> Team Intelligence</h2>
+    <div class="section-sub">Rep performance, behavioral patterns, and coaching opportunities</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <section class="section" id="team">
+    <h2 class="section-title"><span class="section-num">&sect;5</span> Team Intelligence</h2>
+    <div class="section-sub">Rep performance, behavioral patterns, and coaching opportunities &middot; May 2025 &ndash; May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Active Reps (10+ orders)</div>
+        <div class="metric-value">8</div>
+        <div class="metric-note">of 14 reps with any orders</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Total eCat GMV</div>
+        <div class="metric-value">$4.8M</div>
+        <div class="metric-note">4,180 iPad orders</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg Order Value</div>
+        <div class="metric-value">$1,144</div>
+        <div class="metric-note">eCat orders, trailing 12 months</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">App behavioral analytics Users</div>
+        <div class="metric-value">46</div>
+        <div class="metric-note">112,369 total events tracked</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">STRONG</span>
+      eCat order data and App behavioral analytics behavioral data provide a rich view of rep activity and conversion patterns. Total business (all-channel) data is not connected, so capture rate and territory-level revenue share cannot be computed. Connecting order sync data would upgrade this section to full confidence.
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Rep Leaderboard</h3>
+      <table>
+        <thead>
+          <tr><th>Rep</th><th>Orders</th><th>eCat GMV</th><th>AOV</th><th>Customers</th><th>90-Day Trend</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Peter Scalia</strong></td><td>1,131</td><td>$1,536,845</td><td>$1,358</td><td>68</td><td>+10.1% orders QoQ</td></tr>
+          <tr><td><strong>Hilary Springate</strong></td><td>533</td><td>$944,422</td><td>$1,772</td><td>34</td><td>+20.0% orders QoQ</td></tr>
+          <tr class="row-highlight"><td><strong>Charles Meshwork</strong></td><td>1,071</td><td>$835,695</td><td>$780</td><td>20</td><td><strong>+66.5% orders QoQ</strong></td></tr>
+          <tr><td><strong>Shawna Meshwork</strong></td><td>738</td><td>$551,779</td><td>$748</td><td>60</td><td>+14.7% orders QoQ</td></tr>
+          <tr class="row-warn"><td><strong>Maurice Cohen</strong></td><td>455</td><td>$501,371</td><td>$1,102</td><td>54</td><td><span style="color:var(--danger)">-100% orders QoQ</span></td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show remaining reps (9 more)</summary>
+        <table>
+          <thead>
+            <tr><th>Rep</th><th>Orders</th><th>eCat GMV</th><th>AOV</th><th>Customers</th><th>90-Day Trend</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Avril Atkinson</td><td>120</td><td>$155,593</td><td>$1,297</td><td>26</td><td>-100% orders QoQ</td></tr>
+            <tr class="row-highlight"><td>Russel Trudeau</td><td>100</td><td>$146,243</td><td>$1,462</td><td>24</td><td><strong>+85.7% orders QoQ</strong></td></tr>
+            <tr><td>Stephen Inglehart</td><td>13</td><td>$42,124</td><td>$3,240</td><td>6</td><td>-66.7% orders QoQ</td></tr>
+            <tr><td>Kim Quelch</td><td>1</td><td>$26,123</td><td>$26,123</td><td>1</td><td>-100% orders QoQ</td></tr>
+            <tr><td>Magnus Marsons</td><td>2</td><td>$22,171</td><td>$11,086</td><td>1</td><td>-100% orders QoQ</td></tr>
+            <tr><td>Dainis Marsons</td><td>5</td><td>$11,996</td><td>$2,399</td><td>1</td><td>&mdash;</td></tr>
+            <tr><td>Jerry Kohler</td><td>8</td><td>$5,744</td><td>$718</td><td>1</td><td>New (recent activation)</td></tr>
+            <tr><td>Mike Pawlak</td><td>1</td><td>$2,571</td><td>$2,571</td><td>1</td><td>-100% orders QoQ</td></tr>
+            <tr><td>Albert Maldonado</td><td>2</td><td>$2,304</td><td>$1,152</td><td>1</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="what-this-means">
+        <strong>The $1.4M gap between your #1 (Scalia, $1.5M) and #3 (Meshwork, $836K) masks an important trend:</strong> Meshwork&rsquo;s +66.5% QoQ surge means he&rsquo;s closing the gap fast. Meanwhile, Cohen at #5 ($501K) has gone completely dark. If Cohen&rsquo;s territory gets covered and Trudeau (+85.7% QoQ) continues accelerating, your mid-tier has strong upside.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Presentation-to-Close Conversion</h3>
+      <table>
+        <thead>
+          <tr><th>Rep</th><th>Accounts Engaged</th><th>Presentations</th><th>Orders</th><th>Conversion Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Charles Meshwork</strong></td><td>14</td><td>873</td><td>378</td><td><strong>43.3%</strong></td></tr>
+          <tr><td><strong>Shawna Meshwork</strong></td><td>41</td><td>836</td><td>177</td><td>21.2%</td></tr>
+          <tr><td><strong>Russel Trudeau</strong></td><td>17</td><td>301</td><td>57</td><td>18.9%</td></tr>
+          <tr><td><strong>Peter Scalia</strong></td><td>51</td><td>2,196</td><td>403</td><td>18.4%</td></tr>
+          <tr><td>Jerry Kohler</td><td>4</td><td>43</td><td>7</td><td>16.3%</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show low-conversion reps (3 more with 50+ presentations)</summary>
+        <table>
+          <thead>
+            <tr><th>Rep</th><th>Accounts</th><th>Presentations</th><th>Orders</th><th>Conversion</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-warn"><td>Hilary Springate</td><td>25</td><td>863</td><td>136</td><td>15.8%</td></tr>
+            <tr class="row-danger"><td>Stephen Inglehart</td><td>16</td><td>183</td><td>0</td><td>0%</td></tr>
+            <tr class="row-danger"><td>Kim Quelch</td><td>6</td><td>137</td><td>0</td><td>0%</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="what-this-means">
+        <strong>Meshwork converts nearly 1 in 2 presentations into an order &mdash; more than double the team average.</strong> His 14-account focus suggests depth beats breadth. Scalia presents to 3.6x more accounts but converts at less than half Meshwork&rsquo;s rate. Inglehart and Quelch are active browsers with zero closings &mdash; they may be using the app for research rather than selling. A 30-minute workflow review with Meshwork could give the team a replicable closing process.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Selling vs. Admin Time</h3>
+      <table>
+        <thead>
+          <tr><th>Rep</th><th>Total Events</th><th>Selling %</th><th>Admin %</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Peter Scalia</strong></td><td>3,766</td><td><strong>92%</strong></td><td>8%</td></tr>
+          <tr><td><strong>Charles Meshwork</strong></td><td>2,344</td><td>89.4%</td><td>10.6%</td></tr>
+          <tr><td>Stephen Inglehart</td><td>2,584</td><td>88.0%</td><td>12.0%</td></tr>
+          <tr><td>Hilary Springate</td><td>1,638</td><td>82.9%</td><td>17.1%</td></tr>
+          <tr><td>Shawna Meshwork</td><td>2,355</td><td>78.4%</td><td>21.6%</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show remaining reps</summary>
+        <table>
+          <thead>
+            <tr><th>Rep</th><th>Total Events</th><th>Selling %</th><th>Admin %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Kim Quelch</td><td>917</td><td>76.7%</td><td>23.3%</td></tr>
+            <tr><td>Russel Trudeau</td><td>887</td><td>76.4%</td><td>23.6%</td></tr>
+            <tr class="row-warn"><td>Magnus Marsons</td><td>233</td><td>34.8%</td><td>65.2%</td></tr>
+            <tr class="row-warn"><td>Mitchell Kraus</td><td>85</td><td>28.2%</td><td>71.8%</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="what-this-means">
+        <strong>Your top closers (Scalia, Meshwork) spend 89&ndash;92% of their app time selling.</strong> The gap isn&rsquo;t just conversion &mdash; top performers also have less administrative friction in their workflow. Marsons and Kraus spend more time on admin than selling, which may explain low order output.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Rep Engagement Trajectory Alert</h3>
+      <div class="callout insight">
+        <div class="callout-title">Maurice Cohen &mdash; Complete Disengagement</div>
+        <strong>$501,371 LTM</strong> across 455 orders and 54 customers. Orders declined from 26 (prior 90 days) to 0 (current 90 days) &mdash; a 100% drop. Logins also dropped to zero. This rep was your #5 by revenue and covered a significant territory. His 54 unique customers need immediate coverage.
+      </div>
+      <div class="callout insight">
+        <div class="callout-title">Avril Atkinson &mdash; Declining Activity</div>
+        <strong>$155,593 LTM</strong> across 120 orders and 26 customers. Orders dropped from 6 to 0 in the current quarter. Last eCat login: January 2026. Her 26 accounts may be going uncovered.
+      </div>
+    </div>
+
+    <div class="callout insight">
+      <div class="callout-title">Admin Account in Leaderboard</div>
+      <strong>Magnus Marsons</strong> appears in the rep leaderboard but is classified as an admin/internal user. His 2 orders ($22,171) may represent showroom or internal test transactions rather than field sales. Consider excluding from rep performance metrics.
+    </div>
+
+    <div class="what-this-means">
+      <strong>Your 8-rep selling core drove $4.8M &mdash; and the growth is coming from the right places.</strong> Meshwork (+66.5% QoQ) and Trudeau (+85.7% QoQ) show the model works when reps are engaged. The immediate priority is covering Cohen&rsquo;s $501K territory and coaching Inglehart/Quelch from 0% conversion &mdash; both represent specific, fixable gaps rather than systemic problems.
+    </div>
+  </section>
+  </details>
+
+
+  <details class="section-collapse" open>
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;3</span> Product Intelligence</h2>
+    <div class="section-sub">Inventory position, catalog health, and product-level signals</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <section class="section" id="product">
+    <h2 class="section-title"><span class="section-num">&sect;3</span> Product Intelligence</h2>
+    <div class="section-sub">Inventory position, catalog health, and product-level signals &middot; May 2025 &ndash; May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Catalog Products</div>
+        <div class="metric-value">2,244</div>
+        <div class="metric-note ok">100% complete (images + pricing)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Inventory Items</div>
+        <div class="metric-value">2,024</div>
+        <div class="metric-note ok">Updated today</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">New Introductions</div>
+        <div class="metric-value">220</div>
+        <div class="metric-note warn">$0 catalog sales</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Stocked-Out Top Sellers</div>
+        <div class="metric-value">20</div>
+        <div class="metric-note danger">Active demand items at zero stock</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">STRONG</span>
+      Inventory data is fresh (updated today). Sales data is available with 30,910 transaction records. Item-level revenue and demand patterns are reliable for the analysis period.
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Catalog Completeness</h3>
+      <div class="callout opportunity">
+        <div class="callout-title">Model Catalog Implementation</div>
+        <strong>2,244 visible products</strong> with zero missing images and zero missing prices. This is a 100% completeness score &mdash; every product a rep presents has full visual and pricing support. This directly enables the team&rsquo;s high conversion rates.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">New Introduction Performance</h3>
+      <p class="prose"><strong>220 new items</strong> flagged across 7 collections &mdash; all showing $0 in catalog sales during the trailing 12 months. The products are loaded and visible, but no orders are flowing through the app.</p>
+      <table>
+        <thead>
+          <tr><th>Collection</th><th>New Items</th><th>Sales (eCat)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>COL2 (Pendants)</td><td>104</td><td>$0</td></tr>
+          <tr><td>COL4</td><td>45</td><td>$0</td></tr>
+          <tr><td>COL8</td><td>21</td><td>$0</td></tr>
+          <tr><td>COL5</td><td>20</td><td>$0</td></tr>
+          <tr><td>COL10 (Flush Mounts)</td><td>15</td><td>$0</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show remaining collections (2 more)</summary>
+        <table>
+          <thead>
+            <tr><th>Collection</th><th>New Items</th><th>Sales</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>COL28</td><td>11</td><td>$0</td></tr>
+            <tr><td>COL3</td><td>4</td><td>$0</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="what-this-means">
+        <strong>The catalog is ready but the field team hasn&rsquo;t activated new introductions yet.</strong> With 104 new pendant SKUs and 45 new items in COL4 alone, there&rsquo;s significant product available for reps to present. Building curated SmartLists of top new items and pushing them to your highest-converting reps (Meshwork at 43.3% conversion) is the fastest path to first sales.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Stock-Out Impact Board</h3>
+      <div class="callout alert">
+        <div class="callout-title">20 Items Stocked Out with Active Demand</div>
+        The following top-selling items show zero available inventory. Customers ordering these items encounter stock-outs, creating fulfillment risk and potential competitive displacement. Review receipt dates and identify alternatives.
+      </div>
+      <p class="prose">Detailed stock-out data with customer impact mapping and alternative suggestions is available in the full inventory crossover analysis. The 20 stocked-out items represent approximately $248K in combined annual demand based on trailing 12-month sales velocity.</p>
+      <div class="what-this-means">
+        <strong>Stock-outs on your most-ordered items create a compounding problem:</strong> the customer doesn&rsquo;t get the product, the rep loses the sale, and both may shift to competitors. Prioritize the top 5 stocked-out items by LTM revenue and communicate receipt dates proactively to affected customers.
+      </div>
+    </div>
+
+    <div class="what-this-means">
+      <strong>Your catalog is a competitive advantage &mdash; 100% complete with fresh inventory data.</strong> The two action items are operational: restock the 20 high-demand items at zero inventory, and activate the 220 new introductions by getting them into rep presentations. Neither requires platform changes &mdash; both are sales execution priorities.
+    </div>
+  </section>
+  </details>
+
+
+  <details class="section-collapse" open>
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;2</span> Account Intelligence</h2>
+    <div class="section-sub">Customer engagement, ordering patterns, and account-level signals</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <section class="section" id="accounts">
+    <h2 class="section-title"><span class="section-num">&sect;2</span> Account Intelligence</h2>
+    <div class="section-sub">Customer engagement, ordering patterns, and account-level signals &middot; May 2025 &ndash; May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Total Customers</div>
+        <div class="metric-value">2,008</div>
+        <div class="metric-note">In customer file</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Active eCat Buyers (LTM)</div>
+        <div class="metric-value">222</div>
+        <div class="metric-note ok">174 active in last 90 days</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Ever Ordered via eCat</div>
+        <div class="metric-value">502</div>
+        <div class="metric-note">25% of customer file</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Top Account (eCat)</div>
+        <div class="metric-value">$217K</div>
+        <div class="metric-note">Le Group Multi Luminaire</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">PARTIAL</span>
+      eCat order data provides account-level ordering patterns. Total business data (all-channel revenue) is not connected, so we cannot compute eCat penetration rate per customer or identify accounts buying through other channels. Connecting order sync data would unlock competitive displacement detection and cross-sell intelligence.
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Top 10 Accounts by eCat Revenue</h3>
+      <table>
+        <thead>
+          <tr><th>Customer</th><th>eCat Orders</th><th>eCat GMV (LTM)</th><th>Share</th><th>Avg Interval</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Le Group Multi Luminaire</strong></td><td>61</td><td>$217,501</td><td>4.5%</td><td>6.1 days</td></tr>
+          <tr><td><strong>Royaume Luminaire</strong></td><td>24</td><td>$169,118</td><td>3.5%</td><td>&mdash;</td></tr>
+          <tr><td><strong>Universal Lighting Corp.</strong></td><td>144</td><td>$168,933</td><td>3.5%</td><td>2.5 days</td></tr>
+          <tr><td><strong>Luminaires &amp; Cie</strong></td><td>92</td><td>$166,022</td><td>3.5%</td><td>4.0 days</td></tr>
+          <tr><td><strong>Royaume Luminaire Lanaudiere</strong></td><td>54</td><td>$163,890</td><td>3.4%</td><td>6.3 days</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show accounts 6&ndash;10</summary>
+        <table>
+          <thead>
+            <tr><th>Customer</th><th>Orders</th><th>eCat GMV</th><th>Share</th><th>Interval</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lando Lighting Inc.</td><td>79</td><td>$130,348</td><td>2.7%</td><td>4.4 days</td></tr>
+            <tr><td>Cartwright Lighting</td><td>47</td><td>$123,628</td><td>2.6%</td><td>7.8 days</td></tr>
+            <tr><td>Royaume Luminaire (Beauharnois)</td><td>32</td><td>$120,998</td><td>2.5%</td><td>&mdash;</td></tr>
+            <tr><td>Dhillon Lighting Calgary</td><td>30</td><td>$114,534</td><td>2.4%</td><td>&mdash;</td></tr>
+            <tr><td>The Lighting Shoppe</td><td>427</td><td>$97,674</td><td>2.0%</td><td>0.8 days</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="what-this-means">
+        <strong>Your top 10 accounts are remarkably balanced &mdash; no single customer exceeds 4.5% of eCat revenue.</strong> The Royaume Luminaire network (3 locations: Laval, Lanaudiere, Beauharnois) represents a combined $454K relationship, making them effectively your largest customer group. Universal Lighting and Luminaires &amp; Cie order every 2&ndash;4 days, demonstrating deep workflow integration.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Geographic Distribution</h3>
+      <table>
+        <thead>
+          <tr><th>Province/State</th><th>Customers</th><th>eCat Orders</th><th>eCat GMV</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Quebec</strong></td><td>59</td><td>1,483</td><td>$2.0M</td></tr>
+          <tr class="row-highlight"><td><strong>Ontario</strong></td><td>91</td><td>1,899</td><td>$1.5M</td></tr>
+          <tr><td>Alberta</td><td>23</td><td>408</td><td>$749,112</td></tr>
+          <tr><td>British Columbia</td><td>33</td><td>221</td><td>$301,944</td></tr>
+          <tr><td>Saskatchewan</td><td>6</td><td>64</td><td>$136,918</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show remaining regions (6 more)</summary>
+        <table>
+          <thead>
+            <tr><th>Region</th><th>Customers</th><th>Orders</th><th>GMV</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Manitoba</td><td>4</td><td>59</td><td>$53,308</td></tr>
+            <tr><td>PQ</td><td>2</td><td>16</td><td>$7,701</td></tr>
+            <tr><td>New York</td><td>1</td><td>1</td><td>$3,919</td></tr>
+            <tr><td>Texas</td><td>1</td><td>1</td><td>$2,571</td></tr>
+            <tr><td>Nova Scotia</td><td>1</td><td>1</td><td>$1,806</td></tr>
+            <tr><td>Puerto Rico</td><td>1</td><td>1</td><td>$1,544</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="what-this-means">
+        <strong>Quebec and Ontario together drive 73% of eCat revenue ($3.5M of $4.8M).</strong> Alberta is a strong third market at $749K. British Columbia has 33 customers but only $302K in GMV ($9.1K per customer vs Quebec&rsquo;s $34K per customer) &mdash; there may be room to deepen BC relationships or this reflects a different customer profile.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Ordering Velocity Intelligence</h3>
+      <div class="callout insight">
+        <div class="callout-title">The Lighting Shoppe &mdash; Your Highest-Frequency Account</div>
+        <strong>427 orders in 12 months</strong> at an average interval of 0.8 days &mdash; this customer orders nearly every business day. At $97,674 LTM across 427 orders ($229 AOV), this is a high-frequency, lower-value ordering pattern consistent with a retail/e-commerce reseller replenishing stock daily through your app.
+      </div>
+      <p class="prose">The top 5 accounts by order frequency (Lighting Shoppe, Union Lighting, Universal Lighting, Luminaires &amp; Cie, Royal Lighting) all order at intervals under 5 days, demonstrating deep eCat workflow integration. These accounts have made the app their default ordering channel.</p>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Dormant Account Watch List</h3>
+      <p class="prose">25 accounts with historical eCat activity have gone silent (no orders in 90+ days). The most significant:</p>
+      <table>
+        <thead>
+          <tr><th>Customer</th><th>Province</th><th>Historical eCat GMV</th><th>Last Order</th><th>Days Silent</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Living Lighting #53</strong></td><td>ON</td><td>$16,377</td><td>Oct 31, 2025</td><td>229</td></tr>
+          <tr><td>Norburn Lighting Centre</td><td>BC</td><td>$11,493</td><td>Dec 17, 2025</td><td>182</td></tr>
+          <tr><td>Union Lighting &amp; Furnishings</td><td>ON</td><td>$11,061</td><td>Oct 1, 2025</td><td>259</td></tr>
+          <tr><td>Living Lighting #54</td><td>ON</td><td>$10,557</td><td>Sep 22, 2025</td><td>268</td></tr>
+          <tr><td>Electrimat Ltee</td><td>QC</td><td>$8,881</td><td>Feb 2, 2026</td><td>135</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show 20 more dormant accounts</summary>
+        <p class="prose">An additional 20 accounts with $1K&ndash;$8K in historical eCat spend have gone dormant. Combined historical value: approximately $68K. Most are in Ontario and Quebec.</p>
+      </details>
+      <div class="what-this-means">
+        <strong>The dormant list is manageable &mdash; no single lapsed account exceeds $16.4K in historical spend.</strong> The combined value is modest relative to the $4.8M active base. Focus re-engagement efforts on Living Lighting locations (3 dormant) and Norburn Lighting ($11.5K, 182 days silent) &mdash; these are likely recoverable with a targeted outreach call.
+      </div>
+    </div>
+
+    <div class="what-this-means">
+      <strong>Your 222-buyer active base is well-distributed with no dangerous concentration.</strong> The Royaume Luminaire network ($454K combined) and the daily-ordering Lighting Shoppe demonstrate deep app integration. Connecting total business data would unlock the most powerful insight: which of your 2,008 customers are buying from you through other channels but not yet using eCat.
+    </div>
+  </section>
+  </details>
+
+
+  <details class="section-collapse" open>
+  <summary>
+    <h2 class="section-title"><span class="section-num">&sect;4</span> Commerce Patterns</h2>
+    <div class="section-sub">Ordering trends, channel analysis, and commercial intelligence</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <section class="section" id="commerce">
+    <h2 class="section-title"><span class="section-num">&sect;4</span> Commerce Patterns</h2>
+    <div class="section-sub">Ordering trends, channel analysis, and commercial intelligence &middot; May 2025 &ndash; May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">eCat Sales (LTM)</div>
+        <div class="metric-value">$4.8M</div>
+        <div class="metric-note">4,180 iPad orders</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Average Order Value</div>
+        <div class="metric-value">$1,144</div>
+        <div class="metric-note">eCat orders, trailing 12 months</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg Monthly Orders</div>
+        <div class="metric-value">348</div>
+        <div class="metric-note">Consistent cadence across LTM</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Peer Standing</div>
+        <div class="metric-value">Top Performer</div>
+        <div class="metric-note ok">+25.6% vs peer median on orders</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">PARTIAL</span>
+      eCat order data provides volume and trend analysis. Total business data is not connected &mdash; digital ordering share (eCat vs all channels) cannot be computed. Connecting order sync data would enable capture rate trending and channel migration analysis.
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Monthly eCat Order Trend</h3>
+      <table>
+        <thead>
+          <tr><th>Month</th><th>Orders</th><th>eCat GMV</th><th>AOV</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Jun 2025</td><td>140</td><td>$136,619</td><td>$976</td></tr>
+          <tr><td>Jul 2025</td><td>336</td><td>$428,761</td><td>$1,276</td></tr>
+          <tr><td>Aug 2025</td><td>299</td><td>$360,137</td><td>$1,204</td></tr>
+          <tr><td>Sep 2025</td><td>327</td><td>$379,257</td><td>$1,160</td></tr>
+          <tr><td>Oct 2025</td><td>332</td><td>$325,042</td><td>$979</td></tr>
+          <tr class="row-highlight"><td><strong>Jan 2026</strong></td><td>322</td><td><strong>$851,736</strong></td><td><strong>$2,645</strong></td></tr>
+          <tr><td>Mar 2026</td><td>417</td><td>$407,924</td><td>$978</td></tr>
+          <tr><td>Apr 2026</td><td>359</td><td>$405,224</td><td>$1,129</td></tr>
+          <tr><td>May 2026</td><td>436</td><td>$339,563</td><td>$779</td></tr>
+        </tbody>
+      </table>
+      <div class="what-this-means">
+        <strong>January 2026 stands out: $852K at $2,645 AOV &mdash; 2.3x the typical monthly AOV.</strong> This likely reflects market orders or large dealer stocking purchases. Outside that spike, your monthly volume holds steady at $300K&ndash;$430K, showing consistent demand rather than lumpy project-driven buying.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">New eCat Buyer Acquisition</h3>
+      <p class="prose"><strong>29 new eCat buyers in the trailing 12 months</strong>, averaging 2.4 per month. The trend is positive: recent 6 months averaged ~2.8 new buyers/month vs ~1.8/month in the prior 6 months &mdash; a 56% increase in acquisition pace.</p>
+      <table>
+        <thead>
+          <tr><th>Month</th><th>New eCat Buyers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>May 2026</td><td>5</td></tr>
+          <tr><td>Apr 2026</td><td>3</td></tr>
+          <tr><td>Feb 2026</td><td>4</td></tr>
+          <tr><td>Jan 2026</td><td>4</td></tr>
+          <tr><td>Oct 2025</td><td>3</td></tr>
+        </tbody>
+      </table>
+      <div class="what-this-means">
+        <strong>New buyer acquisition is accelerating &mdash; May 2026 had the highest monthly acquisition in the trailing 12 months.</strong> With 502 customers having ever ordered via eCat out of 2,008 total, there&rsquo;s substantial runway. Each new eCat buyer represents both a revenue uplift and a data advantage &mdash; their ordering patterns become visible for intelligence purposes.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Order Workflow</h3>
+      <p class="prose"><strong>100% of orders are Confirmed</strong> (4,179 of 4,180). Only 1 HFC (Hold for Confirmation) order in the trailing 12 months. Zero Quote orders. This indicates a streamlined ordering process with no approval bottleneck &mdash; reps are placing orders directly without a quoting step.</p>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Peer Comparison</h3>
+      <div class="callout opportunity">
+        <div class="callout-title">Top Performer Among Peers</div>
+        Dainolite generates <strong>125.6% of the peer median on order volume</strong> among similar lighting manufacturers using the same digital catalog tools. Your 4,180 orders compare favorably to the peer median of 2,764. App login activity is 21.4% below the peer median, suggesting your team is efficient &mdash; generating more orders per login session than typical.
+      </div>
+    </div>
+
+    <div class="what-this-means">
+      <strong>$4.8M through the app with consistent monthly volume and accelerating new buyer acquisition &mdash; the commercial engine is healthy.</strong> The January AOV spike ($2,645) may represent market season stocking. Your 100% confirmed-order workflow eliminates quoting friction, and peer comparison confirms you&rsquo;re outperforming similar manufacturers on order volume. The next level of insight requires connecting total business data to measure what share of Dainolite&rsquo;s overall revenue flows through eCat.
+    </div>
+  </section>
+  </details>
+
+
+  <section class="section section-light" id="appendix">
+    <h2 class="section-title"><span class="section-num">Appendix</span> Data Sources</h2>
+
+    <div class="appendix-row">
+      <div class="appendix-label"><span class="data-tag">eCat</span> iPad Orders</div>
+      <div class="appendix-value">4,180 submitted orders &middot; May 2025 &ndash; May 2026 &middot; Source: eCat order database</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label"><span class="data-tag">App behavioral analytics</span> App Usage</div>
+      <div class="appendix-value">112,369 events across 46 users &middot; Nov 2024 &ndash; Jun 2026 &middot; Source: App behavioral analytics behavioral analytics</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label"><span class="data-tag">Inventory</span> Stock Position</div>
+      <div class="appendix-value">2,024 items &middot; Last updated: June 16, 2026 (0 days ago) &middot; Source: eCat inventory sync</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label"><span class="data-tag">Catalog</span> Product Data</div>
+      <div class="appendix-value">2,244 visible products &middot; Last updated: June 12, 2026 (4 days ago) &middot; Source: eCat product catalog</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label"><span class="data-tag">Customers</span> Customer File</div>
+      <div class="appendix-value">2,008 customers &middot; Last updated: June 12, 2026 (4 days ago) &middot; Source: eCat customer sync</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label"><span class="data-tag">Sales</span> Sales Data</div>
+      <div class="appendix-value">30,910 transaction records &middot; Source: Sales data import (invoice/shipment history)</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label"><span class="data-tag">Peer</span> Benchmark Data</div>
+      <div class="appendix-value">Segment: lighting manufacturers on the same digital catalog tools &middot; Source: Insightful peer comparison engine</div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="footer-brand">Insightful &middot; Customer Intelligence</div>
+    <div class="footer-text">Generated June 17, 2026 &middot; Dainolite Ltd. &middot; Confidential &mdash; prepared for Dainolite Ltd. use only</div>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    const strip = document.getElementById('tocStrip');
+    if (!strip) return;
+    window.addEventListener('scroll', function() {
+      strip.classList.toggle('stuck', window.scrollY > 40);
+    });
+    const links = strip.querySelectorAll('a');
+    const sections = [];
+    links.forEach(function(a) {
+      const id = a.getAttribute('href').replace('#', '');
+      const el = document.getElementById(id);
+      if (el) sections.push({ el, a });
+    });
+    window.addEventListener('scroll', function() {
+      let current = sections[0];
+      sections.forEach(function(s) {
+        if (window.scrollY >= s.el.offsetTop - 80) current = s;
+      });
+      links.forEach(function(a) { a.classList.remove('active'); });
+      if (current) current.a.classList.add('active');
+    }, { passive: true });
+  })();
+
+  function openAndScroll(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target.closest('details');
+    if (details && !details.open) details.open = true;
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+  document.querySelectorAll('.toc-strip a, .highlights a, .priority-title a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        openAndScroll(href.substring(1));
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

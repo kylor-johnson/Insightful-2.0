@@ -1,0 +1,109 @@
+<details class="section-collapse" id="platform">
+  <summary>
+    <h2 class="section-title">Platform &amp; Utilization</h2>
+    <div class="section-sub">76 total users &middot; 175,771 Mixpanel events &middot; 2,792 imports (7 months)</div>
+    <div class="section-contents">Health Status Dashboard &middot; Data Freshness &middot; Feature Utilization &middot; Import Cadence &middot; Configuration Gaps</div>
+    <span class="expand-hint">&#9662; Click to expand</span>
+  </summary>
+<section class="section" style="margin-bottom:0;border-top:none;border-radius:0 0 var(--r) var(--r);">
+
+  <div class="subsection">
+    <h3 class="subsection-title">Data Freshness Dashboard</h3>
+    <table>
+      <thead><tr><th>Entity</th><th>Last Updated</th><th>Days Since</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Products</strong></td><td>Jun 16, 2026</td><td>0</td><td><span class="badge ok">Fresh</span></td></tr>
+        <tr><td><strong>Inventories</strong></td><td>Jun 16, 2026</td><td>0</td><td><span class="badge ok">Fresh</span></td></tr>
+        <tr><td><strong>Customers</strong></td><td>Jun 16, 2026</td><td>0</td><td><span class="badge ok">Fresh</span></td></tr>
+        <tr><td><strong>Portal Orders</strong></td><td>Jun 16, 2026</td><td>0</td><td><span class="badge ok">Fresh</span></td></tr>
+        <tr><td><strong>Portal Invoices</strong></td><td>Jun 16, 2026</td><td>0</td><td><span class="badge ok">Fresh</span></td></tr>
+        <tr><td><strong>Categories</strong></td><td>Apr 27, 2026</td><td>50</td><td><span class="badge warn">Monitor</span></td></tr>
+        <tr><td><strong>Groups</strong></td><td>Apr 27, 2026</td><td>50</td><td><span class="badge warn">Monitor</span></td></tr>
+        <tr><td><strong>Placement Reports</strong></td><td>Apr 15, 2026</td><td>62</td><td><span class="badge warn">Monitor</span></td></tr>
+        <tr class="row-danger"><td><strong>Price Levels</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Stale</span></td></tr>
+        <tr class="row-danger"><td><strong>Collections</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Stale</span></td></tr>
+        <tr class="row-danger"><td><strong>Trade Names</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Stale</span></td></tr>
+        <tr class="row-danger"><td><strong>Options / Option Groups</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Stale</span></td></tr>
+        <tr class="row-danger"><td><strong>Contract Prices</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Stale</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout alert">
+      <div class="callout-title">11 Entities Stale at 300 Days</div>
+      <p>Price levels, collections, trade names, options, option groups, contract prices, kit items, matrix options, commitment reports, riser prices, and sales quotas were all last updated on August 20, 2025. Core transactional entities (products, customers, inventory, portal orders) are refreshed daily&mdash;the stale entities are structural/configuration data.</p>
+    </div>
+    <div class="what-this-means">
+      <strong>What this means for Currey &amp; Company:</strong> The daily refresh cadence on products, inventory, and customers is exemplary&mdash;this is one of the healthiest core data pipelines observed. The 300-day staleness on configuration entities (collections, trade names, price levels) suggests these were set up during initial onboarding in August 2025 and never revisited. If Currey &amp; Company has introduced new collections, modified pricing tiers, or adjusted option structures since then, those changes are not reflected in the eCat catalog. Collections and trade names drive the iPad&rsquo;s browse-by-collection experience&mdash;stale data here means reps may not see current product groupings. The recommended action is a one-time configuration refresh covering collections, trade names, and price levels, which can be completed in a single import cycle.
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Import Cadence</h3>
+    <table>
+      <thead><tr><th>Month</th><th>Import Count</th></tr></thead>
+      <tbody>
+        <tr><td>Jun 2026</td><td>255 (in progress)</td></tr>
+        <tr><td>May 2026</td><td>507</td></tr>
+        <tr><td>Apr 2026</td><td>530</td></tr>
+        <tr><td>Mar 2026</td><td>467</td></tr>
+        <tr><td>Feb 2026</td><td>392</td></tr>
+        <tr><td>Jan 2026</td><td>432</td></tr>
+        <tr><td>Dec 2025</td><td>209</td></tr>
+      </tbody>
+    </table>
+    <p class="prose">Import volume is robust and consistent, averaging 423 imports per month (excluding partial June and lighter December). This cadence indicates an automated or semi-automated pipeline feeding products, inventory, and customer data into eCat regularly. The December dip to 209 is likely seasonal.</p>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Feature Utilization</h3>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Orders Submitted</div>
+        <div class="metric-val">6,587</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Customer Searches</div>
+        <div class="metric-val">46,194</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Product Searches</div>
+        <div class="metric-val">46,158</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Customer Selections</div>
+        <div class="metric-val">16,610</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">PDF Catalogs Created</div>
+        <div class="metric-val">870</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Item Info Emails</div>
+        <div class="metric-val">612</div>
+      </div>
+    </div>
+    <details>
+      <summary>Feature gaps and unused capabilities</summary>
+      <table>
+        <thead><tr><th>Feature</th><th>Status</th><th>Opportunity</th></tr></thead>
+        <tbody>
+          <tr><td>Online Ordering</td><td><span class="badge danger">Disabled</span></td><td>Would enable buyer self-service for reorders</td></tr>
+          <tr><td>Kit Items</td><td><span class="badge warn">0 configured</span></td><td>Bundle chandelier + coordinating items for project selling</td></tr>
+          <tr><td>Contract Prices</td><td><span class="badge warn">0 configured</span></td><td>Automate hospitality/designer contract pricing</td></tr>
+          <tr><td>Enrollment</td><td><span class="badge warn">0 users</span></td><td>Enable buyer self-service catalog access</td></tr>
+          <tr><td>SmartLists</td><td><span class="badge ok">5 active</span></td><td>Expand for new introductions, seasonal, closeout</td></tr>
+          <tr><td>Product Filters</td><td><span class="badge ok">1,100 uses</span></td><td>Active but relatively low vs search volume</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <div class="what-this-means">
+      <strong>What this means for Currey &amp; Company:</strong> The platform is being used intensively for product discovery and customer targeting&mdash;46,000+ searches each for products and customers. But the ordering conversion from that discovery is low: 6,587 order submissions from 92,352 combined search events (7.1% search-to-order ratio). PDF catalog creation (870) and email sharing (612) are meaningful presentation tools but underutilized relative to the volume of product browsing. The Sales Portal integration is active with 157,148 portal orders visible to reps. The five SmartLists represent a starting point but could be expanded to include curated selling lists for new introductions, top sellers by territory, and seasonal collections.
+    </div>
+  </div>
+
+  <div class="data-confidence">
+    <span class="data-confidence-label">FULL</span>
+    Platform configuration data queried directly. Mixpanel event data covers 76 users across the full LTM window. Import cadence based on system import logs.
+  </div>
+
+</section>
+</details>

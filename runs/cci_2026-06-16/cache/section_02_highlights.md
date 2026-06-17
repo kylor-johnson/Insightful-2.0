@@ -1,0 +1,11 @@
+# Section 02 — Account Intelligence Highlights
+- **1,711** active eCat accounts in the trailing 12 months; **687** active in the last 90 days (40.2%)
+- **Lillian James Design Group** grew from $572 to $128,002 (+22,266% YoY) but placed $0 through eCat — the single largest channel-share gap
+- **Bay Design** shows the model for channel-aligned growth: $824 → $78,913 quarterly acceleration entirely through eCat
+- **Furnitureland South** ($436,907 total business) silent for 116 days — 3.4x their normal ordering cadence
+- **Virginia** grew 104.8% YoY with 57 net new customers; 23 of 25 tracked states are growing
+- **15 accounts** showing order frequency deceleration (1.5x+ historical average), representing $2.3M in combined annual value
+- **20 accounts** with new decision-makers placing orders — $1.7M in combined new-buyer revenue
+- **25 dormant** high-value accounts with $520K in historical eCat spend gone silent 90+ days
+- **20 accounts** spending below their historical peak — $1.98M in demonstrated spending capacity not recaptured
+- **6 accounts** growing total business but shrinking eCat share — channel displacement risk

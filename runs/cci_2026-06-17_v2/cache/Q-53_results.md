@@ -1,0 +1,29 @@
+# Q-53 Results — Currey & Company (cci, org_id=161)
+- **Query**: Q-53 — Unactivated High-Value ERP Accounts
+- **Period**: LTM (2025-06-17 to 2026-06-17)
+- **Row count**: 20
+- **Run date**: 2026-06-17
+
+
+| customer_code | customer_name | state | erp_orders | erp_gmv |
+| --- | --- | --- | --- | --- |
+| WAYFAIR | WAYFAIR | MA | 8,525 | $4.7M |
+| BENNING | LUMENS | CA | 1,688 | $1.4M |
+| IMPROV | FERGUSON HOME | CA | 1,242 | $1.1M |
+| NY LITE | LIGHTING NEW YORK | PA | 1,363 | $1.0M |
+| LAMPS + | LAMPS PLUS | CA | 1,519 | $980,284 |
+| CL BOCA | CAPITOL LIGHTING - BOCA RATON | FL | 937 | $954,392 |
+| LGTOLGY | LIGHTOLOGY | IL | 375 | $397,025 |
+| KAT KUO | KATHY KUO DESIGNS | NY | 568 | $371,127 |
+| LIGHTOP | LIGHTOPIA | CA | 407 | $361,867 |
+| 0005698 | POTTERY BARN | MS | 463 | $349,765 |
+| FOUNDRY | FOUNDRY LIGHTING | NY | 423 | $329,909 |
+| 0011923 | LULU AND GEORGIA | CA | 641 | $328,464 |
+| CROMWEL | CROMWELL AUSTRALIA PTY LTD | AU | 45 | $261,188 |
+| THETREA | THE TREASURE CHEST | FL | 1 | $215,418 |
+| 0010221 | IVY HOME | VA | 188 | $204,293 |
+| 0009681 | DANIEL HOUSE CLUB | OR | 249 | $202,325 |
+| GOFRAN | GOODFORM FRANCE AND SON | NY | 218 | $200,141 |
+| HAV 001 | HAVERTY'S FURNITURE COMPANIES | GA | 330 | $175,658 |
+| GLOBE | GLOBE LIGHTING | OR | 100 | $170,625 |
+| BCI LLC | BYRON CHANDLER INTERIORS, LLC | FL | 2 | $153,833 |

@@ -1,0 +1,79 @@
+<section class="section section-light" id="product">
+  <h2 class="section-title"><span class="section-num">§3</span> Product Intelligence</h2>
+  <p class="section-sub">Catalog health and inventory status (as of June 17, 2026)</p>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">CATALOG SIZE</div>
+      <div class="metric-value">3,490</div>
+      <div class="metric-note">inventory items loaded</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">NEW INTRODUCTIONS</div>
+      <div class="metric-value">2,703</div>
+      <div class="metric-note">flagged as new items</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">PRODUCTS UPDATED</div>
+      <div class="metric-value">15 days ago</div>
+      <div class="metric-note">Jun 1, 2026</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">INVENTORY DATA</div>
+      <div class="metric-value">313 days stale</div>
+      <div class="metric-note warn">Last: Aug 7, 2025</div>
+    </div>
+  </div>
+
+  <div class="data-confidence">
+    <span class="badge warn">LIMITED</span>
+    <span style="font: 400 12px/1.5 var(--fd); color: var(--text-muted); margin-left: 8px;">No item-level sales data connected. Inventory data is 313 days stale. Product intelligence limited to catalog configuration and freshness monitoring. Stock-out detection and velocity analysis unavailable.</span>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Catalog Freshness: Products Current, Inventory Stale</h3>
+    <p class="prose">Your <strong>product catalog is current</strong> — updated June 1, 2026 (15 days ago) with 2,703 items flagged as new introductions. Your team is presenting current products to customers. However, <strong>inventory data has not been refreshed since August 7, 2025 (313 days)</strong> — meaning stock levels shown to reps are over 10 months out of date.</p>
+
+    <div class="callout alert">
+      <div class="callout-title">Inventory Data: 313 Days Stale</div>
+      Your reps are showing customers product availability information from August 2025. When a customer asks "Is this in stock?" — the answer on the iPad may be wrong. This doesn't affect ordering (orders still submit), but it undermines rep confidence and customer trust in the real-time accuracy of your digital catalog.
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Entity</th><th>Last Updated</th><th>Days Stale</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr class="row-highlight"><td><strong>Products</strong></td><td>Jun 1, 2026</td><td>15</td><td><span class="badge ok">FRESH</span></td></tr>
+        <tr><td><strong>Smart Stacks</strong></td><td>Jun 1, 2026</td><td>15</td><td><span class="badge ok">FRESH</span></td></tr>
+        <tr class="row-danger"><td><strong>Inventories</strong></td><td>Aug 7, 2025</td><td>313</td><td><span class="badge danger">STALE</span></td></tr>
+        <tr class="row-warn"><td><strong>Customers</strong></td><td>Sep 25, 2025</td><td>264</td><td><span class="badge danger">STALE</span></td></tr>
+        <tr class="row-warn"><td><strong>Categories/Collections</strong></td><td>Oct 13, 2025</td><td>246</td><td><span class="badge danger">STALE</span></td></tr>
+        <tr class="row-warn"><td><strong>Price Levels</strong></td><td>Aug 7, 2025</td><td>313</td><td><span class="badge danger">STALE</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="what-this-means">
+      <strong>Your product catalog itself is well-maintained (updated 15 days ago)</strong> — but the surrounding data (inventory, pricing, customers) is 8–10 months stale. This creates a "fresh products, stale context" gap: reps can show the latest items but can't confidently answer stock or pricing questions. A single inventory refresh would immediately improve rep confidence and customer experience.
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3 class="subsection-title">Smart Stacks: Active but Aging</h3>
+    <p class="prose">You have <strong>16 Smart Stacks</strong> (curated product lists) published, with the most recent being "Best Sellers January 2026" (created Feb 27, 2026). Your team actively uses Smart Stacks for market presentations — evidenced by market-specific naming (HP 2025, HP Apr 2018, ATL Jul 2016).</p>
+    <p class="prose">However, 11 of 16 Smart Stacks reference years 2015–2019. While they were auto-refreshed June 1, 2026 (the product update propagates to stacks), their names ("Best Sellers Fall 2017") may confuse customers. Consider archiving pre-2022 stacks to keep the list clean for reps.</p>
+
+    <div class="what-this-means">
+      <strong>Your Smart Stack strategy is good — "Top 100 Pieces of 2025" and "Best Sellers HP 2025" show intentional curation for market events.</strong> The legacy stacks (2015–2019) clutter the list but don't harm anything operationally since product data within them stays current. Creating a "Best Sellers HP October 2026" stack before the next market would give reps a focused selling tool.
+    </div>
+  </div>
+
+  <div class="callout opportunity">
+    <div class="callout-title">With Connected Data</div>
+    If item-level sales data were synced from your ERP, this section would show product velocity trends, stock-out impact on top sellers, category growth breakdowns, and new-item adoption rates across your customer base — transforming inventory management from reactive to predictive.
+  </div>
+
+  <div class="what-this-means">
+    <strong>Your product catalog is healthy and current — the gap is in the supporting data.</strong> A single inventory import (automated or manual) would immediately unlock stock-out alerts for your top sellers and give reps accurate availability answers at the next market. The 2,703 new items flagged show active product development — connecting sales data would reveal which new introductions are gaining traction and which need rep attention.
+  </div>
+</section>

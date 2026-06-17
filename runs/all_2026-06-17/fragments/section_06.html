@@ -1,0 +1,122 @@
+<details class="section-collapse">
+  <summary>
+    <h2 class="section-title"><span class="section-num">§5</span> App &amp; Data Readiness</h2>
+    <div class="section-sub">Catalog health, data freshness, and peer benchmarking</div>
+    <div class="section-contents">12 data entities stale 300+ days · Catalog 96.2% missing images · 43 active users, 46 logged in last 90 days</div>
+    <span class="expand-hint">Click to expand</span>
+  </summary>
+  <div class="section" id="platform">
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val">43</div>
+      <div class="metric-label">Active Users</div>
+      <div class="metric-note">Registered org users as of June 2026</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">46</div>
+      <div class="metric-label">Logged In (90d)</div>
+      <div class="metric-note">Users who signed in within last 90 days</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">1</div>
+      <div class="metric-label">Ordering Users (90d)</div>
+      <div class="metric-note danger">Only 1 user placed an order in last 90 days</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">3.8%</div>
+      <div class="metric-label">Catalog Completeness</div>
+      <div class="metric-note danger">28 of 728 products have images</div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Data Freshness — Critical Staleness Detected</div>
+    <div class="callout alert">
+      <div class="callout-title">12 Data Entities Over 300 Days Stale</div>
+      <p>The last comprehensive data refresh occurred on <strong>August 7, 2025</strong> — 313 days ago. Customer data was updated separately on August 29, 2025 (291 days ago). Since then, only the product catalog has been refreshed (Jun 12, 2026).</p>
+      <p>Stale data directly impacts the app experience: reps cannot confirm inventory availability, customer-specific pricing may be outdated, and product options may not reflect current configurations.</p>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Entity</th><th>Last Updated</th><th>Days Stale</th><th>Status</th><th>Impact</th></tr>
+      </thead>
+      <tbody>
+        <tr class="row-highlight"><td><strong>Products</strong></td><td>Jun 12, 2026</td><td>4</td><td><span class="badge ok">Fresh</span></td><td>Catalog structure current</td></tr>
+        <tr class="row-highlight"><td><strong>Categories / Collections</strong></td><td>Jun 12, 2026</td><td>4</td><td><span class="badge ok">Fresh</span></td><td>Taxonomy current</td></tr>
+        <tr class="row-warn"><td><strong>Customers</strong></td><td>Aug 29, 2025</td><td>291</td><td><span class="badge danger">Stale</span></td><td>New accounts not visible to reps</td></tr>
+        <tr class="row-danger"><td><strong>Inventory</strong></td><td>Aug 7, 2025</td><td>313</td><td><span class="badge danger">Stale</span></td><td>Cannot confirm availability</td></tr>
+        <tr class="row-danger"><td><strong>Options</strong></td><td>Aug 7, 2025</td><td>313</td><td><span class="badge danger">Stale</span></td><td>Configurable products may be wrong</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>7 more stale entities &#9662;</summary>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>Last Updated</th><th>Days Stale</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Price Levels</td><td>Aug 7, 2025</td><td>313</td></tr>
+          <tr><td>Option Groups</td><td>Aug 7, 2025</td><td>313</td></tr>
+          <tr><td>Contract Prices</td><td>Aug 7, 2025</td><td>313</td></tr>
+          <tr><td>Matrix Options</td><td>Aug 7, 2025</td><td>313</td></tr>
+          <tr><td>Customer Favorites</td><td>Aug 7, 2025</td><td>313</td></tr>
+          <tr><td>Kit Items</td><td>Aug 7, 2025</td><td>313</td></tr>
+          <tr><td>Placement Reports</td><td>Aug 7, 2025</td><td>313</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Peer Benchmarking</div>
+    <div class="peer-hero">
+      <div class="peer-hero-left">
+        <div class="peer-hero-eyebrow">vs. Similar Lighting Manufacturers</div>
+        <div class="peer-hero-stat">Top 10% in App Usage</div>
+        <div class="peer-hero-context">
+          Accord Lighting's team generated <strong>19,318 app events</strong> in the trailing 12 months — <span class="delta-above">11.2x the median</span> for similar manufacturers using the same digital catalog tools. Your 46 active users are highly engaged; the gap is converting that engagement into orders.
+        </div>
+      </div>
+      <div class="peer-hero-right">
+        <div class="peer-hero-pctile above">Top 10%</div>
+        <div class="peer-hero-pctile-label">App Engagement</div>
+      </div>
+    </div>
+    <div class="peer-metric-rows">
+      <div class="peer-metric-row">
+        <div>
+          <div class="peer-metric-title">App Logins</div>
+          <div class="peer-metric-sentence">Your team logged in <strong>3,128 times</strong> in the trailing 12 months — <span class="delta-above">11.2x the peer median of 278</span>. This ranks Accord Lighting in the <strong>top decile</strong> among 93 similar manufacturers for app engagement.</div>
+        </div>
+        <span class="quartile-pill q4">Q4</span>
+      </div>
+      <div class="peer-metric-row">
+        <div>
+          <div class="peer-metric-title">Product Searches</div>
+          <div class="peer-metric-sentence">Your team executed <strong>4,648 product searches</strong> — <span class="delta-above">16.6x the peer median of 280</span>. This extremely high search volume indicates your team uses the catalog as a primary product reference tool, even when orders don't always follow.</div>
+        </div>
+        <span class="quartile-pill q4">Q4</span>
+      </div>
+      <div class="peer-metric-row">
+        <div>
+          <div class="peer-metric-title">Order Volume</div>
+          <div class="peer-metric-sentence">Accord Lighting submitted <strong>45 orders</strong> through the app. The peer median for similar manufacturers is <strong>0 orders</strong> (many in this segment use the catalog for presentation only). You are <span class="delta-above">above the 75th percentile</span> (2 orders) and approaching the 90th percentile (12 orders) for this cohort.</div>
+        </div>
+        <span class="quartile-pill q4">Q4</span>
+      </div>
+    </div>
+    <p class="prose">Among 93 manufacturers in the same digital catalog segment, Accord Lighting's team is one of the most engaged — ranking in the top decile for logins and product searches. The conversion challenge (high engagement, lower order throughput) is common in this segment and directly correlated with catalog completeness: manufacturers with 80%+ image coverage convert at 3–5x the rate of those below 20%.</p>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">Library &amp; Document Assets</div>
+    <p class="prose">Accord Lighting has <strong>16 library directories</strong> configured, with the most recent update on June 12, 2026 (4 days ago). Your team accessed library content <strong>3,473 times</strong> in the trailing 12 months — the most-used feature after product search. This high library engagement suggests your team relies on supplementary materials (spec sheets, finish samples, tear sheets) as a selling tool.</p>
+  </div>
+
+  <div class="what-this-means">
+    <strong>Your team's app engagement ranks in the top 10% of similar manufacturers — the foundation for digital ordering success is already built.</strong> The two actions that would unlock disproportionate value: (1) upload product images for the 700 products currently missing them, and (2) refresh the 12 data entities that haven't been updated since August 2025. Manufacturers with 80%+ image coverage and current data convert app engagement to orders at 3–5x higher rates.
+  </div>
+
+  </div>
+</details>

@@ -1,0 +1,552 @@
+<section id="accounts" class="section">
+<details class="section-collapse" open>
+<summary>
+  <div class="section-title"><span class="section-num">§2</span> Account Intelligence</div>
+</summary>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HEADER METRICS
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-val">4,899</div>
+    <div class="metric-label">Total Accounts</div>
+    <div class="metric-note">All account records in system</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-val">1,109</div>
+    <div class="metric-label">Active Accounts (12mo)</div>
+    <div class="metric-note">≥ 1 eCat order, May 2025 – May 2026</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-val">552</div>
+    <div class="metric-label">Active Accounts (90d)</div>
+    <div class="metric-note">≥ 1 eCat order, last 90 days</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-val">$9,559</div>
+    <div class="metric-label">Avg LTM Revenue per Active Account</div>
+    <div class="metric-note">$10.6M ÷ 1,109 active (May 2025 – May 2026)</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     DATA CONFIDENCE
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="data-confidence">
+  <span class="badge-warn">PARTIAL</span>
+  Analysis based on eCat ordering data only (May 2025 – May 2026). No total-business context available — accounts may be ordering through other channels not captured here.
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TOP 10 ACCOUNTS BY SIGNAL DENSITY
+     ═══════════════════════════════════════════════════════════════ -->
+
+<!-- ── Account 1: Schneiderman's Furniture Inc ── -->
+<div class="subsection">
+  <div class="subsection-title">1. Schneiderman's Furniture Inc</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val">Schneiderman's Furniture Inc</div>
+      <div class="metric-label">MN</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">Mar 12, 2026</div>
+      <div class="metric-label">Last Order</div>
+      <div class="metric-note warn">96 days ago</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">$40,213</div>
+      <div class="metric-label">LTM Revenue</div>
+      <div class="metric-note">May 2025 – May 2026</div>
+    </div>
+  </div>
+  <div class="callout alert">
+    <div class="callout-title">Reorder Decay Detected</div>
+    <p><strong>Account-level:</strong> 96 days since last order — 3.7x normal cadence (avg every 25.8 days). This account also crosses the dormant threshold at 90+ days of silence with $40K in historical eCat spend.</p>
+  </div>
+  <p class="prose"><strong>Priority:</strong> Call Schneiderman's Furniture this week — dual signal (reorder decay + dormancy) on a $40K trailing-twelve-month account that normally orders every 26 days but has been silent for 96.</p>
+</div>
+
+<!-- ── Account 2: Ticking Stripe ── -->
+<div class="subsection">
+  <div class="subsection-title">2. Ticking Stripe</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val">Ticking Stripe</div>
+      <div class="metric-label">ON</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">Oct 16, 2025</div>
+      <div class="metric-label">Last Order</div>
+      <div class="metric-note danger">243 days ago</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">$227,309</div>
+      <div class="metric-label">LTM Revenue</div>
+      <div class="metric-note">May 2025 – May 2026</div>
+    </div>
+  </div>
+  <div class="callout alert">
+    <div class="callout-title">Dormant High-Value Account</div>
+    <p><strong>Ticking Stripe</strong> has $227,309 in eCat spend (trailing 12 months) but hasn't ordered in 243 days. This is your single highest-revenue account in the dormant cohort — last order Oct 16, 2025.</p>
+  </div>
+  <p class="prose"><strong>Priority:</strong> Escalate Ticking Stripe immediately — $227K in trailing-twelve-month eCat revenue and 243 days of silence makes this the highest-dollar recovery opportunity in the entire account base.</p>
+</div>
+
+<!-- ── Account 3: Interior Design House ── -->
+<div class="subsection">
+  <div class="subsection-title">3. Interior Design House</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val">Interior Design House</div>
+      <div class="metric-label">ON</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">Mar 20, 2026</div>
+      <div class="metric-label">Last Order</div>
+      <div class="metric-note warn">88 days ago</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">$37,183</div>
+      <div class="metric-label">LTM Revenue</div>
+      <div class="metric-note">May 2025 – May 2026</div>
+    </div>
+  </div>
+  <div class="callout alert">
+    <div class="callout-title">Reorder Decay Detected</div>
+    <p><strong>Account-level:</strong> 88 days since last order — 4.4x normal cadence (avg every 20 days). Interior Design House placed 14 eCat orders in the trailing 12 months, establishing a consistent 20-day rhythm that has now collapsed.</p>
+  </div>
+  <p class="prose"><strong>Priority:</strong> Contact Interior Design House — a $37K trailing-twelve-month account that ordered every 20 days has now gone 88 days silent, the second-highest decay signal detected.</p>
+</div>
+
+<!-- ── Account 4: Gauvreau Design ── -->
+<div class="subsection">
+  <div class="subsection-title">4. Gauvreau Design</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val">Gauvreau Design</div>
+      <div class="metric-label">QC</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">May 22, 2026</div>
+      <div class="metric-label">Last Order</div>
+      <div class="metric-note">25 days ago</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">$24,874</div>
+      <div class="metric-label">LTM Revenue</div>
+      <div class="metric-note">May 2025 – May 2026</div>
+    </div>
+  </div>
+  <div class="callout alert">
+    <div class="callout-title">Reorder Decay Detected</div>
+    <p><strong>Account-level:</strong> 25 days since last order — 5.6x normal cadence (avg every 4.5 days). This is the highest decay ratio detected across all accounts. Gauvreau Design placed 9 eCat orders in the trailing 12 months at a near-daily rhythm that has now stalled.</p>
+  </div>
+  <p class="prose"><strong>Priority:</strong> Check on Gauvreau Design now — highest decay ratio in the portfolio (5.6x normal), a near-daily ordering cadence has stopped cold for 25 days.</p>
+</div>
+
+<!-- ── Account 5: Allan Moore & Associates Interiors ── -->
+<div class="subsection">
+  <div class="subsection-title">5. Allan Moore &amp; Associates Interiors</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val">Allan Moore &amp; Associates Interiors</div>
+      <div class="metric-label">TX</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">Apr 22, 2026</div>
+      <div class="metric-label">Last Order</div>
+      <div class="metric-note">55 days ago</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">$29,435</div>
+      <div class="metric-label">LTM Revenue</div>
+      <div class="metric-note">May 2025 – May 2026</div>
+    </div>
+  </div>
+  <div class="callout alert">
+    <div class="callout-title">Reorder Decay Detected</div>
+    <p><strong>Account-level:</strong> 55 days since last order — 3.4x normal cadence (avg every 16 days). Allan Moore placed 23 eCat orders in the trailing 12 months, making this a high-frequency account whose rhythm has broken.</p>
+  </div>
+  <p class="prose"><strong>Priority:</strong> Re-engage Allan Moore &amp; Associates — $29K trailing-twelve-month account with 23 orders, now 55 days silent on a 16-day cycle.</p>
+</div>
+
+<!-- ── Accounts 6–10 (collapsed) ── -->
+<details>
+  <summary>Accounts 6–10 by signal density &#9662;</summary>
+
+  <!-- ── Account 6: Maison Olive Inc ── -->
+  <div class="subsection">
+    <div class="subsection-title">6. Maison Olive Inc</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">Maison Olive Inc</div>
+        <div class="metric-label">QC</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">Jun 4, 2026</div>
+        <div class="metric-label">Last Order</div>
+        <div class="metric-note">12 days ago</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$32,828</div>
+        <div class="metric-label">LTM Revenue</div>
+        <div class="metric-note">May 2025 – May 2026</div>
+      </div>
+    </div>
+    <div class="callout alert">
+      <div class="callout-title">Reorder Decay Detected</div>
+      <p><strong>Account-level:</strong> 12 days since last order — 2.6x normal cadence (avg every 4.6 days). Maison Olive placed 128 eCat orders in the trailing 12 months, your 5th most active account by order volume.</p>
+    </div>
+    <p class="prose"><strong>Priority:</strong> Monitor Maison Olive closely — 128-order account ($33K LTM) normally ordering every 5 days has been silent for 12, early-stage decay worth watching before it deepens.</p>
+  </div>
+
+  <!-- ── Account 7: These Four Walls ── -->
+  <div class="subsection">
+    <div class="subsection-title">7. These Four Walls</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">These Four Walls</div>
+        <div class="metric-label">MB</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">Jan 6, 2026</div>
+        <div class="metric-label">Last Order</div>
+        <div class="metric-note danger">161 days ago</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$30,026</div>
+        <div class="metric-label">LTM Revenue</div>
+        <div class="metric-note">May 2025 – May 2026</div>
+      </div>
+    </div>
+    <div class="callout alert">
+      <div class="callout-title">Dormant High-Value Account</div>
+      <p><strong>These Four Walls</strong> has $30,026 in eCat spend (trailing 12 months) across 5 orders but hasn't ordered in 161 days — last order Jan 6, 2026.</p>
+    </div>
+    <p class="prose"><strong>Priority:</strong> Call These Four Walls — $30K trailing-twelve-month account has been silent since early January, 161 days without an order.</p>
+  </div>
+
+  <!-- ── Account 8: Elite Home Staging ── -->
+  <div class="subsection">
+    <div class="subsection-title">8. Elite Home Staging</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">Elite Home Staging</div>
+        <div class="metric-label">FL</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">Nov 3, 2025</div>
+        <div class="metric-label">Last Order</div>
+        <div class="metric-note danger">225 days ago</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$22,970</div>
+        <div class="metric-label">LTM Revenue</div>
+        <div class="metric-note">May 2025 – May 2026</div>
+      </div>
+    </div>
+    <div class="callout alert">
+      <div class="callout-title">Dormant High-Value Account</div>
+      <p><strong>Elite Home Staging</strong> has $22,970 in eCat spend (trailing 12 months) but hasn't ordered in 225 days — last order Nov 3, 2025.</p>
+    </div>
+    <p class="prose"><strong>Priority:</strong> Reach out to Elite Home Staging in Florida — $23K account, 225 days silent since Nov 2025.</p>
+  </div>
+
+  <!-- ── Account 9: Hayward Interiors Plus Inc ── -->
+  <div class="subsection">
+    <div class="subsection-title">9. Hayward Interiors Plus Inc</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">Hayward Interiors Plus Inc</div>
+        <div class="metric-label">NL</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">Aug 28, 2025</div>
+        <div class="metric-label">Last Order</div>
+        <div class="metric-note danger">292 days ago</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$20,796</div>
+        <div class="metric-label">LTM Revenue</div>
+        <div class="metric-note">May 2025 – May 2026</div>
+      </div>
+    </div>
+    <div class="callout alert">
+      <div class="callout-title">Dormant High-Value Account</div>
+      <p><strong>Hayward Interiors Plus Inc</strong> has $20,796 in eCat spend (trailing 12 months) across 3 orders but hasn't ordered in 292 days — last order Aug 28, 2025. This is the longest silence period among the top 10 accounts.</p>
+    </div>
+    <p class="prose"><strong>Priority:</strong> Contact Hayward Interiors — $21K account in Newfoundland, 292 days silent (the longest gap in the top 10).</p>
+  </div>
+
+  <!-- ── Account 10: DUFRESNE FURNITURE #40000 ── -->
+  <div class="subsection">
+    <div class="subsection-title">10. Dufresne Furniture</div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-val">Dufresne Furniture</div>
+        <div class="metric-label">MB</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">Nov 4, 2025</div>
+        <div class="metric-label">Last Order</div>
+        <div class="metric-note danger">224 days ago</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">$21,771</div>
+        <div class="metric-label">LTM Revenue</div>
+        <div class="metric-note">May 2025 – May 2026</div>
+      </div>
+    </div>
+    <div class="callout alert">
+      <div class="callout-title">Dormant High-Value Account</div>
+      <p><strong>Dufresne Furniture</strong> has $21,771 in eCat spend (trailing 12 months) but hasn't ordered in 224 days — last order Nov 4, 2025.</p>
+    </div>
+    <p class="prose"><strong>Priority:</strong> Reach out to Dufresne Furniture in Manitoba — $22K account, 224 days silent since Nov 2025.</p>
+  </div>
+
+</details>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     DORMANT HIGH-VALUE ACCOUNTS
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="subsection">
+  <div class="subsection-title">Dormant High-Value Accounts</div>
+  <p class="prose">15 accounts with $15K+ in historical eCat spend have gone 90+ days without ordering (May 2025 – May 2026). Combined historical eCat spend: $545K.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Province / State</th>
+        <th>Last Order</th>
+        <th>Historical eCat GMV</th>
+        <th>Silence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ticking Stripe</td>
+        <td>ON</td>
+        <td>Oct 16, 2025</td>
+        <td>$227,309</td>
+        <td><span class="badge-danger">243 days</span></td>
+      </tr>
+      <tr>
+        <td>Schneiderman's Furniture Inc</td>
+        <td>MN</td>
+        <td>Mar 12, 2026</td>
+        <td>$40,213</td>
+        <td><span class="badge-warn">96 days — 3.7x normal</span></td>
+      </tr>
+      <tr>
+        <td>These Four Walls</td>
+        <td>MB</td>
+        <td>Jan 6, 2026</td>
+        <td>$30,026</td>
+        <td><span class="badge-danger">161 days</span></td>
+      </tr>
+      <tr>
+        <td>Southern Lights</td>
+        <td>MN</td>
+        <td>Mar 2, 2026</td>
+        <td>$28,490</td>
+        <td><span class="badge-warn">106 days</span></td>
+      </tr>
+      <tr>
+        <td>Bennetts</td>
+        <td>ON</td>
+        <td>Jan 27, 2026</td>
+        <td>$25,834</td>
+        <td><span class="badge-danger">140 days</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>10 more dormant high-value accounts &#9662;</summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Province / State</th>
+          <th>Last Order</th>
+          <th>Historical eCat GMV</th>
+          <th>Silence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Goosen Design Inc</td>
+          <td>BC</td>
+          <td>Feb 25, 2026</td>
+          <td>$23,004</td>
+          <td><span class="badge-warn">111 days</span></td>
+        </tr>
+        <tr>
+          <td>Elite Home Staging</td>
+          <td>FL</td>
+          <td>Nov 3, 2025</td>
+          <td>$22,970</td>
+          <td><span class="badge-danger">225 days</span></td>
+        </tr>
+        <tr>
+          <td>Dufresne Furniture</td>
+          <td>MB</td>
+          <td>Nov 4, 2025</td>
+          <td>$21,771</td>
+          <td><span class="badge-danger">224 days</span></td>
+        </tr>
+        <tr>
+          <td>Hayward Interiors Plus Inc</td>
+          <td>NL</td>
+          <td>Aug 28, 2025</td>
+          <td>$20,796</td>
+          <td><span class="badge-danger">292 days</span></td>
+        </tr>
+        <tr>
+          <td>P. MacDonald Family Furnishings</td>
+          <td>ON</td>
+          <td>Feb 14, 2026</td>
+          <td>$20,365</td>
+          <td><span class="badge-danger">122 days</span></td>
+        </tr>
+        <tr>
+          <td>Cantrex Nationwide Group Inc</td>
+          <td>QC</td>
+          <td>Feb 5, 2026</td>
+          <td>$19,594</td>
+          <td><span class="badge-danger">131 days</span></td>
+        </tr>
+        <tr>
+          <td>Union Electric</td>
+          <td>ON</td>
+          <td>Jan 26, 2026</td>
+          <td>$17,278</td>
+          <td><span class="badge-danger">141 days</span></td>
+        </tr>
+        <tr>
+          <td>Renee Gordon</td>
+          <td>QC</td>
+          <td>Mar 4, 2026</td>
+          <td>$15,964</td>
+          <td><span class="badge-warn">104 days</span></td>
+        </tr>
+        <tr>
+          <td>Sweet William</td>
+          <td>ON</td>
+          <td>Jan 30, 2026</td>
+          <td>$15,857</td>
+          <td><span class="badge-danger">137 days</span></td>
+        </tr>
+        <tr>
+          <td>Berry's Furniture</td>
+          <td>NS</td>
+          <td>Oct 3, 2025</td>
+          <td>$15,684</td>
+          <td><span class="badge-danger">256 days</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+  <div class="what-this-means">
+    These 15 accounts represent $545K in proven eCat demand that has gone silent. Ticking Stripe alone accounts for $227K — nearly half the dormant total. Prioritize direct outreach to the top 5 by dollar value; for the 10 accounts below $30K, a targeted re-engagement campaign (new product introductions or trade show follow-up) may be more efficient than individual calls.
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     GEOGRAPHIC DISTRIBUTION
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="subsection">
+  <div class="subsection-title">Geographic Distribution</div>
+  <p class="prose">Quebec and Ontario together account for 49% of eCat revenue (May 2025 – May 2026), creating a two-province concentration pattern. Oregon ranks third with only 5 accounts generating $720K — an unusually high revenue-per-account concentration.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Province / State</th>
+        <th>Accounts</th>
+        <th>LTM eCat GMV</th>
+        <th>% of Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>QC</td>
+        <td>262</td>
+        <td>$2.6M</td>
+        <td>24.5%</td>
+      </tr>
+      <tr>
+        <td>ON</td>
+        <td>357</td>
+        <td>$2.6M</td>
+        <td>24.5%</td>
+      </tr>
+      <tr>
+        <td>OR</td>
+        <td>5</td>
+        <td>$720K</td>
+        <td>6.8%</td>
+      </tr>
+      <tr>
+        <td>AB</td>
+        <td>58</td>
+        <td>$457K</td>
+        <td>4.3%</td>
+      </tr>
+      <tr>
+        <td>CO</td>
+        <td>23</td>
+        <td>$294K</td>
+        <td>2.8%</td>
+      </tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>15 more regions &#9662;</summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Province / State</th>
+          <th>Accounts</th>
+          <th>LTM eCat GMV</th>
+          <th>% of Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TX</td><td>44</td><td>$257K</td><td>2.4%</td></tr>
+        <tr><td>MB</td><td>17</td><td>$140K</td><td>1.3%</td></tr>
+        <tr><td>FL</td><td>31</td><td>$138K</td><td>1.3%</td></tr>
+        <tr><td>BC</td><td>24</td><td>$101K</td><td>1.0%</td></tr>
+        <tr><td>MN</td><td>8</td><td>$89K</td><td>0.8%</td></tr>
+        <tr><td>NC</td><td>12</td><td>$79K</td><td>0.7%</td></tr>
+        <tr><td>GA</td><td>15</td><td>$78K</td><td>0.7%</td></tr>
+        <tr><td>OH</td><td>18</td><td>$77K</td><td>0.7%</td></tr>
+        <tr><td>AZ</td><td>20</td><td>$70K</td><td>0.7%</td></tr>
+        <tr><td>PA</td><td>6</td><td>$57K</td><td>0.5%</td></tr>
+        <tr><td>NJ</td><td>23</td><td>$49K</td><td>0.5%</td></tr>
+        <tr><td>UT</td><td>8</td><td>$48K</td><td>0.5%</td></tr>
+        <tr><td>IL</td><td>9</td><td>$46K</td><td>0.4%</td></tr>
+        <tr><td>NL</td><td>4</td><td>$45K</td><td>0.4%</td></tr>
+        <tr><td>KY</td><td>11</td><td>$43K</td><td>0.4%</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     WITH CONNECTED DATA CALLOUT
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="callout opportunity">
+  <div class="callout-title">With Connected Data</div>
+  <p>If total-business order data were connected, this section would show which dormant eCat accounts are still buying through other channels — distinguishing true churn from channel shift and revealing unactivated high-value accounts with proven demand flowing outside the platform.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION-LEVEL WHAT THIS MEANS
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="what-this-means">
+  Start with Ticking Stripe ($227K LTM, 243 days silent) and the five decay-flagged accounts (Interior Design House, Schneiderman's, Gauvreau Design, Allan Moore, Maison Olive — $164K combined LTM) — these are recoverable relationships that need direct outreach this week. Without intervention, the 15 dormant high-value accounts representing $545K in historical spend will age past recovery, and the reorder decay pattern across five active accounts signals early-stage disengagement that could become permanent. Connecting total-business order data would reveal whether these accounts have shifted to alternate channels or genuinely stopped purchasing.
+</div>
+
+</details>
+</section>

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savoy House Lighting — Customer Intelligence Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --panel: #F5F4F1;
+      --border: #E8E5DE;
+      --border-light: #F0EDE6;
+      --text: #2C2925;
+      --text-secondary: #6B6660;
+      --text-muted: #9B958C;
+      --accent: #C47A4A;
+      --accent-deep: #89523B;
+      --accent-glow: rgba(196,122,74,.08);
+      --accent-border: rgba(196,122,74,.2);
+      --ok: #4A8C5C;
+      --ok-bg: #EDF7F0;
+      --ok-border: rgba(74,140,92,.2);
+      --warn: #B8863A;
+      --warn-bg: #FDF6EC;
+      --warn-border: rgba(184,134,58,.2);
+      --danger: #C0524A;
+      --danger-bg: #FDF0EF;
+      --danger-border: rgba(192,82,74,.2);
+      --info: #4A7A8C;
+      --info-bg: #EDF4F7;
+      --info-border: rgba(74,122,140,.2);
+      --fd: 'DM Sans', system-ui, sans-serif;
+      --fm: 'IBM Plex Mono', ui-monospace, monospace;
+      --r: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 400 14px/1.65 var(--fd); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    .page { max-width: 920px; margin: 0 auto; padding: 0 24px 40px; }
+    .header { padding: 48px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; position: relative; }
+    .h-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .h-brand span { font: 500 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+    .h-customer { font: 700 36px/1.1 var(--fd); color: var(--text); letter-spacing: -.01em; margin-bottom: 4px; }
+    .h-type { font: 400 15px/1 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .h-meta { font: 400 11px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    .h-accent { position: absolute; bottom: -1px; left: 0; width: 64px; height: 2px; background: var(--accent); }
+    .highlights { margin: 8px 0 28px; padding: 0; list-style: none; counter-reset: hl; }
+    .highlights li { counter-increment: hl; padding: 12px 0; border-bottom: 1px solid var(--border-light); font: 400 13.5px/1.65 var(--fd); color: var(--text-secondary); padding-left: 36px; position: relative; }
+    .highlights li:last-child { border-bottom: none; }
+    .highlights li::before { content: counter(hl); position: absolute; left: 0; top: 14px; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-glow); border: 1px solid var(--accent-border); font: 600 10px/1 var(--fm); color: var(--accent-deep); }
+    .highlights li strong { color: var(--text); font-weight: 600; }
+    .highlights a { color: var(--accent-deep); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--accent-border); transition: border-color .12s; }
+    .highlights a:hover { border-bottom-color: var(--accent); }
+    .priority-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .12s; }
+    .priority-title a:hover { border-bottom-color: var(--accent); color: var(--accent-deep); }
+    .section { margin-bottom: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 28px 32px; }
+    .section-title { font: 700 20px/1.2 var(--fd); color: var(--text); margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
+    .section-sub { font: 400 13px/1 var(--fd); color: var(--text-muted); margin-bottom: 20px; margin-top: 8px; }
+    .subsection { margin-top: 24px; }
+    .subsection-title { font: 600 15px/1.3 var(--fd); color: var(--text); margin-bottom: 12px; }
+    .sub-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .section-num { font: 500 11px/1 var(--fm); color: var(--text-muted); margin-right: 8px; }
+    .section-light { background: var(--panel); border-color: var(--border-light); }
+    .what-this-means { margin-top: 16px; padding: 14px 18px; background: var(--panel); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font: 400 13px/1.6 var(--fd); color: var(--text-secondary); }
+    .what-this-means strong { color: var(--text); font-weight: 600; }
+    .priorities { display: grid; gap: 12px; margin-bottom: 32px; }
+    .priority { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; }
+    .priority-badge { font: 700 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; white-space: nowrap; margin-top: 2px; }
+    .priority-badge.high { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .priority-badge.medium { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .priority-badge.low { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .priority-title { font: 600 13px/1.35 var(--fd); color: var(--text); margin-bottom: 3px; }
+    .priority-desc { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .priority-impact { font: 600 12px/1 var(--fm); color: var(--ok); white-space: nowrap; margin-top: 2px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
+    .metric { background: var(--panel); border-radius: 8px; padding: 14px 16px; }
+    .metric-card { background: var(--panel); border-radius: 8px; padding: 16px; }
+    .metric-label { font: 500 9px/1 var(--fm); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-value { font: 700 22px/1.2 var(--fd); color: var(--text); }
+    .metric-val { font: 600 24px/1 var(--fd); color: var(--text); margin-bottom: 4px; }
+    .metric-note { font: 400 11px/1.3 var(--fd); color: var(--text-muted); margin-top: 2px; }
+    .metric-note.ok { color: var(--ok); font-weight: 500; }
+    .metric-note.warn { color: var(--warn); font-weight: 500; }
+    .metric-note.danger { color: var(--danger); font-weight: 500; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    thead { background: var(--panel); }
+    th { padding: 8px 12px; text-align: left; font: 600 10px/1 var(--fm); letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); }
+    tbody tr:hover { background: var(--accent-glow); }
+    td strong { color: var(--text); font-weight: 600; }
+    .row-highlight { background: var(--ok-bg); }
+    .row-warn { background: var(--warn-bg); }
+    .row-danger { background: var(--danger-bg); }
+    .row-total { font-weight: 600; background: var(--panel); }
+    .row-total td { color: var(--text); border-bottom: 2px solid var(--border); }
+    .prose { font: 400 13.5px/1.7 var(--fd); color: var(--text-secondary); margin-bottom: 16px; }
+    .prose strong { color: var(--text); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font: 600 10px/1 var(--fm); letter-spacing: .03em; text-transform: uppercase; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge.info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+    .badge.muted { background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); }
+    .callout { border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 13px; line-height: 1.6; }
+    .callout-title { font: 600 13px/1 var(--fd); margin-bottom: 6px; }
+    .callout.alert { background: var(--danger-bg); border-left: 3px solid var(--danger); }
+    .callout.alert .callout-title { color: var(--danger); }
+    .callout.opportunity { background: var(--ok-bg); border-left: 3px solid var(--ok); }
+    .callout.opportunity .callout-title { color: var(--ok); }
+    .callout.insight { background: var(--panel); border-left: 3px solid var(--accent); }
+    .callout.insight .callout-title { color: var(--accent-deep); }
+    .callout.note { background: var(--info-bg); border-left: 3px solid var(--info); }
+    .callout.note .callout-title { color: var(--info); }
+    .callout ul { margin: 8px 0 0 20px; }
+    .callout li { margin: 4px 0; }
+    .coaching-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 20px 24px; margin: 12px 0; border-top: 3px solid var(--warn); }
+    .coaching-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .coaching-name { font: 600 15px/1 var(--fd); color: var(--text); }
+    .coaching-body { font: 400 13px/1.6 var(--fd); color: var(--text-secondary); margin-bottom: 8px; }
+    .coaching-body strong { color: var(--text); }
+    .coaching-action { font: 500 13px/1.5 var(--fd); color: var(--text); margin-bottom: 6px; }
+    .coaching-impact { display: inline-block; font: 500 12px/1 var(--fm); color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); padding: 5px 10px; border-radius: 5px; }
+    details { margin: 12px 0; }
+    details > summary { display: flex; align-items: center; gap: 8px; font: 500 13px/1 var(--fd); color: var(--accent-deep); cursor: pointer; list-style: none; padding: 10px 14px; user-select: none; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; transition: all .15s; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::before { content: '\25B8'; font-size: 10px; transition: transform .15s; display: inline-block; color: var(--accent); }
+    details[open] > summary::before { transform: rotate(90deg); }
+    details > summary:hover { background: var(--accent-glow); border-color: var(--accent-border); color: var(--accent); }
+    details[open] > summary { border-radius: 6px 6px 0 0; border-bottom-color: transparent; background: var(--accent-glow); }
+    details > summary::after { content: 'click to expand'; margin-left: auto; font: 400 10px/1 var(--fm); color: var(--text-muted); letter-spacing: .02em; }
+    details[open] > summary::after { content: 'click to collapse'; }
+    details.section-collapse { margin: 0 0 32px; border: none; background: none; }
+    details.section-collapse > summary { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 24px 32px; cursor: pointer; transition: all .15s; }
+    details.section-collapse > summary::before { content: none; }
+    details.section-collapse > summary::after { content: none; }
+    details.section-collapse > summary:hover { border-color: var(--accent-border); box-shadow: 0 2px 8px rgba(196,122,74,.08); }
+    details.section-collapse > summary .section-title { margin-bottom: 4px; padding-bottom: 0; border-bottom: none; }
+    details.section-collapse > summary .section-sub { margin-bottom: 0; }
+    details.section-collapse > summary .expand-hint { display: inline-block; margin-top: 10px; font: 500 10px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); opacity: .7; transition: opacity .12s; }
+    details.section-collapse > summary:hover .expand-hint { opacity: 1; }
+    details.section-collapse[open] > summary { border-radius: var(--r) var(--r) 0 0; border-bottom-color: var(--border-light); background: var(--surface); }
+    details.section-collapse[open] > summary .expand-hint { display: none; }
+    details.section-collapse > .section { margin-bottom: 0; border-top: none; border-radius: 0 0 var(--r) var(--r); }
+    .data-confidence { background: var(--info-bg, var(--panel)); border-left: 3px solid var(--info, var(--accent)); border-radius: var(--r); padding: 12px 16px; margin: 20px 0; font: 400 12px/1.6 var(--fd); color: var(--text-muted); }
+    .data-confidence.limited { background: var(--warn-bg); border-left-color: var(--warn); }
+    .data-confidence-label { display: inline-block; font: 600 9px/1 var(--fm); letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 8px; vertical-align: middle; }
+    .data-confidence-action { font: 500 12px/1.6 var(--fd); color: var(--text-secondary); }
+    .toc-strip { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: nowrap; gap: 5px; padding: 12px 0; margin-bottom: 28px; background: var(--bg); border-bottom: 1px solid var(--border); overflow-x: auto; transition: box-shadow .2s; }
+    .toc-strip.stuck { box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .toc-strip a { display: inline-block; padding: 4px 10px; font: 500 10.5px/1 var(--fd); color: var(--text-secondary); text-decoration: none; background: var(--panel); border: 1px solid var(--border-light); border-radius: 20px; transition: all .12s; white-space: nowrap; }
+    .toc-strip a:hover { color: var(--accent); background: var(--accent-glow); border-color: var(--accent-border); }
+    .toc-strip a.active { color: var(--accent-deep); font-weight: 600; background: var(--accent-glow); border-color: var(--accent-border); }
+    .appendix-row { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-light); font-size: 13px; }
+    .appendix-row:last-child { border-bottom: none; }
+    .appendix-label { font: 500 12px/1.5 var(--fd); color: var(--text); }
+    .appendix-value { font: 400 12px/1.5 var(--fd); color: var(--text-secondary); }
+    .data-tag { display: inline-block; font: 500 9px/1 var(--fm); letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--border); margin-right: 4px; }
+    .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; }
+    .footer-brand { font: 600 10px/1 var(--fm); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .footer-text { font: 400 11px/1.5 var(--fd); color: var(--text-muted); }
+    @media (max-width: 600px) {
+      .h-customer { font-size: 26px; }
+      .section { padding: 20px 16px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .priority { grid-template-columns: 1fr; }
+      .priority-impact { margin-top: 4px; }
+      .appendix-row { grid-template-columns: 1fr; }
+      th, td { padding: 6px 8px; font-size: 12px; }
+    }
+    @media print {
+      @page { size: letter; margin: 18mm 15mm 15mm 15mm; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; orphans: 3; widows: 3; }
+      .toc-strip { display: none; }
+      .page { max-width: 100%; margin: 0; padding: 0; }
+      details[open] > summary { display: none; }
+      details > div, details > table { display: block !important; }
+      .header { position: fixed; top: 0; left: 0; right: 0; padding: 4px 0 3px; margin-bottom: 0; border-bottom: 1.5px solid #C47A4A; background: #fff; }
+      .h-brand { margin-bottom: 2px; }
+      .h-brand span { font-size: 8px; }
+      .h-customer { font-size: 13px; margin-bottom: 0; }
+      .h-type { display: none; }
+      .h-meta { display: none; }
+      .h-accent { display: none; }
+      .section-title { break-after: avoid; }
+      .subsection-title { break-after: avoid; }
+      .callout-title { break-after: avoid; }
+      .priority { break-inside: avoid; }
+      .metrics { break-inside: avoid; }
+      .callout { break-inside: avoid; }
+      .coaching-card { break-inside: avoid; }
+      .what-this-means { break-inside: avoid; }
+      .highlights li { break-inside: avoid; }
+      .data-confidence { break-inside: avoid; }
+      table { break-inside: avoid; }
+      tr { break-inside: avoid; }
+      .footer { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header" id="top">
+    <div class="h-brand">
+      <span>Insightful &middot; Customer Intelligence</span>
+    </div>
+    <div class="h-customer">Savoy House Lighting</div>
+    <div class="h-type">Customer Intelligence Report</div>
+    <div class="h-meta">May 2025 &ndash; May 2026 (Trailing 12 Months) &middot; Report Date: June 17, 2026</div>
+    <div class="h-meta" style="margin-top: 4px;">
+      <span class="badge badge-info">Bundle 6 &middot; iPad + eCat Online</span>
+    </div>
+    <div class="h-accent"></div>
+  </header>
+
+  <nav class="toc-strip" id="tocStrip">
+    <a href="#signals" class="active">Signal Summary</a>
+    <a href="#team">Team Intelligence</a>
+    <a href="#accounts">Account Intelligence</a>
+    <a href="#product">Product Intelligence</a>
+    <a href="#commerce">Commerce Patterns</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+
+  <div class="section" id="signals">
+    <div class="section-title"><span class="section-num">§1</span> Signal Summary</div>
+    <div class="section-sub">7 findings from 18 detected signals across your business (May 2025 – May 2026)</div>
+
+    <ol class="highlights">
+      <li><strong>$50.2M in total business across all channels</strong> — 208,984 orders from 715+ active accounts monthly, with steady eCat Online growth adding 2–8 new self-serve buyers every month. Your sales engine is large and healthy. <a href="#commerce">Commerce Patterns →</a></li>
+
+      <li><strong>$5.28M in high-value accounts have never placed an eCat order</strong> — Home Depot ($1.5M), Lamps Plus ($1.5M), BELAMI ($829K), and Capitol Lighting ($794K) are among 20 accounts ordering heavily through other channels with zero digital catalog activity. Getting even 10% onto eCat = ~$528K in incremental digital ordering volume (estimated). <a href="#accounts">Account Intelligence →</a></li>
+
+      <li><strong>8 bestselling items are stocked out with $2.0M in trailing-12-month demand behind them</strong> — Monroe Wall Sconce in Warm Brass ($507K LTM, #1 item), Salerno Chandelier ($305K), Crawford Pendant ($286K), and Ashburn Pendant ($233K) are all at zero inventory. All have next receipts within 30 days. <a href="#product">Product Intelligence →</a></li>
+
+      <li><strong>Graham's Lighting Fixtures is accelerating at +35.9% quarter-over-quarter</strong> — trajectory: $53K → $72K → $74K → $100K over four quarters, on track for a $400K annualized run rate. This account is a growth story worth protecting. <a href="#accounts">Account Intelligence →</a></li>
+
+      <li><strong>5 accounts are buying more overall but less through eCat</strong> — Ferguson ($2.7M total business ↑10.7%, eCat orders ↓15.3%), Lifestyles Stores ($792K total ↑22.8%, eCat went to $0), and Connecticut Lighting ($243K ↑28.5%, eCat ↓38.9%) are shifting orders to other channels. <a href="#accounts">Account Intelligence →</a></li>
+
+      <li><strong>25 accounts contracted year-over-year with $6.4M in total business at risk</strong> — Lighting Connection dropped 63.8% ($926K → $335K), Foresight Lighting fell 82.1% ($252K → $45K), and HOUZZ declined 79.9% ($149K → $30K). <a href="#accounts">Account Intelligence →</a></li>
+
+      <li><strong>iPad ordering effectively paused since January 2026</strong> — 27 of 30 tracked reps have zero eCat orders in the current 90 days despite continuing to log in. 1,662 presentations with zero resulting orders suggests a process or workflow barrier. <a href="#team">Team Intelligence →</a></li>
+    </ol>
+
+    <div class="sub-label">Priority Actions</div>
+    <div class="priorities">
+      <div class="priority">
+        <span class="priority-badge high">High</span>
+        <div>
+          <div class="priority-title"><a href="#accounts">Activate the $5.28M in untapped accounts</a></div>
+          <div class="priority-desc">Start with Home Depot ($1.5M) and Lamps Plus ($1.5M) — assign a rep to demo the eCat catalog and set up digital ordering. Even a 10% shift to eCat adds $300K in digital volume annually.</div>
+        </div>
+        <span class="priority-impact">~$528K</span>
+      </div>
+      <div class="priority">
+        <span class="priority-badge high">High</span>
+        <div>
+          <div class="priority-title"><a href="#team">Diagnose the iPad ordering pause and re-engage the sales team</a></div>
+          <div class="priority-desc">27 reps stopped placing eCat orders in the last 90 days but continue logging in. Identify whether this is a training gap, workflow change, or system issue — then run a re-engagement sprint.</div>
+        </div>
+        <span class="priority-impact">~$200K</span>
+      </div>
+      <div class="priority">
+        <span class="priority-badge medium">Medium</span>
+        <div>
+          <div class="priority-title"><a href="#accounts">Call Ferguson — they're buying more but using eCat less</a></div>
+          <div class="priority-desc">Ferguson's total business grew 10.7% to $2.7M but eCat share fell 15.3%. Their rep should re-establish the digital ordering relationship before the channel shift becomes permanent.</div>
+        </div>
+        <span class="priority-impact">~$14K eCat</span>
+      </div>
+      <div class="priority">
+        <span class="priority-badge medium">Medium</span>
+        <div>
+          <div class="priority-title"><a href="#product">Monitor Monroe Wall Sconce restocking — $507K demand waiting</a></div>
+          <div class="priority-desc">Your #1 item by revenue is at zero stock. Next receipt expected July 3. Proactively notify the 232 customers who ordered this item in the trailing 12 months once it's back in stock.</div>
+        </div>
+        <span class="priority-impact">$507K at stake</span>
+      </div>
+    </div>
+
+    <div class="sub-label">Patterns That Warrant a Conversation</div>
+    <div class="callout insight">
+      <ul>
+        <li><strong>What drove the iPad ordering spike in January 2026?</strong> You had 250 iPad orders that month (vs. 0–9 typical) — if that was a training event or show, can it be replicated quarterly?</li>
+        <li><strong>Is eCat Online the future primary channel?</strong> Your self-serve buyers are growing steadily at 2–8 new accounts/month while iPad ordering has stalled. Should the digital strategy shift toward eCat Online enablement?</li>
+        <li><strong>What happened at Lighting Connection?</strong> They dropped from $926K to $335K (-63.8%) in total business — is this a market exit, competitive loss, or relationship issue worth addressing?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="team">
+    <div class="section-title"><span class="section-num">§5</span> Team Intelligence</div>
+    <div class="section-sub">19 qualifying reps &middot; May 2025 – May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Qualifying Reps</div>
+        <div class="metric-value">19</div>
+        <div class="metric-note">5+ rep threshold met</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Total eCat Orders</div>
+        <div class="metric-value">671</div>
+        <div class="metric-note">May 2025 – May 2026</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">eCat Online Orders</div>
+        <div class="metric-value">284</div>
+        <div class="metric-note">Self-serve channel</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">iPad Orders</div>
+        <div class="metric-value">387</div>
+        <div class="metric-note">Rep-driven channel</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">Strong</span>
+      This section draws on eCat order data (671 orders), app usage data (72,661 events across 84 users), and rep-level order attribution. All core data sources are fresh and complete.
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Top Performers — Your eCat Leaders</div>
+      <p class="prose"><strong>Mary McKey</strong> leads the team with $295,531 in eCat orders across 10 accounts — an average of $10,191 per order. She's followed by Alton McKey ($186K, 7 accounts) and Rob Azimi ($180K, 8 accounts). These three reps demonstrate what's possible when the team is fully engaged with the digital catalog.</p>
+
+      <table>
+        <thead>
+          <tr><th>Rep</th><th>eCat Orders</th><th>eCat GMV</th><th>Avg Order</th><th>Accounts</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Mary McKey</strong></td><td>29</td><td>$295,531</td><td>$10,191</td><td>10</td></tr>
+          <tr class="row-highlight"><td><strong>Alton McKey</strong></td><td>12</td><td>$186,486</td><td>$15,540</td><td>7</td></tr>
+          <tr class="row-highlight"><td><strong>Rob Azimi</strong></td><td>10</td><td>$180,002</td><td>$18,000</td><td>8</td></tr>
+          <tr><td>Tom Wright</td><td>13</td><td>$170,223</td><td>$13,094</td><td>7</td></tr>
+          <tr><td>Dakota Duffield</td><td>19</td><td>$170,197</td><td>$8,958</td><td>17</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>View all 19 qualifying reps</summary>
+        <div>
+          <table>
+            <thead>
+              <tr><th>Rep</th><th>eCat Orders</th><th>eCat GMV</th><th>Avg Order</th><th>Accounts</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Keeley - Luxeco Jackson</td><td>15</td><td>$159,799</td><td>$10,653</td><td>10</td></tr>
+              <tr><td>Kathy Phelps</td><td>7</td><td>$125,520</td><td>$17,931</td><td>6</td></tr>
+              <tr><td>Todd Tuchfarber</td><td>23</td><td>$121,396</td><td>$5,278</td><td>17</td></tr>
+              <tr><td>Shelly Meshwork</td><td>13</td><td>$116,471</td><td>$8,959</td><td>11</td></tr>
+              <tr><td>Jessica Romero</td><td>17</td><td>$112,381</td><td>$6,611</td><td>10</td></tr>
+              <tr><td>Jeff Brose</td><td>11</td><td>$104,911</td><td>$9,537</td><td>10</td></tr>
+              <tr><td>Adams Smith</td><td>10</td><td>$103,459</td><td>$10,346</td><td>9</td></tr>
+              <tr><td>Cheryl LaRosa</td><td>10</td><td>$99,773</td><td>$9,977</td><td>8</td></tr>
+              <tr><td>Martin Blackley</td><td>7</td><td>$96,461</td><td>$13,780</td><td>5</td></tr>
+              <tr><td>Wayne Falk</td><td>13</td><td>$95,826</td><td>$7,371</td><td>7</td></tr>
+              <tr><td>Cimera Wilson</td><td>6</td><td>$84,126</td><td>$14,021</td><td>5</td></tr>
+              <tr><td>Steven Shneer</td><td>8</td><td>$83,265</td><td>$10,408</td><td>4</td></tr>
+              <tr><td>Brittain Cherry</td><td>8</td><td>$72,269</td><td>$9,034</td><td>6</td></tr>
+              <tr><td>Lisa Belesky</td><td>7</td><td>$67,244</td><td>$9,606</td><td>6</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">App Usage Patterns — Active Browsing, Limited Ordering</div>
+      <p class="prose">Your team is actively using the eCat app for browsing, searching, and presenting — <strong>72,661 tracked app events across 84 users</strong> in the trailing 12 months. However, most of this activity isn't converting to orders. The top presenters by volume show a striking pattern:</p>
+
+      <table>
+        <thead>
+          <tr><th>Rep</th><th>Accounts Engaged</th><th>Presentations</th><th>Orders</th><th>Conversion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Shelly Meshwork</strong></td><td>12</td><td>310</td><td>0</td><td>0%</td></tr>
+          <tr><td><strong>Mary McKey</strong></td><td>5</td><td>167</td><td>0</td><td>0%</td></tr>
+          <tr><td><strong>Wayne Falk</strong></td><td>6</td><td>142</td><td>0</td><td>0%</td></tr>
+          <tr><td><strong>Dakota Duffield</strong></td><td>11</td><td>124</td><td>0</td><td>0%</td></tr>
+          <tr><td><strong>Cheryl LaRosa</strong></td><td>6</td><td>113</td><td>0</td><td>0%</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout insight">
+        <div class="callout-title">Your team's usage patterns show a browsing-not-closing gap</div>
+        <p>All 20 tracked reps show 0% presentation-to-order conversion in the current period — 1,662 total presentations (searches, catalog views, email shares) produced zero orders. This is a workflow issue, not an engagement issue — the reps ARE using the app. If even the top 5 presenters converted at 10%, that would represent an estimated ~$200K in incremental annual eCat volume.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="subsection-title" style="margin-top:24px">Engagement Trajectory — Current 90-Day Decline</div>
+      <p class="prose">Comparing the most recent 90 days to the prior 90 days, nearly every rep shows a sharp drop in ordering activity while login activity remains moderate:</p>
+
+      <table>
+        <thead>
+          <tr><th>Rep</th><th>Orders (Prior 90d)</th><th>Orders (Current 90d)</th><th>Change</th><th>Current GMV</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-warn"><td><strong>Lisa Belesky</strong></td><td>6</td><td>4</td><td>-33.3%</td><td>$5,059</td></tr>
+          <tr class="row-warn"><td><strong>Tom Wright</strong></td><td>9</td><td>2</td><td>-77.8%</td><td>$1,250</td></tr>
+          <tr class="row-danger"><td>Brad Dobson</td><td>5</td><td>1</td><td>-80.0%</td><td>$3,374</td></tr>
+          <tr class="row-danger"><td>Matt Rowland</td><td>12</td><td>0</td><td>-100%</td><td>$0</td></tr>
+          <tr class="row-danger"><td>Brittain Cherry</td><td>7</td><td>0</td><td>-100%</td><td>$0</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>View full team trajectory (27 reps at zero current orders)</summary>
+        <div>
+          <p class="prose">27 of 30 tracked reps placed zero eCat orders in the current 90-day period. Many continue logging in regularly (Wayne Falk: 189 logins, Jeff Brose: 103 logins, Keeley Jackson: 132 logins) but are not converting that activity into orders. Only Lisa Belesky (4 orders), Tom Wright (2 orders), and Brad Dobson (1 order) placed any eCat orders in the current period.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="what-this-means">
+      <strong>Your 19-rep team drove $2.5M+ in eCat orders over the trailing 12 months, with Mary McKey and Alton McKey leading at $295K and $186K respectively.</strong> The immediate opportunity is diagnosing why ordering stopped in the current quarter while app usage continues — closing that gap could recover the team's prior $200K+ quarterly ordering run rate. If the January 2026 iPad ordering event (250 orders) could be replicated quarterly, that alone would add ~$10M annually.
+    </div>
+  </div>
+
+  <div class="section" id="accounts">
+    <div class="section-title"><span class="section-num">§2</span> Account Intelligence</div>
+    <div class="section-sub">6 signals fired &middot; May 2025 – May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Total Business (all channels)</div>
+        <div class="metric-value">$50.2M</div>
+        <div class="metric-note">208,984 orders, 1,139 accounts</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Active eCat Accounts</div>
+        <div class="metric-value">248</div>
+        <div class="metric-note">Placed ≥1 eCat order LTM</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">eCat Orders</div>
+        <div class="metric-value">671</div>
+        <div class="metric-note">eCat Online: 284, iPad: 387</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg eCat Online Order</div>
+        <div class="metric-value">$715</div>
+        <div class="metric-note">284 self-serve orders</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">Strong</span>
+      This section draws on 208,984 total business orders (synced daily), 671 eCat orders, item-level transaction history across 140,690 sales data records, and customer/inventory data updated today. All core data sources present and fresh.
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Momentum — Accounts Accelerating</div>
+      <p class="prose"><strong>Graham's Lighting Fixtures Inc</strong> is your standout growth account. Their quarterly trajectory — $53K → $72K → $74K → $100K — represents sustained acceleration with the most recent quarter (Q2 2026) at $100,239, their highest ever. This account is on a $400K annualized run rate, up significantly from prior-year levels.</p>
+
+      <table>
+        <thead>
+          <tr><th>Account</th><th>Q3 2025</th><th>Q4 2025</th><th>Q1 2026</th><th>Q2 2026</th><th>Peak QoQ</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Graham's Lighting Fixtures</strong></td><td>$53,273</td><td>$71,917</td><td>$73,753</td><td>$100,239</td><td>+35.9%</td></tr>
+          <tr><td>Magnolia Lighting</td><td>$43,191</td><td>$65,380</td><td>$39,417</td><td>$73,911</td><td>+87.5%</td></tr>
+          <tr><td>Hunzicker Lighting Gallery</td><td>$45,462</td><td>$33,166</td><td>$57,381</td><td>$27,678</td><td>+105%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Digital Ordering Whitespace — $5.28M in Untapped Accounts</div>
+      <p class="prose">20 accounts with significant total business have never placed a single eCat order. These are active buyers ordering through phone, fax, or email — representing the largest single growth opportunity for digital ordering share.</p>
+
+      <table>
+        <thead>
+          <tr><th>Account</th><th>State</th><th>Total Business (LTM)</th><th>Orders</th><th>eCat Orders</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>The Home Depot</strong></td><td>GA</td><td>$1,504,806</td><td>22,808</td><td>0</td></tr>
+          <tr class="row-highlight"><td><strong>LAMPS PLUS INC</strong></td><td>CA</td><td>$1,536,474</td><td>6,843</td><td>0</td></tr>
+          <tr class="row-highlight"><td><strong>BELAMI</strong></td><td>CA</td><td>$828,735</td><td>3,536</td><td>0</td></tr>
+          <tr class="row-highlight"><td><strong>CAPITOL LTG 1800LIGHTING.COM</strong></td><td>FL</td><td>$793,668</td><td>4,214</td><td>0</td></tr>
+          <tr><td>Im Lighting Limited Liability</td><td>TX</td><td>$494,937</td><td>151</td><td>0</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>View 15 more unactivated accounts ($2.7M combined)</summary>
+        <div>
+          <table>
+            <thead>
+              <tr><th>Account</th><th>State</th><th>Total Business (LTM)</th><th>Orders</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HOME GOODS</td><td>CT</td><td>$491,968</td><td>25</td></tr>
+              <tr><td>LOWE'S COMPANIES INC</td><td>NC</td><td>$350,719</td><td>3,815</td></tr>
+              <tr><td>Lighting Connection Lp</td><td>TX</td><td>$334,912</td><td>101</td></tr>
+              <tr><td>Lighting World - FBA</td><td>NY</td><td>$313,966</td><td>1,168</td></tr>
+              <tr><td>2641426 Ont Inc DBA Lighthouse Cabinetry</td><td>ON</td><td>$241,909</td><td>1,385</td></tr>
+              <tr><td>Lightology</td><td>IL</td><td>$207,490</td><td>771</td></tr>
+              <tr><td>Litecraft Lighting Inc</td><td>GA</td><td>$203,496</td><td>216</td></tr>
+              <tr><td>MENARDS, INC</td><td>WI</td><td>$182,951</td><td>1,144</td></tr>
+              <tr><td>Shades Of Light</td><td>VA</td><td>$154,267</td><td>10</td></tr>
+              <tr><td>Haus Appeal LLC</td><td>MA</td><td>$150,154</td><td>1,231</td></tr>
+              <tr><td>Aztec Lighting Inc.</td><td>AZ</td><td>$139,901</td><td>63</td></tr>
+              <tr><td>Home Depot - Canada</td><td>GA</td><td>$132,791</td><td>1,427</td></tr>
+              <tr><td>LIGHTOPIA LLC</td><td>CA</td><td>$127,173</td><td>644</td></tr>
+              <tr><td>Northern Lighting, Inc.</td><td>OH</td><td>$116,971</td><td>109</td></tr>
+              <tr><td>Lamps.com</td><td>PA</td><td>$81,933</td><td>532</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="callout opportunity">
+        <div class="callout-title">Digital Ordering Opportunity — $528K potential</div>
+        <p>If just 10% of the $5.28M flowing through these 20 accounts shifted to eCat, that's approximately $528K in incremental digital ordering volume annually (estimated). Home Depot and Lamps Plus alone represent $3.0M in combined total business that could benefit from digital catalog ordering.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Channel Shift — Accounts Growing but Moving Away from eCat</div>
+      <p class="prose">Five accounts show a concerning pattern: their total business with Savoy House is growing, but they're placing fewer orders through eCat. This signals a shift to phone, email, or other ordering channels.</p>
+
+      <table>
+        <thead>
+          <tr><th>Account</th><th>Total Business YoY</th><th>eCat Orders YoY</th><th>Total LTM</th><th>eCat LTM</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-warn"><td><strong>FERGUSON</strong></td><td>+10.7% ($2.4M → $2.7M)</td><td>-15.3% ($94K → $80K)</td><td>$2,689,140</td><td>$79,681</td></tr>
+          <tr class="row-warn"><td><strong>Lifestyles Stores</strong></td><td>+22.8% ($645K → $792K)</td><td>-100% ($19K → $0)</td><td>$792,242</td><td>$0</td></tr>
+          <tr class="row-warn"><td><strong>Connecticut Lighting</strong></td><td>+28.5% ($189K → $243K)</td><td>-38.9% ($35K → $21K)</td><td>$242,887</td><td>$21,135</td></tr>
+          <tr class="row-warn"><td>Elements</td><td>+57.9% ($60K → $95K)</td><td>-11.4% ($7K → $6K)</td><td>$94,644</td><td>$6,088</td></tr>
+          <tr class="row-warn"><td>Southern Lighting Gallery</td><td>+14.2% ($220K → $251K)</td><td>-100% ($3K → $0)</td><td>$250,997</td><td>$0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Contracting Accounts — Year-over-Year Declines</div>
+      <p class="prose">25 accounts show meaningful total business contraction. The top contracting accounts by absolute dollar decline:</p>
+
+      <table>
+        <thead>
+          <tr><th>Account</th><th>State</th><th>Prior Year</th><th>LTM</th><th>YoY Change</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-danger"><td><strong>Shades Of Light</strong></td><td>VA</td><td>$2,670,098</td><td>$1,960,855</td><td>-26.6%</td></tr>
+          <tr class="row-danger"><td><strong>Lighting Connection</strong></td><td>TX</td><td>$926,397</td><td>$334,912</td><td>-63.8%</td></tr>
+          <tr class="row-danger"><td><strong>Foresight Lighting</strong></td><td>UT</td><td>$252,474</td><td>$45,071</td><td>-82.1%</td></tr>
+          <tr class="row-danger"><td>HOUZZ SHOP LLC</td><td>CA</td><td>$148,687</td><td>$29,814</td><td>-79.9%</td></tr>
+          <tr class="row-danger"><td>Plumbing Distributors (PDI)</td><td>GA</td><td>$156,425</td><td>$71,217</td><td>-54.5%</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>View 20 more contracting accounts</summary>
+        <div>
+          <table>
+            <thead>
+              <tr><th>Account</th><th>State</th><th>Prior Year</th><th>LTM</th><th>YoY</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Lighting Specialists</td><td>UT</td><td>$103,350</td><td>$35,521</td><td>-65.6%</td></tr>
+              <tr><td>Hermitage Lighting Gallery</td><td>TN</td><td>$184,950</td><td>$121,561</td><td>-34.3%</td></tr>
+              <tr><td>Designer's Mart</td><td>TX</td><td>$104,945</td><td>$42,739</td><td>-59.3%</td></tr>
+              <tr><td>Aztec Lighting</td><td>AZ</td><td>$201,063</td><td>$139,838</td><td>-30.5%</td></tr>
+              <tr><td>Lamps.com</td><td>PA</td><td>$142,196</td><td>$81,933</td><td>-42.4%</td></tr>
+              <tr><td>Graham's Lighting Inc (Franklin)</td><td>TN</td><td>$178,953</td><td>$119,794</td><td>-33.1%</td></tr>
+              <tr><td>Qed Inc. DBA Galleria Lighting</td><td>CO</td><td>$96,953</td><td>$39,021</td><td>-59.8%</td></tr>
+              <tr><td>The Brecher Co.</td><td>KY</td><td>$216,058</td><td>$162,701</td><td>-24.7%</td></tr>
+              <tr><td>Montreal Lighting & Hardware</td><td>QC</td><td>$119,300</td><td>$78,866</td><td>-33.9%</td></tr>
+              <tr><td>Lights Unlimited</td><td>NC</td><td>$178,646</td><td>$138,633</td><td>-22.4%</td></tr>
+              <tr><td>Rainbow Lighting</td><td>NY</td><td>$95,297</td><td>$56,710</td><td>-40.5%</td></tr>
+              <tr><td>Garbe Industries</td><td>OK</td><td>$88,986</td><td>$52,001</td><td>-41.6%</td></tr>
+              <tr><td>Home Depot - Canada</td><td>GA</td><td>$168,165</td><td>$132,791</td><td>-21.0%</td></tr>
+              <tr><td>Southern Lighting Gallery, LLC</td><td>SC</td><td>$165,743</td><td>$131,495</td><td>-20.7%</td></tr>
+              <tr><td>Kendall Electric</td><td>MI</td><td>$105,295</td><td>$74,405</td><td>-29.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="what-this-means">
+      <strong>Savoy House serves 1,139 accounts generating $50.2M across all channels — a substantial and diversified customer base.</strong> The largest immediate growth opportunity is getting the 20 unactivated high-value accounts ($5.28M) onto eCat, starting with Home Depot and Lamps Plus. Simultaneously, direct outreach to Ferguson and the 4 other accounts shifting away from eCat could prevent ~$80K in annual eCat volume from migrating permanently.
+    </div>
+  </div>
+
+  <div class="section" id="product">
+    <div class="section-title"><span class="section-num">§3</span> Product Intelligence</div>
+    <div class="section-sub">3 signals fired &middot; May 2025 – May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Active SKUs</div>
+        <div class="metric-value">3,139</div>
+        <div class="metric-note">In inventory system</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">New Items</div>
+        <div class="metric-value">827</div>
+        <div class="metric-note">Flagged as new in catalog</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Top Category</div>
+        <div class="metric-value">Pendants</div>
+        <div class="metric-note">$18.3M across 483 SKUs</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Stocked-Out Bestsellers</div>
+        <div class="metric-value">8</div>
+        <div class="metric-note">$2.0M+ LTM demand at 0 stock</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">Strong</span>
+      This section draws on 140,690 item-level sales data records, real-time inventory for 3,139 SKUs (updated today), and product catalog data (updated 6 days ago). All core data sources present and fresh.
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Category Landscape — Where Revenue Concentrates</div>
+      <p class="prose">Savoy House's total business across all channels is led by <strong>Pendants ($18.3M)</strong>, <strong>Chandeliers ($15.5M)</strong>, and <strong>Bath fixtures ($14.0M)</strong>. These three categories represent 55% of total product revenue across 1,426 SKUs and 363,960 units sold.</p>
+
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Total Sales (LTM)</th><th>Units</th><th>SKUs</th><th>Sales/SKU</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight"><td><strong>Pendants</strong></td><td>$18.3M</td><td>123,582</td><td>483</td><td>$37,898</td></tr>
+          <tr class="row-highlight"><td><strong>Chandeliers</strong></td><td>$15.5M</td><td>62,278</td><td>411</td><td>$37,807</td></tr>
+          <tr class="row-highlight"><td><strong>Bath</strong></td><td>$14.0M</td><td>178,100</td><td>532</td><td>$26,285</td></tr>
+          <tr><td>Sconces</td><td>$9.0M</td><td>151,654</td><td>462</td><td>$19,485</td></tr>
+          <tr><td>Semi-Flush</td><td>$6.1M</td><td>72,469</td><td>159</td><td>$38,265</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>View all 20 categories</summary>
+        <div>
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Total Sales</th><th>Units</th><th>SKUs</th><th>Sales/SKU</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Linear Chandeliers</td><td>$5.0M</td><td>13,997</td><td>89</td><td>$55,868</td></tr>
+              <tr><td>Fan D'Liers</td><td>$4.1M</td><td>11,106</td><td>52</td><td>$79,499</td></tr>
+              <tr><td>Disco / LED</td><td>$4.0M</td><td>29,913</td><td>628</td><td>$6,352</td></tr>
+              <tr><td>Lace / Decorative</td><td>$3.6M</td><td>642,137</td><td>28</td><td>$129,200</td></tr>
+              <tr><td>Outdoor Wall</td><td>$3.0M</td><td>40,094</td><td>139</td><td>$21,592</td></tr>
+              <tr><td>Flush Mount</td><td>$2.5M</td><td>50,829</td><td>64</td><td>$39,431</td></tr>
+              <tr><td>Laundry/Utility</td><td>$1.5M</td><td>59,882</td><td>23</td><td>$66,777</td></tr>
+              <tr><td>Fans</td><td>$1.5M</td><td>10,503</td><td>43</td><td>$33,988</td></tr>
+              <tr><td>Lamp Extensions</td><td>$1.0M</td><td>52,175</td><td>22</td><td>$46,003</td></tr>
+              <tr><td>Mirrors</td><td>$589K</td><td>2,519</td><td>21</td><td>$28,066</td></tr>
+              <tr><td>Mini Pendants</td><td>$452K</td><td>7,079</td><td>28</td><td>$16,160</td></tr>
+              <tr><td>Outdoor Chandeliers</td><td>$320K</td><td>1,153</td><td>5</td><td>$64,081</td></tr>
+              <tr><td>Convertible</td><td>$297K</td><td>1,900</td><td>25</td><td>$11,863</td></tr>
+              <tr><td>Outdoor Pendants</td><td>$274K</td><td>1,714</td><td>26</td><td>$10,557</td></tr>
+              <tr><td>Lamps</td><td>$210K</td><td>1,435</td><td>33</td><td>$6,357</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Bestseller Stockouts — $2.0M in Demand at Zero Inventory</div>
+      <p class="prose">Eight of Savoy House's top-selling items are currently at zero stock, collectively representing over <strong>$2.0M in trailing-12-month demand</strong>. The #1 item by revenue — Monroe 1-Light Wall Sconce in Warm Brass (9-302-1-322) — has $507K in LTM sales and is purchased by 232 customers.</p>
+
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Description</th><th>LTM Revenue</th><th>Units Sold</th><th>Next Receipt</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-danger"><td><strong>9-302-1-322</strong></td><td>Monroe 1-Light Wall Sconce (Warm Brass)</td><td>$507,203</td><td>11,983</td><td>July 3</td></tr>
+          <tr class="row-danger"><td><strong>1-2221-6-322</strong></td><td>Salerno 6-Light Chandelier (Warm Brass)</td><td>$305,117</td><td>1,677</td><td>June 21</td></tr>
+          <tr class="row-danger"><td><strong>7-1804-4-322</strong></td><td>Crawford 4-Light Pendant (Warm Brass)</td><td>$286,397</td><td>1,373</td><td>July 11</td></tr>
+          <tr class="row-danger"><td><strong>7-1774-6-320</strong></td><td>Ashburn 6-Light Pendant (Warm Brass &amp; Rope)</td><td>$233,394</td><td>560</td><td>July 16</td></tr>
+          <tr class="row-danger"><td>1-312-15-322</td><td>Middleton 15-Light Chandelier (Warm Brass)</td><td>$189,185</td><td>220</td><td>July 3</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>View 3 more stocked-out bestsellers</summary>
+        <div>
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Description</th><th>LTM Revenue</th><th>Units</th><th>Next Receipt</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>9-303-1-322</td><td>Monroe 1-Light Wall Sconce (Warm Brass)</td><td>$186,271</td><td>3,150</td><td>July 3</td></tr>
+              <tr><td>9-7144-1-322</td><td>Monroe 1-Light Wall Sconce (Warm Brass)</td><td>$162,610</td><td>2,783</td><td>June 17</td></tr>
+              <tr><td>7-2918-1-156</td><td>Alta 1-Light Pendant (Concrete &amp; Brass)</td><td>$147,598</td><td>537</td><td>June 17</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="callout alert">
+        <div class="callout-title">Stock-out on top revenue items</div>
+        <p>The Monroe Wall Sconce in Warm Brass alone accounts for <strong>$507K in LTM demand from 232 customers</strong>, including Wayfair ($246K), Ferguson ($32K), and Build.com ($29K). Next receipt: July 3, 2026. Seven alternative Monroe finishes are available (Matte Black: 150 units, Satin Nickel: 119 units) that could be recommended to customers awaiting the Warm Brass variant.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="subsection-title" style="margin-top:24px">New Product Adoption</div>
+      <p class="prose">827 items are flagged as new in the catalog. The most notable launch is the <strong>Cordless/Rechargeable Table Lamp</strong> line — 14+ SKUs across collections like Molly, Conrad, Sally, Shelly, Hazel, Posey, Eleanor, Amelia, Penelope, Josephine, Albert, Max, Oliver, and Viola — all with <strong>$0 in orders to date</strong>. This is a new product category for Savoy House and may need targeted rep training or customer introduction.</p>
+    </div>
+
+    <div class="what-this-means">
+      <strong>Savoy House's product portfolio spans 3,139 SKUs across 20+ categories, with Pendants, Chandeliers, and Bath driving $47.8M of total revenue.</strong> The immediate priority is communicating alternative SKU availability to customers affected by the 8 bestseller stockouts ($2.0M in demand waiting for restocking by mid-July). The new rechargeable lamp line represents a new category opportunity that may need dedicated sales enablement to gain traction.
+    </div>
+  </div>
+
+  <div class="section" id="commerce">
+    <div class="section-title"><span class="section-num">§4</span> Commerce Patterns</div>
+    <div class="section-sub">3 signals fired &middot; May 2025 – May 2026</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Total Business (all channels)</div>
+        <div class="metric-value">$50.2M</div>
+        <div class="metric-note">208,984 orders LTM</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">eCat Online GMV</div>
+        <div class="metric-value">$203K</div>
+        <div class="metric-note">284 self-serve orders</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">eCat Online AOV</div>
+        <div class="metric-value">$715</div>
+        <div class="metric-note">Avg order value, self-serve</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Monthly Accounts (all ch.)</div>
+        <div class="metric-value">715</div>
+        <div class="metric-note">Avg unique accounts/month</div>
+      </div>
+    </div>
+
+    <div class="data-confidence">
+      <span class="data-confidence-label">Strong</span>
+      This section draws on 208,984 total business orders (synced daily from all channels), 671 eCat orders with channel attribution, and 12 months of monthly order history. All core data sources present and fresh.
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">eCat Online — A Growing Self-Serve Channel</div>
+      <p class="prose">eCat Online is Savoy House's steadily growing digital ordering channel. <strong>284 self-serve orders totaling $203K</strong> in the trailing 12 months, with consistent new buyer acquisition of 2–8 accounts per month. This channel operates independently of rep activity and continues growing even as iPad ordering paused.</p>
+
+      <table>
+        <thead>
+          <tr><th>Month</th><th>eCat Online Orders</th><th>iPad Orders</th><th>Total eCat</th><th>eCat GMV</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>May 2026</td><td>20</td><td>3</td><td>23</td><td>$16,345</td></tr>
+          <tr><td>Apr 2026</td><td>36</td><td>2</td><td>38</td><td>$21,465</td></tr>
+          <tr><td>Mar 2026</td><td>26</td><td>3</td><td>29</td><td>$17,922</td></tr>
+          <tr><td>Feb 2026</td><td>39</td><td>3</td><td>42</td><td>$32,760</td></tr>
+          <tr class="row-highlight"><td><strong>Jan 2026</strong></td><td>15</td><td>250</td><td>265</td><td>$2.5M</td></tr>
+        </tbody>
+      </table>
+
+      <details>
+        <summary>View full 12-month order history</summary>
+        <div>
+          <table>
+            <thead>
+              <tr><th>Month</th><th>eCat Online</th><th>iPad</th><th>Total</th><th>GMV</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Dec 2025</td><td>14</td><td>0</td><td>14</td><td>$8,583</td></tr>
+              <tr><td>Nov 2025</td><td>19</td><td>8</td><td>27</td><td>$24,644</td></tr>
+              <tr><td>Oct 2025</td><td>21</td><td>3</td><td>24</td><td>$18,688</td></tr>
+              <tr><td>Sep 2025</td><td>18</td><td>0</td><td>18</td><td>$16,613</td></tr>
+              <tr><td>Aug 2025</td><td>35</td><td>1</td><td>36</td><td>$25,872</td></tr>
+              <tr><td>Jul 2025</td><td>26</td><td>9</td><td>35</td><td>$65,300</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div>
+      <div class="subsection-title" style="margin-top:24px">New Buyer Acquisition by Channel</div>
+      <p class="prose">eCat Online is the primary new-buyer acquisition engine, consistently bringing in <strong>2–8 new self-serve buyers per month</strong> throughout the trailing 12 months. iPad-acquired new buyers appeared in bursts (11 in June 2025, 21 in January 2026) but are near zero in recent months.</p>
+
+      <table>
+        <thead>
+          <tr><th>Period</th><th>eCat Online New Buyers</th><th>iPad New Buyers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>H2 2025 (Jul–Dec)</td><td>38</td><td>0</td></tr>
+          <tr><td>H1 2026 (Jan–Jun)</td><td>29</td><td>24</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <div class="subsection-title" style="margin-top:24px">Total Business Trend — Consistent $4M+/Month Volume</div>
+      <p class="prose">Savoy House's total business volume across all channels is stable and healthy, averaging <strong>$4.0M–$5.3M per month</strong> with 15,000–19,000 orders from 670–735 unique accounts.</p>
+    </div>
+
+    <div class="what-this-means">
+      <strong>Savoy House moves $50.2M in annual volume across all channels, and the eCat Online self-serve channel is proving itself at $203K with steady growth.</strong> The path to significantly increasing digital ordering share runs through two tracks: re-engaging the iPad rep team to close the browsing-to-ordering gap, and accelerating eCat Online adoption at the 20 high-value unactivated accounts. Each +1 percentage point of digital ordering share = approximately $502K in incremental eCat volume (estimated).
+    </div>
+  </div>
+
+  <div class="section section-light" id="appendix">
+    <div class="section-title"><span class="section-num">§A</span> Appendix</div>
+    <div class="section-sub">Data source attribution</div>
+
+    <div class="appendix-row">
+      <div class="appendix-label">eCat Orders</div>
+      <div class="appendix-value">671 orders (May 2025 – May 2026) &middot; <span class="data-tag">fresh</span> iPad + eCat Online</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label">Total Business Orders</div>
+      <div class="appendix-value">208,984 orders synced across all channels &middot; <span class="data-tag">fresh</span> Updated June 17, 2026</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label">Item-Level Sales Data</div>
+      <div class="appendix-value">140,690 transaction records &middot; <span class="data-tag">fresh</span></div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label">Inventory</div>
+      <div class="appendix-value">3,139 SKUs &middot; <span class="data-tag">fresh</span> Updated June 16, 2026</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label">Customer Data</div>
+      <div class="appendix-value">1,139 accounts &middot; <span class="data-tag">fresh</span> Updated June 16, 2026</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label">Product Catalog</div>
+      <div class="appendix-value">Updated June 10, 2026 &middot; <span class="data-tag">fresh</span> 827 new items flagged</div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label">Behavioral Data</div>
+      <div class="appendix-value">72,661 tracked app events across 84 users &middot; <span class="data-tag">fresh</span></div>
+    </div>
+    <div class="appendix-row">
+      <div class="appendix-label">Collections / Categories</div>
+      <div class="appendix-value">Updated June 4 / May 28, 2026 &middot; <span class="data-tag">fresh</span></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-brand">Insightful &middot; Customer Intelligence</div>
+    <div class="footer-text">Generated June 17, 2026 &middot; Savoy House Lighting &middot; Confidential — prepared for Savoy House Lighting use only</div>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    const strip = document.getElementById('tocStrip');
+    if (!strip) return;
+    window.addEventListener('scroll', function() {
+      strip.classList.toggle('stuck', window.scrollY > 40);
+    });
+    const links = strip.querySelectorAll('a');
+    const sections = [];
+    links.forEach(function(a) {
+      const id = a.getAttribute('href').replace('#', '');
+      const el = document.getElementById(id);
+      if (el) sections.push({ el, a });
+    });
+    window.addEventListener('scroll', function() {
+      let current = sections[0];
+      sections.forEach(function(s) {
+        if (window.scrollY >= s.el.offsetTop - 80) current = s;
+      });
+      links.forEach(function(a) { a.classList.remove('active'); });
+      if (current) current.a.classList.add('active');
+    }, { passive: true });
+  })();
+
+  function openAndScroll(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target.closest('details');
+    if (details && !details.open) details.open = true;
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+  document.querySelectorAll('.toc-strip a, .highlights a, .priority-title a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        openAndScroll(href.substring(1));
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

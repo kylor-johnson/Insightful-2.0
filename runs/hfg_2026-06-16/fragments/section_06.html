@@ -1,0 +1,188 @@
+<details class="section-collapse">
+  <summary>
+    <div class="section-title"><span class="section-num">§6</span>Platform &amp; Feature Utilization</div>
+    <div class="section-sub">Operational context · Data freshness, configuration gaps, and feature adoption</div>
+    <div class="section-contents">9 data entities critically stale (300+ days) · Inventory unavailable to reps · Recurring import errors on customer file</div>
+    <span class="expand-hint">Expand for details</span>
+  </summary>
+  <div class="section">
+
+    <div class="subsection">
+      <div class="subsection-title">Data Freshness Alerts</div>
+      <div class="callout alert">
+        <div class="callout-title">9 platform entities last updated August 20, 2025 (300 days ago)</div>
+        <p>A large block of data entities has not been refreshed since August 2025. The most impactful gap is inventory — stock availability intelligence is completely unavailable to your field team.</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>Last Updated</th><th>Days Since</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-danger"><td><strong>Inventories</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+          <tr class="row-danger"><td><strong>Price Levels</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+          <tr class="row-danger"><td><strong>Contract Prices</strong></td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+          <tr><td>Sales Quotas</td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+          <tr><td>Kit Items</td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+          <details>
+            <summary>4 more stale entities</summary>
+            <tr><td>Customer Payment Information</td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+            <tr><td>Riser Prices</td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+            <tr><td>Placement Reports</td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+            <tr><td>Commitment Reports</td><td>Aug 20, 2025</td><td>300</td><td><span class="badge danger">Critical</span></td></tr>
+          </details>
+        </tbody>
+      </table>
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Stale data degrades every section of this report. Your inventory data is 300 days old — reps cannot see real stock availability, and every demand-inventory crossover insight in this report is blocked. A single inventory import (typically a 15-minute process) would immediately restore stock intelligence for 1,082 active products. Price level staleness may also mean your field team is quoting from outdated pricing tables.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Configuration Gaps</div>
+      <div class="callout alert">
+        <div class="callout-title">3 capabilities enabled but data critically stale</div>
+        <p>These features are active in your platform configuration but the supporting data hasn't been updated in 300 days — reducing their effectiveness for your field team.</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Status</th><th>Data Last Updated</th><th>Impact</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Inventory Availability</strong></td>
+            <td><span class="badge ok">Enabled</span></td>
+            <td>Aug 20, 2025 <span class="badge danger">300d stale</span></td>
+            <td>Reps see stock quantities from 10 months ago — cannot trust availability for customer quotes</td>
+          </tr>
+          <tr>
+            <td><strong>Price Levels</strong></td>
+            <td><span class="badge ok">Enabled</span></td>
+            <td>Aug 20, 2025 <span class="badge danger">300d stale</span></td>
+            <td>Pricing tables may not reflect current list/net — risk of quoting outdated prices to customers</td>
+          </tr>
+          <tr>
+            <td><strong>Contract Pricing</strong></td>
+            <td><span class="badge ok">Enabled</span></td>
+            <td>Aug 20, 2025 <span class="badge danger">300d stale</span></td>
+            <td>Customer-specific pricing agreements may be outdated — reps cannot confirm negotiated rates</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Enabled-but-stale features create a worse experience than not having the feature at all — reps see outdated information and lose trust in the platform. Either refresh the inventory and pricing data (a single import session) or disable the availability display until you can maintain it. The 300-day gap suggests the automated feed from your order management system may have disconnected in August 2025.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Import Health</div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">507</div>
+          <div class="metric-label">Total Imports</div>
+          <div class="metric-note">December 2025 – June 2026 (7 months)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">Daily</div>
+          <div class="metric-label">Import Cadence</div>
+          <div class="metric-note">Automated sync active for customers &amp; orders</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">4 errors/day</div>
+          <div class="metric-label">Recurring Failures</div>
+          <div class="metric-note warn">Customer file lines 1724–1727 rejected daily</div>
+        </div>
+      </div>
+      <div class="callout alert">
+        <div class="callout-title">Recurring customer import error — 4 rows rejected on every sync</div>
+        <p>Lines 1724–1727 of the daily customer import are rejected with "Default price code 't' must be a valid price level code." These 4 customer records have an invalid price code assignment and are excluded from every import cycle. Additionally, CSV parse warnings appear on line 11,770 (unterminated quote field) across customers, orders, and invoices — these files import successfully but with truncated trailing records.</p>
+      </div>
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> The daily automated sync is running reliably (507 imports in 7 months), but 4 customer records are stuck in a failure loop — they'll remain inaccessible to reps until the price code 't' is corrected to a valid level code in the source system. The CSV parse warnings on line 11,770+ suggest a special character in a customer or order record is breaking the file parser for trailing rows — records after that line may not be syncing.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Feature Usage Depth — Trailing 12 Months (137 active users)</summary>
+      <div class="subsection">
+        <div class="subsection-title">Feature Usage Depth</div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">137</div>
+            <div class="metric-label">Active Platform Users</div>
+            <div class="metric-note">Trailing 12 months (May 2025 – May 2026)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">197,413</div>
+            <div class="metric-label">Total Platform Events</div>
+            <div class="metric-note">Trailing 12 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">3,113</div>
+            <div class="metric-label">Orders Submitted</div>
+            <div class="metric-note">Trailing 12 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">17,130</div>
+            <div class="metric-label">Configured Items Ordered</div>
+            <div class="metric-note">Options/customization workflow active</div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Feature</th><th>Events (LTM)</th><th>Adoption Signal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Customer Search</strong></td><td>38,470</td><td><span class="badge ok">Heavy</span></td></tr>
+            <tr><td><strong>Product Search</strong></td><td>31,548</td><td><span class="badge ok">Heavy</span></td></tr>
+            <tr><td><strong>Library Documents</strong></td><td>31,067</td><td><span class="badge ok">Heavy</span></td></tr>
+            <tr><td><strong>Configured Items</strong></td><td>17,130</td><td><span class="badge ok">Heavy</span></td></tr>
+            <tr><td><strong>Customer Targeting</strong></td><td>16,484</td><td><span class="badge ok">Heavy</span></td></tr>
+            <details>
+              <summary>Additional features</summary>
+              <tr><td>Sales Portal Access</td><td>5,105</td><td><span class="badge muted">Moderate</span></td></tr>
+              <tr><td>Presentations</td><td>966</td><td><span class="badge muted">Moderate</span></td></tr>
+              <tr><td>Collection Search</td><td>746</td><td><span class="badge muted">Moderate</span></td></tr>
+              <tr><td>PDF Catalog Creation</td><td>708</td><td><span class="badge muted">Moderate</span></td></tr>
+              <tr><td>Product Filtering</td><td>311</td><td><span class="badge warn">Light</span></td></tr>
+              <tr><td>Email Item Info</td><td>244</td><td><span class="badge warn">Light</span></td></tr>
+              <tr><td>SmartPicks</td><td>226</td><td><span class="badge warn">Light</span></td></tr>
+              <tr><td>Share My List</td><td>14</td><td><span class="badge warn">Light</span></td></tr>
+              <tr><td>Data Export (CSV/Excel)</td><td>15</td><td><span class="badge warn">Light</span></td></tr>
+            </details>
+          </tbody>
+        </table>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Your team heavily uses search, library, and configuration workflows — the platform is embedded in daily selling activity with nearly 200,000 events across 137 users in the trailing 12 months. The high configured-item count (17,130 events) confirms reps are leveraging product customization rather than submitting generic orders. SmartPicks (226 events) and Share My List (14 events) represent underutilized capabilities that could extend the platform's value into collaborative selling.</p>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Customer Activation — Platform Penetration of Total Customer Base</summary>
+      <div class="subsection">
+        <div class="subsection-title">Customer Activation</div>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">5.5%</div>
+            <div class="metric-label">Active Penetration Rate</div>
+            <div class="metric-note">496 active of 9,026 total customers · Trailing 12 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">1,359</div>
+            <div class="metric-label">Ever Ordered via eCat</div>
+            <div class="metric-note">15.1% of total customer base · All-time</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">191</div>
+            <div class="metric-label">Active in Last 90 Days</div>
+            <div class="metric-note">38.5% of 12-month active base</div>
+          </div>
+        </div>
+        <div class="what-this-means">
+          <p><strong>What this tells you:</strong> Only 496 of 9,026 synced customers placed an eCat order in the trailing 12 months — a 5.5% platform activation rate. However, 1,359 customers have ordered via eCat historically, meaning 863 previously active buyers have gone dormant. The gap between 15.1% ever-ordered and 5.5% currently-active represents the natural re-engagement pool for platform adoption campaigns.</p>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</details>

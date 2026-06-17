@@ -1,0 +1,122 @@
+<section id="platform" class="section">
+  <details class="section-collapse">
+    <summary>
+      <div class="section-title"><span class="section-num">§6</span> Platform Context</div>
+    </summary>
+
+    <div class="subsection">
+      <div class="subsection-title">Data Freshness Alerts</div>
+      <table>
+        <thead>
+          <tr><th>Entity</th><th>Last Updated</th><th>Days Since</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              12 initial-setup entity types
+              <details><summary>Show all &#9662;</summary>
+              Sales Quotas, Customer Payment Info, Riser Prices, Placement Reports, Commitment Reports, Matrix Options, Kit Items, Customer Favorites, Contract Prices, Trade Names, Collections, Price Levels
+              </details>
+            </td>
+            <td>Aug 20, 2025</td>
+            <td>300</td>
+            <td><span class="badge danger">Critical</span></td>
+          </tr>
+          <tr>
+            <td>Options &amp; Option Groups</td>
+            <td>Nov 7, 2025</td>
+            <td>221</td>
+            <td><span class="badge danger">Critical</span></td>
+          </tr>
+          <tr>
+            <td>Order History Sync</td>
+            <td>Mar 13, 2026</td>
+            <td>95</td>
+            <td><span class="badge warn">Stale</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Options data at 221 days stale directly affects the 16,443 configurable-item interactions your reps made in the trailing 12 months (May 2025–May 2026) — refreshing options takes minutes and ensures configured items reflect current availability. The 12 entity types last touched August 2025 appear to be initial-setup artifacts that were never refreshed; review whether any (contract prices, matrix options) are relevant to your current catalog before re-importing.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Feature Adoption Gaps</div>
+      <div class="callout insight">
+        <div class="callout-title">Capabilities your peers are using that you aren't</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Your Usage</th><th>Peer Adoption</th><th>Gap</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Order History Sync</td>
+            <td>Not activated (0 records)</td>
+            <td>67% of companies on your plan tier</td>
+            <td>No cross-channel business reporting available</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Two-thirds of companies on your plan tier import order history from their business systems, enabling total-business reporting that compares eCat-channel performance against their full order book. Without this data connected, your Sales Portal shows eCat activity only — you can't see what share of your total business flows through the platform or identify accounts that buy heavily off-platform but rarely through eCat.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Peer Benchmarking</div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">9,995</div>
+          <div class="metric-label">eCat Orders (LTM)</div>
+          <div class="metric-note">Peer median: 2,764 <span class="quartile-pill q4">Top Quartile</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">45,286</div>
+          <div class="metric-label">Product Searches (LTM)</div>
+          <div class="metric-note">Peer median: 36,666 <span class="quartile-pill q3">3rd Quartile</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">$28,249</div>
+          <div class="metric-label">Platform Investment (ARR)</div>
+          <div class="metric-note">Peer median: $16,980 <span class="quartile-pill q4">Top Quartile</span></div>
+        </div>
+      </div>
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> Your eCat ordering volume is your competitive standout — 9,995 orders in the trailing 12 months places you above the 90th percentile among companies on your plan tier, more than 3.6x the peer median. Your search activity and platform investment are both above median, confirming strong adoption. This volume justifies ongoing investment in data freshness — especially options and inventory — to keep the platform experience matching the intensity of use.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Configuration Gaps</div>
+      <div class="callout alert">
+        <div class="callout-title">2 features enabled but underutilized</div>
+        <p>These capabilities are available in your platform configuration but the supporting data hasn't been updated recently — reducing their effectiveness.</p>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Status</th><th>Data Last Updated</th><th>Impact</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Product Options &amp; Option Groups</td>
+            <td><span class="badge ok">Enabled</span></td>
+            <td>Nov 7, 2025 (221 days) <span class="badge danger">Critical</span></td>
+            <td>16,443 configurable-item interactions in the trailing 12 months used option data last refreshed 7+ months ago — reps may be configuring products with discontinued or unavailable options.</td>
+          </tr>
+          <tr>
+            <td>Order History Sync</td>
+            <td><span class="badge ok">Available</span></td>
+            <td>Mar 13, 2026 (95 days) <span class="badge warn">Stale</span></td>
+            <td>Feed initialized but contains 0 records — Sales Portal cannot show total-business reporting or cross-channel comparisons.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="what-this-means">
+        <p><strong>What this tells you:</strong> The options gap is the urgent one — your reps are actively configuring items with 7-month-old option data across 16,443 interactions in the trailing 12 months. A single import of options and option groups (a process that takes minutes) would ensure every configured item reflects current availability. The order history sync is a lower-priority activation — connect it when you're ready for cross-channel visibility, but don't let it block the options refresh.</p>
+      </div>
+    </div>
+
+  </details>
+</section>

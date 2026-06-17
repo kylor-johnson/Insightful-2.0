@@ -1,0 +1,11 @@
+# Section 05 — Sales Team Performance Highlights
+- **37** active selling reps out of 76 total users; generating 3,983 eCat orders and $8.6M in revenue
+- **Top 5 reps** (Baker, Nance, Blair, Glosson, Haymore) generate $2.63M — 30.5% of total eCat revenue
+- **Stacie Baker** leads at $761,261 across 130 customers; also leads presentations (1,247) but converts only 3.6%
+- **Vivi Mira-Culmer** runs 646 presentations (2nd highest) but converts only 0.5% (3 orders) — clearest signal of eCat-as-presentation-tool with orders flowing through other channels
+- **Tim Shelton** logs 160 presentations across 10 accounts but only 1 eCat order — similar conversion gap
+- **Stacey Chiavetta** converts at 26.8%, **Russ Jones** at 15.9% — workflow difference, not selling skill
+- **Selling vs admin time**: Team average 78.4% selling; range from 88.7% (Veeder) to 73.8% (T. Gould) — no alarming admin-heavy profiles
+- **New introduction velocity**: Top reps get new products to customers within 38–51 days of introduction
+- **Engagement trajectory stable**: 29–36 active reps monthly; March 2026 peak at 3,104 events
+- Coaching priority: Solve the order-submission friction for presentation-heavy reps (Vivi, Tim, Stacie)
